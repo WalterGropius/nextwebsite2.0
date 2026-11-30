@@ -70,6 +70,69 @@
   "id": 54
  },
  {
+  "image": "/work/words.webp",
+  "title": {
+   "en": "Words, words, words",
+   "cs": "Words, words, words",
+   "fr": "Words, words, words"
+  },
+  "description": {
+   "en": "A theatre for text. White words on a black stage, appearing one at a time from an operator's clicker or live from a microphone, each one condensing out of smoke and drifting away. Made as the projected backdrop for a Shakespeare production; it works with any text.",
+   "cs": "Divadlo pro text. Bílá slova na černé scéně, která se objevují jedno po druhém z klikru operátora nebo živě z mikrofonu; každé se vysráží z kouře a zase odpluje. Vzniklo jako projekce pro shakespearovský projekt, funguje s jakýmkoli textem.",
+   "fr": "Un théâtre pour le texte. Des mots blancs sur une scène noire, qui apparaissent un à un au clic de l'opérateur ou en direct depuis un micro, chacun se condensant dans la fumée avant de s'éloigner. Créé comme projection de fond pour une production Shakespeare ; fonctionne avec n'importe quel texte."
+  },
+  "date": "2026",
+  "link": "https://words-five-liart.vercel.app",
+  "tags": {
+   "en": "Real-time, 3D, VP",
+   "cs": "real-time, 3D, VP",
+   "fr": "temps réel, 3D, VP"
+  },
+  "links": [
+   {
+    "label": {
+     "en": "open it",
+     "cs": "otevřít",
+     "fr": "ouvrir"
+    },
+    "href": "https://words-five-liart.vercel.app"
+   }
+  ],
+  "body": {
+   "en": "## the idea\nthe brief was a nebula: each word condenses out of something like smoke, stays readable for a second or two, then thins out and is carried off. so the stage is black and the text is the only actor.\n\n## what it does\n- paste a text or pick a sonnet, choose a look, rehearse, then **raise the curtain**\n- words arrive by **clicker** or straight from **speech**, with filler words filtered out\n- word, line, page and paragraph modes; ten looks from mist to embers\n- every typeface carries the full **czech alphabet**\n- runs offline at the venue\n\nit was made for the ShakesP project, and it got great reactions.",
+   "cs": "## nápad\nzadání znělo mlhovina: každé slovo se vysráží z něčeho jako kouř, vteřinu dvě zůstane čitelné, pak zřídne a odnese ho průvan. scéna je černá a text je jediný herec.\n\n## co umí\n- vlož text nebo vyber sonet, zvol vzhled, vyzkoušej a pak **zvedni oponu**\n- slova přicházejí **klikrem** nebo rovnou z **řeči**, vatová slova se odfiltrují\n- režimy slovo, řádek, stránka a odstavec; deset vzhledů od mlhy po žhavé uhlíky\n- každé písmo má celou **českou abecedu**\n- na místě běží offline\n\nvzniklo pro projekt ShakesP a mělo skvělé ohlasy.",
+   "fr": "## l'idée\nle brief : une nébuleuse. chaque mot se condense dans une sorte de fumée, reste lisible une seconde ou deux, puis s'effiloche et s'envole. la scène est noire et le texte est le seul acteur.\n\n## ce que ça fait\n- colle un texte ou choisis un sonnet, choisis un style, répète, puis **lève le rideau**\n- les mots arrivent au **clic** ou directement de la **voix**, sans les mots de remplissage\n- modes mot, vers, page et paragraphe ; dix styles, de la brume aux braises\n- chaque police porte tout l'**alphabet tchèque**\n- fonctionne hors ligne sur place\n\nfait pour le projet ShakesP, et les réactions ont été excellentes."
+  },
+  "id": 62
+ },
+ {
+  "image": "/work/stealth-01.webp",
+  "title": {
+   "en": "Stealth 01",
+   "cs": "Stealth 01",
+   "fr": "Stealth 01"
+  },
+  "description": {
+   "en": "Undisclosed. The AI core of a venture that has not announced itself yet: memory, tools and the part that decides. I can say it exists and that i am building it. The rest is under NDA.",
+   "cs": "Neveřejné. AI jádro projektu, který se ještě neohlásil: paměť, nástroje a ta část, která rozhoduje. Můžu říct, že existuje a že ho stavím. Zbytek je pod NDA.",
+   "fr": "Confidentiel. Le cœur IA d'un projet qui ne s'est pas encore annoncé : mémoire, outils et la partie qui décide. Je peux dire qu'il existe et que je le construis. Le reste est sous NDA."
+  },
+  "date": "2026",
+  "link": "",
+  "tags": {
+   "en": "AI, r&d",
+   "cs": "AI, r&d",
+   "fr": "IA, r&d"
+  },
+  "links": [],
+  "body": {
+   "en": "## what i can say\nan AI system for a company still in stealth. i design and build the backend that remembers, reasons and acts.\n\n## what i can't\nthe name, the people, the product and the numbers. ask me again after launch.",
+   "cs": "## co říct můžu\nAI systém pro firmu, která je zatím ve stealth režimu. navrhuju a stavím backend, který si pamatuje, uvažuje a jedná.\n\n## co nemůžu\njméno, lidi, produkt ani čísla. zeptej se po spuštění.",
+   "fr": "## ce que je peux dire\nun système d'IA pour une société encore en mode furtif. je conçois et construis le backend qui se souvient, raisonne et agit.\n\n## ce que je ne peux pas\nle nom, les gens, le produit, les chiffres. redemande-moi après le lancement."
+  },
+  "id": 60
+ },
+ {
   "image": "/work/argmax.webp",
   "title": {
    "en": "ARGMAX",
@@ -568,6 +631,204 @@
    "fr": "## le problème\nun ami t'envoie un lien Spotify et tu as YouTube Music. les convertisseurs qui réglaient ça reposaient sur une seule API gratuite, fermée en 2026 ; l'API de Spotify exige maintenant un compte Premium payant. **streamBud** fait la correspondance lui-même.\n\n## comment il trouve le morceau\n1. lire le lien : la page d'intégration publique de Spotify donne le titre, les artistes et la pochette ; l'oEmbed officiel de YouTube donne un titre de vidéo et une chaîne, qu'il nettoie — `Luis Fonsi - Despacito ft. Daddy Yankee (Official Video)` devient *Despacito* de *Luis Fonsi, Daddy Yankee*.\n2. le trouver de l'autre côté : ListenBrainz, géré par une association à but non lucratif, relie les morceaux aux identifiants Spotify, et chaque candidat est vérifié auprès de Spotify avant d'être utilisé, pour ne pas tomber sur la version karaoké.\n3. étiqueter la réponse. **lien exact** veut dire titre et artiste vérifiés ; **lien de recherche** ouvre l'autre app déjà en train de chercher.\n\n## chiffres et limites\nYouTube → Spotify donne un lien exact pour la plupart des morceaux : **23 sur 24** titres populaires en test. Spotify → YouTube Music est un lien de recherche par défaut, parce que YouTube n'autorise la recherche que par une API à clé ; avec une clé gratuite, il devient exact. morceaux et albums fonctionnent ; playlists et podcasts, non.\n\nil n'y a d'IA nulle part — juste du nettoyage de texte et de la comparaison de mots, avec des tests. c'est une page statique et une petite fonction serverless sans dépendances, et ça s'installe comme une app, donc sur Android ça apparaît dans le menu de partage."
   },
   "id": 59
+ },
+ {
+  "image": "/work/tmobile-ar.webp",
+  "title": {
+   "en": "T-Mobile AR router guide",
+   "cs": "AR průvodce routerem pro T-Mobile",
+   "fr": "Guide AR du routeur pour T-Mobile"
+  },
+  "description": {
+   "en": "An augmented-reality guide that runs in the phone's browser and walks a customer through setting up their home router: it recognises the router through the camera, shows where in the flat the signal is strongest, and checks the connection at the end. No app to install.",
+   "cs": "Průvodce v rozšířené realitě, který běží v prohlížeči telefonu a provede zákazníka zapojením domácího routeru: pozná router kamerou, ukáže, kde je v bytě nejsilnější signál, a na konci ověří připojení. Bez instalace aplikace.",
+   "fr": "Un guide en réalité augmentée qui tourne dans le navigateur du téléphone et accompagne le client dans l'installation de son routeur : il reconnaît le routeur à la caméra, montre où le signal est le plus fort dans l'appartement, et vérifie la connexion à la fin. Aucune application à installer."
+  },
+  "date": "2024 — 2026",
+  "link": "",
+  "tags": {
+   "en": "AR, AI, Web Design",
+   "cs": "AR, AI, web design",
+   "fr": "AR, IA, web design"
+  },
+  "links": [],
+  "body": {
+   "en": "## what it does\n- recognises the router by pointing the camera at it\n- paints the signal onto the floor so you can see the best spot\n- walks through the cables and confirms it works\n\nbuilt for T-Mobile Czech Republic. no public link yet.",
+   "cs": "## co umí\n- pozná router, když na něj namíříš kameru\n- namaluje signál na podlahu, takže vidíš nejlepší místo\n- provede tě kabely a potvrdí, že to funguje\n\npostaveno pro T-Mobile Česká republika. veřejný odkaz zatím není.",
+   "fr": "## ce que ça fait\n- reconnaît le routeur quand on pointe la caméra dessus\n- peint le signal sur le sol pour montrer le meilleur endroit\n- guide le câblage et confirme que ça marche\n\nconstruit pour T-Mobile République tchèque. pas encore de lien public."
+  },
+  "id": 67
+ },
+ {
+  "image": "/work/jirmu.webp",
+  "title": {
+   "en": "Jiří Konvalinka portfolio",
+   "cs": "Portfolio Jiřího Konvalinky",
+   "fr": "Portfolio de Jiří Konvalinka"
+  },
+  "description": {
+   "en": "A one-page portfolio for a creative director and music producer. Every image splits into colour fringes under the cursor, the page reads in English or Czech, and it still works on an old phone. Going live soon.",
+   "cs": "Jednostránkové portfolio pro kreativního ředitele a hudebního producenta. Každý obrázek se pod kurzorem rozloží do barevných okrajů, web mluví anglicky i česky a funguje i na starém telefonu. Brzy naživo.",
+   "fr": "Un portfolio d'une page pour un directeur de création et producteur de musique. Chaque image se décompose en franges colorées sous le curseur, la page se lit en anglais ou en tchèque, et elle fonctionne encore sur un vieux téléphone. Bientôt en ligne."
+  },
+  "date": "2026",
+  "link": "",
+  "tags": {
+   "en": "Web Design, 3D",
+   "cs": "web design, 3D",
+   "fr": "web design, 3D"
+  },
+  "links": [],
+  "body": {
+   "en": "## what it does\neleven projects, music for stage and screen, and two bands on one long page. the pictures react to the cursor and to scrolling, the theme follows the system, and weaker devices get a calmer version of the same thing.\n\nlink when it launches.",
+   "cs": "## co umí\njedenáct projektů, hudba pro scénu i film a dvě kapely na jedné dlouhé stránce. obrázky reagují na kurzor i na scrollování, vzhled se řídí systémem a slabší zařízení dostanou klidnější verzi téhož.\n\nodkaz, až to bude venku.",
+   "fr": "## ce que ça fait\nonze projets, de la musique pour la scène et l'écran, et deux groupes sur une longue page. les images réagissent au curseur et au défilement, le thème suit le système, et les appareils modestes reçoivent une version plus calme.\n\nlien au lancement."
+  },
+  "id": 63
+ },
+ {
+  "image": "/work/2media-2026.webp",
+  "title": {
+   "en": "2MEDIA website, 2026",
+   "cs": "Web 2MEDIA, 2026",
+   "fr": "Site 2MEDIA, 2026"
+  },
+  "description": {
+   "en": "A new site for the Prague art agency whose first 3D site i built in 2022. A liquid-glass wordmark that melts, a roster of about a hundred artists you can search, a calm mode for people who just want the information, and a hidden game. Going live soon.",
+   "cs": "Nový web pro pražskou uměleckou agenturu, které jsem v roce 2022 stavěl první 3D web. Logo z tekutého skla, které se roztéká, prohledávatelný seznam asi stovky umělců, klidný režim pro ty, kdo chtějí jen informace, a schovaná hra. Brzy naživo.",
+   "fr": "Un nouveau site pour l'agence artistique pragoise dont j'avais construit le premier site 3D en 2022. Un logo en verre liquide qui fond, un catalogue d'une centaine d'artistes où chercher, un mode calme pour ceux qui veulent juste l'information, et un jeu caché. Bientôt en ligne."
+  },
+  "date": "2026",
+  "link": "",
+  "tags": {
+   "en": "Web Design, 3D",
+   "cs": "web design, 3D",
+   "fr": "web design, 3D"
+  },
+  "links": [],
+  "body": {
+   "en": "## what it does\nservices, talent, press and the agency's magazine in one place, in czech and english. **play** shows off; **calm** turns the effects off. the display typeface is one i drew to match their magazine logo.\n\nlink when it launches.",
+   "cs": "## co umí\nslužby, talenty, tiskové zprávy a magazín agentury na jednom místě, česky i anglicky. **play** se předvádí, **calm** efekty vypne. titulkové písmo jsem nakreslil podle loga jejich magazínu.\n\nodkaz, až to bude venku.",
+   "fr": "## ce que ça fait\nservices, talents, presse et le magazine de l'agence au même endroit, en tchèque et en anglais. **play** en met plein la vue ; **calm** coupe les effets. la police de titrage, je l'ai dessinée d'après le logo de leur magazine.\n\nlien au lancement."
+  },
+  "id": 64
+ },
+ {
+  "image": "/work/n2k.webp",
+  "title": {
+   "en": "n2k",
+   "cs": "n2k",
+   "fr": "n2k"
+  },
+  "description": {
+   "en": "The site of a creative studio that lives in the year 2000: a boot sound, a CRT that fills with static when you get close, a Game Boy on the home screen. Going live soon.",
+   "cs": "Web kreativního studia, které žije v roce 2000: zvuk startu konzole, obrazovka, která se při přiblížení zasype šumem, Game Boy na úvodní stránce. Brzy naživo.",
+   "fr": "Le site d'un studio créatif qui vit en l'an 2000 : un son de démarrage, un écran cathodique qui se remplit de neige quand on s'approche, une Game Boy en page d'accueil. Bientôt en ligne."
+  },
+  "date": "2026",
+  "link": "",
+  "tags": {
+   "en": "Web Design, 3D",
+   "cs": "web design, 3D",
+   "fr": "web design, 3D"
+  },
+  "links": [],
+  "body": {
+   "en": "## what it does\nyou enter the millennium, the machine boots, and the studio's work plays on an old television. it is a portfolio that behaves like hardware.\n\nlink when it launches.",
+   "cs": "## co umí\nvstoupíš do milénia, stroj nabootuje a práce studia běží na staré televizi. portfolio, které se chová jako hardware.\n\nodkaz, až to bude venku.",
+   "fr": "## ce que ça fait\ntu entres dans le millénaire, la machine démarre, et le travail du studio passe sur un vieux téléviseur. un portfolio qui se comporte comme du matériel.\n\nlien au lancement."
+  },
+  "id": 65
+ },
+ {
+  "image": "/work/stealth-02.webp",
+  "title": {
+   "en": "Stealth 02",
+   "cs": "Stealth 02",
+   "fr": "Stealth 02"
+  },
+  "description": {
+   "en": "Undisclosed. The software a private finance house runs on: the client app, the public face and the plumbing between them. Real money moves through it, so the name stays out of this page.",
+   "cs": "Neveřejné. Software, na kterém běží soukromý finanční dům: klientská aplikace, veřejná tvář a potrubí mezi nimi. Tečou tudy skutečné peníze, takže jméno tu nebude.",
+   "fr": "Confidentiel. Le logiciel sur lequel tourne une maison financière privée : l'application client, la vitrine et la tuyauterie entre les deux. De l'argent réel y circule, donc le nom reste hors de cette page."
+  },
+  "date": "2025 — 2026",
+  "link": "",
+  "tags": {
+   "en": "Data, Web Design, r&d",
+   "cs": "data, web design, r&d",
+   "fr": "données, web design, r&d"
+  },
+  "links": [],
+  "body": {
+   "en": "## what i can say\nan internal platform and its public side for a private finance firm, built and kept running by me.\n\n## what i can't\nwho, how much, or what is inside. discretion is part of the job.",
+   "cs": "## co říct můžu\ninterní platforma a její veřejná část pro soukromou finanční firmu. postavil jsem ji a držím ji v chodu.\n\n## co nemůžu\nkdo, kolik, ani co je uvnitř. diskrétnost je součást práce.",
+   "fr": "## ce que je peux dire\nune plateforme interne et sa partie publique pour une société financière privée, construite et maintenue par moi.\n\n## ce que je ne peux pas\nqui, combien, ni ce qu'il y a dedans. la discrétion fait partie du travail."
+  },
+  "id": 61
+ },
+ {
+  "image": "/work/schill.webp",
+  "title": {
+   "en": "Schill Dental Clinic landing page",
+   "cs": "Landing page Schill Dental Clinic",
+   "fr": "Landing page Schill Dental Clinic"
+  },
+  "description": {
+   "en": "A landing page for braces at a Prague dental clinic, built to the designer's file to the pixel: two paths, the doctor, the process, one price, five questions. Going live soon.",
+   "cs": "Landing page na rovnátka pro pražskou zubní kliniku, postavená přesně podle návrhu designéra: dvě cesty, lékař, postup, jedna cena, pět otázek. Brzy naživo.",
+   "fr": "Une landing page pour l'orthodontie d'une clinique dentaire pragoise, construite au pixel près d'après la maquette : deux parcours, le médecin, le déroulé, un prix, cinq questions. Bientôt en ligne."
+  },
+  "date": "2026",
+  "link": "",
+  "tags": {
+   "en": "Web Design",
+   "cs": "web design",
+   "fr": "web design"
+  },
+  "links": [],
+  "body": {
+   "en": "## what it does\nit answers the questions someone has before booking braces, then lets them book. fast, czech, and faithful to the design.\n\nlink when it launches.",
+   "cs": "## co umí\nodpoví na otázky, které má člověk před objednáním rovnátek, a pak ho nechá objednat se. rychlá, česká a věrná návrhu.\n\nodkaz, až to bude venku.",
+   "fr": "## ce que ça fait\nelle répond aux questions qu'on se pose avant de prendre rendez-vous pour un appareil dentaire, puis permet de réserver. rapide, en tchèque, fidèle à la maquette.\n\nlien au lancement."
+  },
+  "id": 66
+ },
+ {
+  "image": "/work/czech-gpt.webp",
+  "title": {
+   "en": "CzechGPT",
+   "cs": "CzechGPT",
+   "fr": "CzechGPT"
+  },
+  "description": {
+   "en": "The official electronic assistant of the Ministry of Useless Information, last updated 12. 4. 2003. Dr. Novák answers in Czech, would rather be watching Sparta, and wants to know what you want. A joke that works.",
+   "cs": "Oficiální elektronický asistent Ministerstva Zbytečných Informací, naposledy aktualizováno 12. 4. 2003. Dr. Novák odpovídá česky, radši by se díval na Spartu a chce vědět, co chceš. Vtip, který funguje.",
+   "fr": "L'assistant électronique officiel du Ministère des Informations Inutiles, dernière mise à jour le 12. 4. 2003. Le Dr Novák répond en tchèque, préférerait regarder le match du Sparta et veut savoir ce que tu veux. Une blague qui marche."
+  },
+  "date": "2026",
+  "link": "https://czech-gpt.vercel.app",
+  "tags": {
+   "en": "AI, Web Design",
+   "cs": "AI, web design",
+   "fr": "IA, web design"
+  },
+  "links": [
+   {
+    "label": {
+     "en": "open it",
+     "cs": "otevřít",
+     "fr": "ouvrir"
+    },
+    "href": "https://czech-gpt.vercel.app"
+   }
+  ],
+  "body": {
+   "en": "## the idea\nevery country gets the chatbot it deserves. this one lives on a government page from 2003, visitor counter included, and is staffed by a doctor with better things to do.\n\nit is lol. go annoy him.",
+   "cs": "## nápad\nkaždá země má chatbota, jakého si zaslouží. tenhle bydlí na úřední stránce z roku 2003 i s počítadlem návštěv a obsluhuje ho doktor, který má lepší věci na práci.\n\nje to lol. běž ho otravovat.",
+   "fr": "## l'idée\nchaque pays a le chatbot qu'il mérite. celui-ci vit sur une page administrative de 2003, compteur de visites compris, tenu par un docteur qui a mieux à faire.\n\nc'est lol. va l'embêter."
+  },
+  "id": 68
  },
  {
   "id": 32,
@@ -1080,9 +1341,9 @@
    "fr": "FocusFrameFinder"
   },
   "description": {
-   "en": "a small python tool i wrote to weed blurry frames out of image sequences before they poison a 3d reconstruction. it scores every frame by the variance of its laplacian and quarantines the fuzziest ones so photogrammetry and nerf pipelines only see sharp input. it ended up public with a few dozen stars.",
-   "cs": "malý pythonový nástroj, který jsem napsal, abych z obrazových sekvencí vyházel rozmazané snímky dřív, než mi rozbijí 3d rekonstrukci. každý snímek oboduje podle variance laplaciánu a ty nejrozmazanější odloží stranou, takže do fotogrammetrie a nerf pipeline jde jen ostrý vstup. skončil veřejně s pár desítkami hvězd.",
-   "fr": "un petit outil python que j'ai écrit pour retirer les images floues d'une séquence avant qu'elles ne gâchent une reconstruction 3d. il note chaque image par la variance de son laplacien et met de côté les plus floues, pour que la photogrammétrie et les pipelines nerf ne voient que du net. il est devenu public avec quelques dizaines d'étoiles."
+   "en": "A small python tool that weeds blurry frames out of image sequences before they poison a 3D reconstruction. In 2023 it was featured on RadianceFields, the hub of the gaussian-splatting community, and picked up 43 stars. I built it with an AI pair long before that had a name.",
+   "cs": "Malý nástroj v pythonu, který ze sekvencí snímků vyhází ty rozmazané dřív, než otráví 3D rekonstrukci. V roce 2023 o něm psali na RadianceFields, hlavním webu komunity kolem gaussian splattingu, a nasbíral 43 hvězd. Psal jsem ho s AI dávno předtím, než to mělo jméno.",
+   "fr": "Un petit outil python qui écarte les images floues d'une séquence avant qu'elles n'empoisonnent une reconstruction 3D. En 2023, il a été présenté sur RadianceFields, le carrefour de la communauté gaussian splatting, et a récolté 43 étoiles. Je l'ai écrit avec une IA bien avant que ça ait un nom."
   },
   "date": "2023",
   "tags": {
@@ -1091,9 +1352,9 @@
    "fr": "3D, python, outillage"
   },
   "body": {
-   "en": "a small python tool i wrote to weed blurry frames out of image sequences before they poison a 3D reconstruction. it got **written up on [RadianceFields](https://radiancefields.com)** — the hub for the gaussian-splatting / NeRF community — and picked up a few dozen stars.\n\n## the problem\ncapture a video, split it into frames, feed them to a photogrammetry or **NeRF** pipeline, and a handful of motion-blurred frames quietly wreck the whole reconstruction. finding them by eye across hundreds of images is miserable.\n\n## how it works\nit runs the classic **variance of Laplacian** as a focus measure: a sharp frame has high-frequency detail and a high variance; a blurry one goes flat. rank every frame, quarantine the fuzziest, and hand the pipeline only sharp input. one dependency, a few seconds, cleaner splats.\n\nnothing clever — just the boring, reliable filter nobody wants to run by hand, packaged so you don't have to.",
-   "cs": "malý python nástroj, který jsem napsal, aby vyházel rozmazané snímky z obrazových sekvencí dřív, než otráví 3D rekonstrukci. **napsali o něm na [RadianceFields](https://radiancefields.com)** — centru komunity kolem gaussian splattingu a NeRF — a sesbíral pár desítek hvězd.\n\n## problém\nnatočíš video, rozsekáš na snímky, pošleš je do fotogrammetrie nebo **NeRF** pipeline a hrstka rozhýbaných snímků potichu zničí celou rekonstrukci. hledat je okem přes stovky obrázků je utrpení.\n\n## jak to funguje\njede na klasickém **rozptylu Laplaciánu** jako míře ostrosti: ostrý snímek má vysokofrekvenční detail a vysoký rozptyl; rozmazaný je plochý. seřaď všechny snímky, ty nejrozmazanější dej do karantény a pipeline předej jen ostré. jedna závislost, pár vteřin, čistší splaty.\n\nnic chytrého — jen ten nudný, spolehlivý filtr, který nikdo nechce pouštět ručně, zabalený tak, abys nemusel.",
-   "fr": "un petit outil python que j'ai écrit pour éliminer les images floues d'une séquence avant qu'elles n'empoisonnent une reconstruction 3D. il a été **présenté sur [RadianceFields](https://radiancefields.com)** — le carrefour de la communauté gaussian-splatting / NeRF — et a récolté quelques dizaines d'étoiles.\n\n## le problème\nfilme une vidéo, découpe-la en images, envoie-les dans un pipeline de photogrammétrie ou **NeRF**, et une poignée d'images floues sabote discrètement toute la reconstruction. les repérer à l'œil sur des centaines d'images est un supplice.\n\n## comment ça marche\nil utilise la classique **variance du laplacien** comme mesure de netteté : une image nette a du détail haute fréquence et une variance élevée ; une image floue s'aplatit. classe chaque image, met les plus floues en quarantaine, ne donne au pipeline que du net. une dépendance, quelques secondes, des splats plus propres.\n\nrien d'astucieux — juste le filtre ennuyeux et fiable que personne ne veut lancer à la main, empaqueté pour que tu n'aies pas à le faire."
+   "en": "a small python tool i wrote to weed blurry frames out of image sequences before they poison a 3D reconstruction. it got **written up on [RadianceFields](https://radiancefields.com)** — the hub for the gaussian-splatting / NeRF community — and picked up a few dozen stars.\n\n## the problem\ncapture a video, split it into frames, feed them to a photogrammetry or **NeRF** pipeline, and a handful of motion-blurred frames quietly wreck the whole reconstruction. finding them by eye across hundreds of images is miserable.\n\n## how it works\nit runs the classic **variance of Laplacian** as a focus measure: a sharp frame has high-frequency detail and a high variance; a blurry one goes flat. rank every frame, quarantine the fuzziest, and hand the pipeline only sharp input. one dependency, a few seconds, cleaner splats.\n\nnothing clever — just the boring, reliable filter nobody wants to run by hand, packaged so you don't have to.\n\n## 2023, before it had a name\nthis was 2023. nobody was vibecoding yet, and i was afraid to admit i hadn't hand-written every line. i was already working the way i work now: describe, review, test, ship. back then i was an agentic engineer and just didn't have the word for it.",
+   "cs": "malý python nástroj, který jsem napsal, aby vyházel rozmazané snímky z obrazových sekvencí dřív, než otráví 3D rekonstrukci. **napsali o něm na [RadianceFields](https://radiancefields.com)** — centru komunity kolem gaussian splattingu a NeRF — a sesbíral pár desítek hvězd.\n\n## problém\nnatočíš video, rozsekáš na snímky, pošleš je do fotogrammetrie nebo **NeRF** pipeline a hrstka rozhýbaných snímků potichu zničí celou rekonstrukci. hledat je okem přes stovky obrázků je utrpení.\n\n## jak to funguje\njede na klasickém **rozptylu Laplaciánu** jako míře ostrosti: ostrý snímek má vysokofrekvenční detail a vysoký rozptyl; rozmazaný je plochý. seřaď všechny snímky, ty nejrozmazanější dej do karantény a pipeline předej jen ostré. jedna závislost, pár vteřin, čistší splaty.\n\nnic chytrého — jen ten nudný, spolehlivý filtr, který nikdo nechce pouštět ručně, zabalený tak, abys nemusel.\n\n## 2023, než to mělo jméno\npsal se rok 2023. nikdo ještě nevibecodoval a já se bál přiznat, že jsem nenapsal každý řádek ručně. už tehdy jsem pracoval tak jako dnes: popsat, zkontrolovat, otestovat, vydat. byl jsem agentický inženýr, jen jsem pro to neměl slovo.",
+   "fr": "un petit outil python que j'ai écrit pour éliminer les images floues d'une séquence avant qu'elles n'empoisonnent une reconstruction 3D. il a été **présenté sur [RadianceFields](https://radiancefields.com)** — le carrefour de la communauté gaussian-splatting / NeRF — et a récolté quelques dizaines d'étoiles.\n\n## le problème\nfilme une vidéo, découpe-la en images, envoie-les dans un pipeline de photogrammétrie ou **NeRF**, et une poignée d'images floues sabote discrètement toute la reconstruction. les repérer à l'œil sur des centaines d'images est un supplice.\n\n## comment ça marche\nil utilise la classique **variance du laplacien** comme mesure de netteté : une image nette a du détail haute fréquence et une variance élevée ; une image floue s'aplatit. classe chaque image, met les plus floues en quarantaine, ne donne au pipeline que du net. une dépendance, quelques secondes, des splats plus propres.\n\nrien d'astucieux — juste le filtre ennuyeux et fiable que personne ne veut lancer à la main, empaqueté pour que tu n'aies pas à le faire.\n\n## 2023, avant que ça ait un nom\nc'était en 2023. personne ne faisait encore de vibecoding, et j'avais peur d'avouer que je n'avais pas écrit chaque ligne à la main. je travaillais déjà comme aujourd'hui : décrire, relire, tester, livrer. j'étais ingénieur agentique, il me manquait juste le mot."
   },
   "link": "https://radiancefields.com/focusframefinder-auto-culls-blurry-images-for-nerf-datasets"
  },
