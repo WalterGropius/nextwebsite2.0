@@ -138,11 +138,18 @@ function thumbPool(): string[] {
   return pool
 }
 
-const STATIC_SEEDS: string[] = [
+// Entries added after the wall was first laid out are seeded last, so the
+// frames already paired with older lines stay exactly where they were.
+const LATE_SEEDS = new Set(["planning", "the order"])
+const SEEDS_IN_ORDER: string[] = [
   ...NOW.map((n) => n.k),
   ...LOVE_FLAT.filter((i) => !i.img).map((i) => i.name),
   ...ANCHORS.map((a) => a.k),
   ...LAB_LINKS.map((l) => l.title),
+]
+const STATIC_SEEDS: string[] = [
+  ...SEEDS_IN_ORDER.filter((s) => !LATE_SEEDS.has(s)),
+  ...SEEDS_IN_ORDER.filter((s) => LATE_SEEDS.has(s)),
 ]
 
 function thumbSrc(seed: string): string {

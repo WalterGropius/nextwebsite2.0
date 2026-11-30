@@ -42,6 +42,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/games/hueshift',
     '/games/scale-vr',
     '/games/glance',
+    '/games/balance',
+    '/games/enso',
+    '/games/pitch',
+    '/games/pulse',
+    '/games/kviz',
   ].map((path) => ({
     url: `${BASE}${path}`,
     lastModified: now,

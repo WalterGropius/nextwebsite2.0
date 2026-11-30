@@ -441,6 +441,15 @@ export const NOW: NowEntry[] = [
     },
   },
   {
+    k: "planning",
+    kl: { en: "planning", cs: "plánuju", fr: "je prépare" },
+    v: {
+      en: "a covers album. 101 songs in the pool, one in, one out. Gentle music sung big, hard music sung soft.",
+      cs: "album coverů. 101 písní v zásobě, jedna dovnitř, jedna ven. Jemná hudba zpívaná naplno, tvrdá potichu.",
+      fr: "un album de reprises. 101 morceaux en réserve, un entre, un sort. Musique douce chantée fort, musique dure chantée bas.",
+    },
+  },
+  {
     k: "learning",
     kl: { en: "learning", cs: "učím se", fr: "j'apprends" },
     v: {
@@ -658,6 +667,15 @@ export const ANCHORS: Array<{ k: string; kl: Localized; v: Localized }> = [
       fr: "l'honnêteté avant la politesse. livrer avant peaufiner. le métier avant la vitesse. les gens avant la performance.",
     },
   },
+  {
+    k: "the order",
+    kl: { en: "in this order", cs: "v tomhle pořadí", fr: "dans cet ordre" },
+    v: {
+      en: "humility, perseverance, curiosity, creativity, honesty, courage, altruism, compassion, solidarity, family.",
+      cs: "pokora, vytrvalost, zvídavost, tvořivost, poctivost, odvaha, altruismus, soucit, solidarita, rodina.",
+      fr: "humilité, persévérance, curiosité, créativité, honnêteté, courage, altruisme, compassion, solidarité, famille.",
+    },
+  },
 ]
 
 // Live experiments. Running code, not products.
@@ -769,6 +787,56 @@ export const LAB_LINKS: Array<{ href: string; title: string; sub: Localized; cta
       en: "How tall is the far box, in metres? In the browser, or in a headset where you can walk up to it.",
       cs: "Jak vysoká je ta vzdálená krabice, v metrech? V prohlížeči, nebo v headsetu, kde k ní můžeš dojít.",
       fr: "Quelle est la hauteur de la boîte au loin, en mètres ? Dans le navigateur, ou dans un casque où tu peux t'en approcher.",
+    },
+    cta: CTA.play,
+  },
+  {
+    href: "/games/balance",
+    title: "balance",
+    sub: {
+      en: "Shapes have weight. Drag the loose one until the whole sheet balances on its centre.",
+      cs: "Tvary mají váhu. Posuň ten volný tak, aby se celý list vyvážil na středu.",
+      fr: "Les formes ont un poids. Déplace la pièce libre jusqu'à ce que la feuille s'équilibre en son centre.",
+    },
+    cta: CTA.play,
+  },
+  {
+    href: "/games/enso",
+    title: "ensō",
+    sub: {
+      en: "One circle, one stroke, no corrections. Then the ink starts to fade behind the brush.",
+      cs: "Jeden kruh, jeden tah, žádné opravy. Pak začne tuš za štětcem mizet.",
+      fr: "Un cercle, un seul trait, sans retouche. Puis l'encre s'efface derrière le pinceau.",
+    },
+    cta: CTA.play,
+  },
+  {
+    href: "/games/pitch",
+    title: "pitch",
+    sub: {
+      en: "Two tones. Was the second higher or lower? The gap shrinks from a semitone down.",
+      cs: "Dva tóny. Byl ten druhý výš, nebo níž? Rozdíl se zmenšuje od půltónu dolů.",
+      fr: "Deux notes. La seconde était-elle plus haute ou plus basse ? L'écart rétrécit à partir du demi-ton.",
+    },
+    cta: CTA.play,
+  },
+  {
+    href: "/games/pulse",
+    title: "pulse",
+    sub: {
+      en: "Tap along with the click. Then the click goes quiet and you keep the beat alone.",
+      cs: "Ťukej s metronomem. Pak metronom ztichne a rytmus držíš sám.",
+      fr: "Tape avec le clic. Puis le clic se tait et tu gardes le tempo seul.",
+    },
+    cta: CTA.play,
+  },
+  {
+    href: "/games/kviz",
+    title: "quiz",
+    sub: {
+      en: "Text, photos or links in, a quiz out. Built for my daughter's test on mammals.",
+      cs: "Dovnitř text, fotky nebo odkazy, ven kvíz. Postavený kvůli dceřině písemce ze savců.",
+      fr: "Du texte, des photos ou des liens en entrée, un quiz en sortie. Fait pour le contrôle de ma fille sur les mammifères.",
     },
     cta: CTA.play,
   },

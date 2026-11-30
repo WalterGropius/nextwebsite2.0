@@ -8,6 +8,7 @@ import { Manifesto } from "@/components/manifesto"
 import { Contact } from "@/components/contact"
 import { Creations } from "@/components/creations"
 import { Highlights } from "@/components/highlights"
+import { Lately } from "@/components/lately"
 import { ScrollToTop } from "@/components/scroll-to-top"
 import { Navigation } from "@/components/navigation"
 import { PageLoader } from "@/components/page-loader"
@@ -187,6 +188,10 @@ export default function Home() {
           <Highlights />
           <Divider />
           <Creations randomCount={6} />
+          <Divider />
+          {/* Proof that isn't client work: the newest notebook entries,
+              the trainer, and the values in my own order. */}
+          <Lately />
           <Divider />
           <Contact />
         </div>
