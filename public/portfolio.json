@@ -1,29 +1,73 @@
 [
  {
   "id": 36,
-  "image": "/art/surfaces/120.webp",
+  "image": "/work/skia.webp",
   "title": {
-   "en": "Laifea",
-   "cs": "Laifea",
-   "fr": "Laifea"
+   "en": "skia",
+   "cs": "skia",
+   "fr": "skia"
   },
   "description": {
-   "en": "My exocortex: a notes graph I own, with an AI partner that reads back from my own writing instead of telling me what I want to hear — the reincarnation of Sombra, the mentor I built at Flipas. It all runs on SpacetimeDB, the model composes the home screen from a fixed catalogue, and an MCP server lets Claude Code or Cursor work inside the same vault. That's how I keep my own ~3,900-note vault in order.",
-   "cs": "Můj exokortex: graf poznámek, který vlastním, s AI parťákem, který mi čte zpátky z mého vlastního psaní, místo aby mi říkal, co chci slyšet — znovuzrození Sombry, mentora, kterého jsem postavil ve Flipasu. Celé to běží na SpacetimeDB, model skládá domovskou obrazovku z pevného katalogu a MCP server pustí Claude Code nebo Cursor pracovat přímo ve stejném vaultu. Takhle udržuju v pořádku svůj vlastní vault s ~3 900 poznámkami.",
-   "fr": "Mon exocortex : un graphe de notes qui m'appartient, avec un partenaire IA qui me relit dans mes propres écrits au lieu de me dire ce que je veux entendre — la réincarnation de Sombra, le mentor que j'ai bâti chez Flipas. Tout tourne sur SpacetimeDB, le modèle compose l'écran d'accueil à partir d'un catalogue fixe, et un serveur MCP laisse Claude Code ou Cursor travailler dans le même vault. C'est comme ça que je tiens en ordre mon propre vault de ~3 900 notes."
+   "en": "My exocortex: a notes graph I own, with an AI partner that reads back from my own writing instead of telling me what I want to hear — the reincarnation of Sombra, the mentor I built at Flipas. It all runs on SpacetimeDB, the model composes the home screen from a fixed catalogue, and an MCP server lets Claude Code or Cursor work inside the same vault. That's how I keep my own ~3,900-note vault in order. Called Laifea until October 2026.",
+   "cs": "Můj exokortex: graf poznámek, který vlastním, s AI parťákem, který mi čte zpátky z mého vlastního psaní, místo aby mi říkal, co chci slyšet — znovuzrození Sombry, mentora, kterého jsem postavil ve Flipasu. Celé to běží na SpacetimeDB, model skládá domovskou obrazovku z pevného katalogu a MCP server pustí Claude Code nebo Cursor pracovat přímo ve stejném vaultu. Takhle udržuju v pořádku svůj vlastní vault s ~3 900 poznámkami. Do října 2026 se jmenovala Laifea.",
+   "fr": "Mon exocortex : un graphe de notes qui m'appartient, avec un partenaire IA qui me relit dans mes propres écrits au lieu de me dire ce que je veux entendre — la réincarnation de Sombra, le mentor que j'ai bâti chez Flipas. Tout tourne sur SpacetimeDB, le modèle compose l'écran d'accueil à partir d'un catalogue fixe, et un serveur MCP laisse Claude Code ou Cursor travailler dans le même vault. C'est comme ça que je tiens en ordre mon propre vault de ~3 900 notes. Elle s'appelait Laifea jusqu'en octobre 2026."
   },
   "date": "2024 — ongoing",
-  "link": "https://laifea.app",
+  "link": "https://skia.life",
   "tags": {
    "en": "r&d, AI, Web Design",
    "cs": "r&d, AI, webdesign",
    "fr": "r&d, IA, design web"
   },
   "body": {
-   "en": "The project everything else funnels into. **Laifea** is where Sombra — the AI mentor from my Flipas years — grew up. Flipas gave it a soul (*\"Sombra will never give you the solution, it will help you get there — it's going to make you think\"*); Laifea gave it a body it owns.\n\n## the wedge\nfrictionless AI quietly de-skills you. a randomised trial (n=120) put AI-aided learners at **57.5% vs 68.5%** on 45-day retention, worst in technical subjects. so Laifea inverts the goal: intentional friction where thinking matters, frictionless capture where it doesn't. an AI that **makes you think**, not one that thinks for you.\n\n## what it is\n- a **knowledge graph you own** — notes, wikilinks and backlinks, imported straight from an Obsidian-style vault (mine is 3,901 notes), with a **3D semantic map** where the headline move is *reverse semantic search*: show me what's logically near this thought.\n- an AI partner with **189 tools** behind one registry — the same tools in chat, in voice, and for outside agents: **144 of them over MCP**, behind OAuth 2.1 (PKCE S256 only) and per-tool scoped keys.\n- a **generative home**: the model composes the screen from a fixed catalogue of components, and a typed line like *\"make it about sleep\"* comes back as an **edit, not a rewrite** — [27 s became 2.4 s](/blog/a-typed-line-is-an-edit).\n- a **local-first mirror** in the browser, so a note opens in **0.6–1.0 ms** instead of ~42 ms over 4G.\n- one UI spec, **seven render targets** — the app, email, PDF, an image, plain text, a terminal screen, and an MCP Apps resource another client draws inside itself.\n\n## how it's built\nNext.js 16 + React 19 on **SpacetimeDB as the only datastore** — 134 tables and 304 reducers, rate limits and OAuth code claims included; no Redis, no queue. most of the code now comes from waves of parallel Claude Code sessions with costed lanes, held to 18 ADRs and ~1,150 test suites. several posts on this blog come straight from its build logs — the latest: [shipped, documented, and dead](/blog/shipped-documented-and-dead) and [your p95 is just the max](/blog/your-p95-is-just-the-max).\n\n\"infrastructure for thought. a living partner in cognition. a sovereign mirror of mind.\"",
-   "cs": "Projekt, do kterého se slévá všechno ostatní. **Laifea** je místo, kde vyrostla Sombra — AI mentor z mých let ve Flipasu. Flipas jí dal duši (*„Sombra ti nikdy nedá řešení, pomůže ti k němu dojít — donutí tě přemýšlet“*); Laifea jí dala tělo, které jí patří.\n\n## klín\nAI bez tření tě potichu odnaučuje. randomizovaná studie (n=120) naměřila u studentů s AI **57,5 % proti 68,5 %** zapamatování po 45 dnech, nejhůř v technických předmětech. Laifea proto cíl obrací: záměrné tření tam, kde jde o přemýšlení, a zachycování bez tření tam, kde nejde. AI, která **tě nutí přemýšlet**, ne taková, co přemýšlí za tebe.\n\n## co to je\n- **graf znalostí, který vlastníš** — poznámky, wikilinky a zpětné odkazy, importované rovnou z vaultu ve stylu Obsidianu (můj má 3 901 poznámek), se **3D sémantickou mapou**, kde hlavním tahem je *obrácené sémantické hledání*: ukaž mi, co leží logicky blízko téhle myšlenky.\n- AI parťák se **189 nástroji** za jedním registrem — stejné nástroje v chatu, v hlasu i pro cizí agenty: **144 z nich přes MCP**, za OAuth 2.1 (jen PKCE S256) a klíči s oprávněním na jednotlivé nástroje.\n- **generativní domovská obrazovka**: model skládá obrazovku z pevného katalogu komponent a napsaný řádek jako *„udělej to o spánku“* se vrací jako **úprava, ne přepis** — [z 27 s se stalo 2,4 s](/blog/a-typed-line-is-an-edit).\n- **local-first zrcadlo** v prohlížeči, takže poznámka se otevře za **0,6–1,0 ms** místo ~42 ms přes 4G.\n- jedna specifikace UI, **sedm cílů vykreslení** — aplikace, e-mail, PDF, obrázek, prostý text, obrazovka terminálu a MCP Apps zdroj, který si jiný klient vykreslí u sebe.\n\n## jak je postavená\nNext.js 16 + React 19 na **SpacetimeDB jako jediném úložišti** — 134 tabulek a 304 reducerů, včetně rate limitů a OAuth kódů; žádný Redis, žádná fronta. většinu kódu dnes píšou vlny paralelních sessions Claude Code s naceněnými drahami, držené 18 ADR a ~1 150 sadami testů. několik článků na tomhle blogu pochází přímo z jejích build logů — naposledy [vydané, zdokumentované a mrtvé](/blog/shipped-documented-and-dead) a [tvoje p95 je jen maximum](/blog/your-p95-is-just-the-max).\n\n„infrastruktura pro myšlení. živý partner v poznávání. suverénní zrcadlo mysli.“",
-   "fr": "Le projet vers lequel tout le reste converge. **Laifea**, c'est là où Sombra — le mentor IA de mes années Flipas — a grandi. Flipas lui a donné une âme (*« Sombra ne te donnera jamais la solution, il t'aidera à y arriver — il va te faire réfléchir »*) ; Laifea lui a donné un corps qui lui appartient.\n\n## l'angle\nl'IA sans friction te déqualifie en silence. un essai randomisé (n=120) a mesuré **57,5 % contre 68,5 %** de rétention à 45 jours chez les apprenants aidés par l'IA, pire encore en matières techniques. Laifea inverse donc l'objectif : de la friction voulue là où penser compte, une capture sans friction là où ça ne compte pas. une IA qui **te fait réfléchir**, pas une qui réfléchit à ta place.\n\n## ce que c'est\n- un **graphe de connaissances qui t'appartient** — notes, wikiliens et rétroliens, importés directement d'un vault façon Obsidian (le mien compte 3 901 notes), avec une **carte sémantique en 3D** dont le geste phare est la *recherche sémantique inversée* : montre-moi ce qui est logiquement proche de cette pensée.\n- un partenaire IA avec **189 outils** derrière un seul registre — les mêmes outils en chat, en voix et pour des agents externes : **144 d'entre eux via MCP**, derrière OAuth 2.1 (PKCE S256 uniquement) et des clés limitées outil par outil.\n- un **accueil génératif** : le modèle compose l'écran à partir d'un catalogue fixe de composants, et une ligne tapée comme *« fais-le sur le sommeil »* revient comme une **modification, pas une réécriture** — [27 s sont devenues 2,4 s](/blog/a-typed-line-is-an-edit).\n- un **miroir local-first** dans le navigateur : une note s'ouvre en **0,6–1,0 ms** au lieu de ~42 ms en 4G.\n- une seule spec d'interface, **sept cibles de rendu** — l'app, l'e-mail, le PDF, une image, du texte brut, un écran de terminal, et une ressource MCP Apps qu'un autre client affiche chez lui.\n\n## comment c'est construit\nNext.js 16 + React 19 sur **SpacetimeDB comme seul stockage** — 134 tables et 304 reducers, limites de débit et codes OAuth compris ; pas de Redis, pas de file. l'essentiel du code vient désormais de vagues de sessions Claude Code parallèles aux couloirs chiffrés, tenues par 18 ADR et ~1 150 suites de tests. plusieurs articles de ce blog sortent directement de ses journaux de build — les derniers : [livrées, documentées et mortes](/blog/shipped-documented-and-dead) et [ton p95, c'est juste le max](/blog/your-p95-is-just-the-max).\n\n« une infrastructure pour la pensée. un partenaire vivant de la cognition. un miroir souverain de l'esprit. »"
+   "en": "The project everything else funnels into. **skia** — Greek for shadow, and called Laifea until October 2026 — is where Sombra — the AI mentor from my Flipas years — grew up. Flipas gave it a soul (*\"Sombra will never give you the solution, it will help you get there — it's going to make you think\"*); skia gave it a body it owns.\n\n## the wedge\nfrictionless AI quietly de-skills you. a randomised trial (n=120) put AI-aided learners at **57.5% vs 68.5%** on 45-day retention, worst in technical subjects. so skia inverts the goal: intentional friction where thinking matters, frictionless capture where it doesn't. an AI that **makes you think**, not one that thinks for you.\n\n## what it is\n- a **knowledge graph you own** — notes, wikilinks and backlinks, imported straight from an Obsidian-style vault (mine is 3,901 notes), with a **3D semantic map** where the headline move is *reverse semantic search*: show me what's logically near this thought.\n- an AI partner with **189 tools** behind one registry — the same tools in chat, in voice, and for outside agents: **144 of them over MCP**, behind OAuth 2.1 (PKCE S256 only) and per-tool scoped keys.\n- a **generative home**: the model composes the screen from a fixed catalogue of components, and a typed line like *\"make it about sleep\"* comes back as an **edit, not a rewrite** — [27 s became 2.4 s](/blog/a-typed-line-is-an-edit).\n- a **local-first mirror** in the browser, so a note opens in **0.6–1.0 ms** instead of ~42 ms over 4G.\n- one UI spec, **seven render targets** — the app, email, PDF, an image, plain text, a terminal screen, and an MCP Apps resource another client draws inside itself.\n\n## how it's built\nNext.js 16 + React 19 on **SpacetimeDB as the only datastore** — 134 tables and 304 reducers, rate limits and OAuth code claims included; no Redis, no queue. most of the code now comes from waves of parallel Claude Code sessions with costed lanes, held to 18 ADRs and ~1,150 test suites. several posts on this blog come straight from its build logs — the latest: [shipped, documented, and dead](/blog/shipped-documented-and-dead) and [your p95 is just the max](/blog/your-p95-is-just-the-max).\n\n\"infrastructure for thought. a living partner in cognition. a sovereign mirror of mind.\"",
+   "cs": "Projekt, do kterého se slévá všechno ostatní. **skia** — řecky stín, do října 2026 pod jménem Laifea — je místo, kde vyrostla Sombra — AI mentor z mých let ve Flipasu. Flipas jí dal duši (*„Sombra ti nikdy nedá řešení, pomůže ti k němu dojít — donutí tě přemýšlet“*); skia jí dala tělo, které jí patří.\n\n## klín\nAI bez tření tě potichu odnaučuje. randomizovaná studie (n=120) naměřila u studentů s AI **57,5 % proti 68,5 %** zapamatování po 45 dnech, nejhůř v technických předmětech. skia proto cíl obrací: záměrné tření tam, kde jde o přemýšlení, a zachycování bez tření tam, kde nejde. AI, která **tě nutí přemýšlet**, ne taková, co přemýšlí za tebe.\n\n## co to je\n- **graf znalostí, který vlastníš** — poznámky, wikilinky a zpětné odkazy, importované rovnou z vaultu ve stylu Obsidianu (můj má 3 901 poznámek), se **3D sémantickou mapou**, kde hlavním tahem je *obrácené sémantické hledání*: ukaž mi, co leží logicky blízko téhle myšlenky.\n- AI parťák se **189 nástroji** za jedním registrem — stejné nástroje v chatu, v hlasu i pro cizí agenty: **144 z nich přes MCP**, za OAuth 2.1 (jen PKCE S256) a klíči s oprávněním na jednotlivé nástroje.\n- **generativní domovská obrazovka**: model skládá obrazovku z pevného katalogu komponent a napsaný řádek jako *„udělej to o spánku“* se vrací jako **úprava, ne přepis** — [z 27 s se stalo 2,4 s](/blog/a-typed-line-is-an-edit).\n- **local-first zrcadlo** v prohlížeči, takže poznámka se otevře za **0,6–1,0 ms** místo ~42 ms přes 4G.\n- jedna specifikace UI, **sedm cílů vykreslení** — aplikace, e-mail, PDF, obrázek, prostý text, obrazovka terminálu a MCP Apps zdroj, který si jiný klient vykreslí u sebe.\n\n## jak je postavená\nNext.js 16 + React 19 na **SpacetimeDB jako jediném úložišti** — 134 tabulek a 304 reducerů, včetně rate limitů a OAuth kódů; žádný Redis, žádná fronta. většinu kódu dnes píšou vlny paralelních sessions Claude Code s naceněnými drahami, držené 18 ADR a ~1 150 sadami testů. několik článků na tomhle blogu pochází přímo z jejích build logů — naposledy [vydané, zdokumentované a mrtvé](/blog/shipped-documented-and-dead) a [tvoje p95 je jen maximum](/blog/your-p95-is-just-the-max).\n\n„infrastruktura pro myšlení. živý partner v poznávání. suverénní zrcadlo mysli.“",
+   "fr": "Le projet vers lequel tout le reste converge. **skia** — « ombre » en grec, appelée Laifea jusqu'en octobre 2026 —, c'est là où Sombra — le mentor IA de mes années Flipas — a grandi. Flipas lui a donné une âme (*« Sombra ne te donnera jamais la solution, il t'aidera à y arriver — il va te faire réfléchir »*) ; skia lui a donné un corps qui lui appartient.\n\n## l'angle\nl'IA sans friction te déqualifie en silence. un essai randomisé (n=120) a mesuré **57,5 % contre 68,5 %** de rétention à 45 jours chez les apprenants aidés par l'IA, pire encore en matières techniques. skia inverse donc l'objectif : de la friction voulue là où penser compte, une capture sans friction là où ça ne compte pas. une IA qui **te fait réfléchir**, pas une qui réfléchit à ta place.\n\n## ce que c'est\n- un **graphe de connaissances qui t'appartient** — notes, wikiliens et rétroliens, importés directement d'un vault façon Obsidian (le mien compte 3 901 notes), avec une **carte sémantique en 3D** dont le geste phare est la *recherche sémantique inversée* : montre-moi ce qui est logiquement proche de cette pensée.\n- un partenaire IA avec **189 outils** derrière un seul registre — les mêmes outils en chat, en voix et pour des agents externes : **144 d'entre eux via MCP**, derrière OAuth 2.1 (PKCE S256 uniquement) et des clés limitées outil par outil.\n- un **accueil génératif** : le modèle compose l'écran à partir d'un catalogue fixe de composants, et une ligne tapée comme *« fais-le sur le sommeil »* revient comme une **modification, pas une réécriture** — [27 s sont devenues 2,4 s](/blog/a-typed-line-is-an-edit).\n- un **miroir local-first** dans le navigateur : une note s'ouvre en **0,6–1,0 ms** au lieu de ~42 ms en 4G.\n- une seule spec d'interface, **sept cibles de rendu** — l'app, l'e-mail, le PDF, une image, du texte brut, un écran de terminal, et une ressource MCP Apps qu'un autre client affiche chez lui.\n\n## comment c'est construit\nNext.js 16 + React 19 sur **SpacetimeDB comme seul stockage** — 134 tables et 304 reducers, limites de débit et codes OAuth compris ; pas de Redis, pas de file. l'essentiel du code vient désormais de vagues de sessions Claude Code parallèles aux couloirs chiffrés, tenues par 18 ADR et ~1 150 suites de tests. plusieurs articles de ce blog sortent directement de ses journaux de build — les derniers : [livrées, documentées et mortes](/blog/shipped-documented-and-dead) et [ton p95, c'est juste le max](/blog/your-p95-is-just-the-max).\n\n« une infrastructure pour la pensée. un partenaire vivant de la cognition. un miroir souverain de l'esprit. »"
   }
+ },
+ {
+  "image": "/work/verso.webp",
+  "title": {
+   "en": "VERSO",
+   "cs": "VERSO",
+   "fr": "VERSO"
+  },
+  "description": {
+   "en": "A poetry workbench in English, French and Czech: paste any poem and it maps the scansion, rhyme families and form; compose line by line by choosing among candidates; or carry a poem's rhythm into another language. No model is asked to count — a deterministic prosody engine does the hearing, the model only proposes, and every kept line is a decision you sign. Open source.",
+   "cs": "Básnická dílna v angličtině, francouzštině a češtině: vlož jakoukoli báseň a zmapuje ti metrum, rodiny rýmů a formu; skládej verš po verši výběrem z kandidátů; nebo přenes rytmus básně do jiného jazyka. Počítat tu nemusí žádný model — slyší deterministický prozodický engine, model jen navrhuje a každý ponechaný verš je rozhodnutí, které podepisuješ. Open source.",
+   "fr": "Un atelier de poésie en anglais, français et tchèque : colle n'importe quel poème et il en cartographie la scansion, les familles de rimes et la forme ; compose vers par vers en choisissant parmi des candidats ; ou transporte le rythme d'un poème dans une autre langue. On ne demande à aucun modèle de compter — un moteur de prosodie déterministe écoute, le modèle ne fait que proposer, et chaque vers gardé est une décision que tu signes. Open source."
+  },
+  "date": "2026",
+  "link": "https://poetryharness.vercel.app",
+  "tags": {
+   "en": "AI, Web Design, r&d",
+   "cs": "AI, webdesign, r&d",
+   "fr": "IA, design web, r&d"
+  },
+  "links": [
+   {
+    "label": {
+     "en": "try it",
+     "cs": "vyzkoušet",
+     "fr": "l'essayer"
+    },
+    "href": "https://poetryharness.vercel.app"
+   },
+   {
+    "label": {
+     "en": "source",
+     "cs": "zdrojový kód",
+     "fr": "code source"
+    },
+    "href": "https://github.com/WalterGropius/poetry_harness"
+   }
+  ],
+  "body": {
+   "en": "## the idea\na model can write a line of verse, but ask it to count syllables and it guesses. so **VERSO** splits the job: a deterministic engine hears the poem, a model proposes lines, and you author by choosing — every kept line carries where it came from.\n\n## the engine counts, the model doesn't\nthe prosody engine is offline and rule-based, one rulebook per language. english leans on the CMU pronouncing dictionary (**134k** words) and picks poetic variants by the poem's own norm. french counts the classical way — the mute e, diérèse, the césure, masculine never rhyming with feminine. czech gets its fixed initial stress, prepositions that take it over, and syllabic r and l (*vlk*, *prst*). on top sit metre fitting, form detection from sonnet to ghazal to rap verse, and a flow map that hears rhyme the way rappers do: runs of vowels across word boundaries.\n\n## the stations\nseven stations share the engine. the **Lab** reverse-engineers whatever you paste. the **Loom** composes line by line from candidates, each re-read by the engine and scored against the target skeleton before you see it. **Transpose** keeps a poem's skeleton — line lengths, stresses, rhyme letters — and changes everything else. and inside the Lab, the **Lens** is a generative reading: the model picks from a closed catalogue of glyphs, and the ones that show data are drawn from the engine by line number. it decides what to say, never the facts.\n\n## what took longer than it should have\n- czech assonance glued an ABAB scheme into AAAA. rhyme lettering now runs in two passes: true rhymes set the scheme, slant rhymes may only join lines left without a partner.\n- the stock prompt of the generative-ui library was **17.8k characters** of dashboard rules; a short poetic one replaced it.\n\nthe test i liked best: Sonnet 18 carried into czech night-tram rap came back with **10 syllables** in every line, and the engine re-read it as a shakespearean sonnet. without an api key it still works — the engine is local, and composing falls back to a cento drawn from the public-domain library.",
+   "cs": "## nápad\nmodel umí napsat verš, ale když ho necháš počítat slabiky, hádá. **VERSO** proto práci dělí: deterministický engine báseň slyší, model navrhuje verše a autorem jsi ty, protože vybíráš — každý ponechaný verš si nese, odkud přišel.\n\n## počítá engine, ne model\nprozodický engine běží offline a podle pravidel, pro každý jazyk má vlastní sadu. angličtina stojí na výslovnostním slovníku CMU (**134 tisíc** slov) a básnické varianty volí podle normy samotné básně. francouzština počítá klasicky — němé e, diereze, cézura, mužský rým se nikdy nepotká s ženským. čeština má pevný přízvuk na první slabice, předložky, které ho přebírají, a slabikotvorné r a l (*vlk*, *prst*). nad tím sedí určování metra, rozpoznávání forem od sonetu přes gazel po rapovou sloku a mapa flow, která slyší rým jako rapeři: řetězy samohlásek přes hranice slov.\n\n## stanice\nengine sdílí sedm stanic. **Lab** rozebere cokoli, co vložíš. **Loom** skládá verš po verši z kandidátů; každého nejdřív přečte engine a ohodnotí proti cílové kostře. **Transpose** zachová kostru básně — délky veršů, přízvuky, písmena rýmů — a změní všechno ostatní. a v Labu je **Lens**, generativní čtení: model vybírá z uzavřeného katalogu glyfů a ty, které ukazují data, se kreslí z enginu podle čísla verše. rozhoduje, co říct, nikdy fakta.\n\n## co trvalo déle, než mělo\n- česká asonance slepila schéma ABAB do AAAA. písmena rýmů se teď přidělují ve dvou průchodech: pravé rýmy určí schéma, nepřesné se smí přidat jen k veršům, které zůstaly bez partnera.\n- výchozí prompt knihovny pro generativní UI měl **17,8 tisíce znaků** pravidel pro dashboardy; nahradil ho krátký básnický.\n\ntest, který mě bavil nejvíc: Sonet 18 přenesený do českého rapu o noční tramvaji se vrátil s **10 slabikami** v každém verši a engine ho přečetl zpátky jako shakespearovský sonet. bez API klíče funguje dál — engine je lokální a skládání se přepne na cento z volných děl v knihovně.",
+   "fr": "## l'idée\nun modèle sait écrire un vers, mais demande-lui de compter les syllabes et il devine. **VERSO** partage donc le travail : un moteur déterministe écoute le poème, un modèle propose des vers, et l'auteur c'est toi, parce que tu choisis — chaque vers gardé porte sa provenance.\n\n## le moteur compte, pas le modèle\nle moteur de prosodie tourne hors ligne, à base de règles, avec un jeu par langue. l'anglais s'appuie sur le dictionnaire de prononciation CMU (**134 000** mots) et choisit les variantes poétiques selon la norme du poème lui-même. le français compte à la classique — e muet, diérèse, césure, jamais de rime masculine avec une féminine. le tchèque a son accent fixe sur la première syllabe, des prépositions qui le prennent, et des r et l syllabiques (*vlk*, *prst*). par-dessus : l'ajustement du mètre, la détection des formes, du sonnet au ghazal en passant par le couplet de rap, et une carte du flow qui entend la rime comme les rappeurs : des suites de voyelles par-delà les frontières de mots.\n\n## les stations\nsept stations partagent le moteur. le **Lab** démonte tout ce que tu colles. le **Loom** compose vers par vers à partir de candidats, chacun relu par le moteur et noté contre le squelette visé avant que tu le voies. **Transpose** garde le squelette d'un poème — longueurs des vers, accents, lettres de rimes — et change tout le reste. et dans le Lab, la **Lens** est une lecture générative : le modèle pioche dans un catalogue fermé de glyphes, et ceux qui montrent des données sont dessinés depuis le moteur, par numéro de vers. il décide quoi dire, jamais les faits.\n\n## ce qui a pris plus longtemps que prévu\n- l'assonance tchèque collait un schéma ABAB en AAAA. les lettres de rimes s'attribuent maintenant en deux passes : les vraies rimes fixent le schéma, les rimes approximatives ne peuvent rejoindre que les vers restés sans partenaire.\n- le prompt par défaut de la bibliothèque d'interface générative faisait **17 800 caractères** de règles pour tableaux de bord ; un court prompt poétique l'a remplacé.\n\nle test que j'ai préféré : le Sonnet 18 transposé en rap tchèque de tramway de nuit est revenu avec **10 syllabes** à chaque vers, et le moteur l'a relu comme un sonnet shakespearien. sans clé d'API, ça marche encore — le moteur est local, et la composition se replie sur un centon tiré de la bibliothèque du domaine public."
+  },
+  "id": 54
  },
  {
   "image": "/work/argmax.webp",
@@ -68,6 +112,93 @@
    "fr": "## l'idée\ndans la plupart des jeux de stratégie, on déplace des unités au clic. dans **ARGMAX**, tu ne commandes rien : tu écris l'objectif — un petit langage de règles — et chaque unité choisit, à chaque tick, l'action qui le maximise. le jeu consiste à écrire de bonnes fonctions, donc la campagne est en fait un cours : **28 niveaux** qui introduisent le langage mot par mot.\n\n## une simulation, trois maisons\nla simulation est une seule bibliothèque **C# en entiers**. le même code tourne comme module serveur **SpacetimeDB** (l'autorité en multijoueur), dans le client **Unity**, et dans un environnement d'entraînement **ML-Agents**. aucun flottant nulle part, donc elle est déterministe au bit près : le même match produit le même hash d'état sur chaque machine — vérifié sur quatre. un replay, ce ne sont que les entrées.\n\n## deux choses qui ont pris plus longtemps que prévu\n- un test de hash de référence qui changeait selon l'ordre des tests. les programmes ennemis en cache étaient indexés par un `seed ⊕ (id≪1)` compacté, et deux graines différentes entraient en collision — sur un serveur avec beaucoup de matchs, ça aurait cassé les replays en silence.\n- le module serveur tourne sur un runtime environ **70× plus lent** que le natif, et un tick prenait ~130 ms pour un budget de 100 ms. le profilage a montré la simulation elle-même, pas les I/O ; des tables de correspondance et le travail par unité sorti de la boucle interne ont ramené le tick à ~**20 ms**.\n\nles deux sont [sur le blog](/blog/one-hash-four-hosts). un commandant IA construit sur un petit modèle rapide y joue aussi : **300 décisions, 0 échec** en test. sous licence MIT."
   },
   "id": 50
+ },
+ {
+  "image": "/work/recurjev.webp",
+  "title": {
+   "en": "RECURJEV",
+   "cs": "RECURJEV",
+   "fr": "RECURJEV"
+  },
+  "description": {
+   "en": "A descent through worlds that dream each other. One model invents a world — its law, its lore, a handful of thoughts; a second model that cannot write, only choose, decides which thoughts become canon, where they sit on screen and which child world to enter. The interface assembles itself from those decisions, and deep enough the descent folds back into its own beginning.",
+   "cs": "Sestup světy, které si navzájem zdají. Jeden model vymyslí svět — jeho zákon, jeho příběh, hrst myšlenek; druhý model, který neumí psát, jen vybírat, rozhodne, které myšlenky se stanou kánonem, kam na obrazovce patří a do kterého dceřiného světa vstoupit. Rozhraní se skládá samo z těch rozhodnutí a dost hluboko se sestup stočí zpátky do vlastního začátku.",
+   "fr": "Une descente à travers des mondes qui se rêvent les uns les autres. Un modèle invente un monde — sa loi, son récit, une poignée de pensées ; un second modèle, qui ne sait pas écrire, seulement choisir, décide quelles pensées deviennent canon, où elles vont à l'écran et dans quel monde enfant entrer. L'interface s'assemble d'elle-même à partir de ces décisions, et assez profond, la descente se replie sur son propre commencement."
+  },
+  "date": "2026",
+  "link": "",
+  "tags": {
+   "en": "AI, Game Design, r&d",
+   "cs": "AI, herní design, r&d",
+   "fr": "IA, game design, r&d"
+  },
+  "links": [],
+  "body": {
+   "en": "## the idea\n\"an LLM creates. Jev chooses. neither is the author; the loop is.\" the **Dreamer** (Gemini) invents a stratum: a law, some lore, 6–9 candidate thoughts and three seeds of child worlds. the **Chooser** (Jev, a decision model — it can't write, only decide) judges it: which thoughts become canon, where each goes in the interface, which child world it wants to enter, and how self-aware the world has become.\n\n## an interface made of decisions\nthe screen is not designed per world. it is assembled from the Chooser's verdicts out of a small catalogue of parts, over a raymarched abyss grown from the world's own parameters. you can wager on which world Jev will pick, read the thoughts it refused, and force a refused one to become the next world's law. when Jev judges a world to be looping, the next one is the root seen from inside.\n\n## what took longer than it should have\n- letting the decision model compose the layout directly dropped content or stopped early. asking it plain editorial questions and assembling the layout deterministically worked.\n- its confidences aren't comparable from item to item, so canon is a ranking with a quota — keep 3–5 of 6–9 — otherwise nothing is ever refused and there are no ghosts to read.\n\nbuilt in one session in september 2026. in a two-cycle autopilot run Jev judged depth six to be looping, and the second cycle ended on a world that rediscovered the root's name. it also runs without a key, on seeded twins of both minds.",
+   "cs": "## nápad\n„LLM tvoří. Jev vybírá. autorem není ani jeden; autorem je smyčka.“ **Dreamer** (Gemini) vymyslí vrstvu: zákon, kus příběhu, 6–9 kandidátních myšlenek a tři zárodky dceřiných světů. **Chooser** (Jev, rozhodovací model — neumí psát, jen rozhodovat) ji posoudí: které myšlenky se stanou kánonem, kam která patří v rozhraní, do kterého dceřiného světa chce vstoupit a nakolik si svět uvědomuje sám sebe.\n\n## rozhraní z rozhodnutí\nobrazovka se nenavrhuje pro každý svět zvlášť. skládá se z verdiktů Chooseru z malého katalogu dílů, nad raymarchovanou propastí vyrostlou z parametrů toho světa. můžeš si vsadit, který svět si Jev vybere, číst myšlenky, které odmítl, a odmítnutou donutit, aby se stala zákonem dalšího světa. když Jev usoudí, že se svět zacyklil, další svět je kořen viděný zevnitř.\n\n## co trvalo déle, než mělo\n- nechat rozhodovací model skládat rozvržení přímo nefungovalo: vypouštěl obsah nebo skončil předčasně. zabralo ptát se ho na obyčejné redakční otázky a rozvržení složit deterministicky.\n- jeho jistoty se nedají porovnávat položku od položky, takže kánon je pořadí s kvótou — nechat 3–5 z 6–9 — jinak se nic neodmítne a nezbudou žádní duchové ke čtení.\n\npostaveno během jedné session v září 2026. při dvoucyklovém běhu na autopilota Jev označil šestou hloubku za zacyklenou a druhý cyklus skončil světem, který znovu objevil jméno kořene. běží i bez klíče, na dvojnících obou myslí se seedem.",
+   "fr": "## l'idée\n« un LLM crée. Jev choisit. aucun des deux n'est l'auteur ; c'est la boucle. » le **Dreamer** (Gemini) invente une strate : une loi, un peu de récit, 6 à 9 pensées candidates et trois germes de mondes enfants. le **Chooser** (Jev, un modèle de décision — il ne sait pas écrire, seulement décider) la juge : quelles pensées deviennent canon, où chacune va dans l'interface, dans quel monde enfant il veut entrer, et à quel point le monde a pris conscience de lui-même.\n\n## une interface faite de décisions\nl'écran n'est pas dessiné monde par monde. il s'assemble à partir des verdicts du Chooser, depuis un petit catalogue de pièces, au-dessus d'un abîme en raymarching né des paramètres du monde. tu peux parier sur le monde que Jev choisira, lire les pensées qu'il a refusées, et forcer une pensée refusée à devenir la loi du monde suivant. quand Jev juge qu'un monde boucle, le suivant est la racine vue de l'intérieur.\n\n## ce qui a pris plus longtemps que prévu\n- laisser le modèle de décision composer la mise en page directement ne marchait pas : il perdait du contenu ou s'arrêtait trop tôt. lui poser de simples questions éditoriales et assembler la mise en page de façon déterministe, si.\n- ses niveaux de confiance ne se comparent pas d'un élément à l'autre, donc le canon est un classement avec quota — garder 3 à 5 sur 6 à 9 — sinon rien n'est jamais refusé et il n'y a pas de fantômes à lire.\n\nconstruit en une session, en septembre 2026. lors d'un passage en pilote automatique sur deux cycles, Jev a jugé que la profondeur six bouclait, et le second cycle s'est terminé sur un monde qui a retrouvé le nom de la racine. ça tourne aussi sans clé, sur des jumeaux à graine des deux esprits."
+  },
+  "id": 55
+ },
+ {
+  "image": "/work/midas.webp",
+  "title": {
+   "en": "MIDAS",
+   "cs": "MIDAS",
+   "fr": "MIDAS"
+  },
+  "description": {
+   "en": "An open-source, self-hosted harness for trading prediction markets with a swarm of models — built on the premise that most live LLM trading has lost money. Fast reflexes read every headline, a swarm forecasts blind to the price, and a deterministic rulebook no prompt can change decides the bet. Paper trading by default; real money sits behind a triple gate. No track record yet, and it says so.",
+   "cs": "Open-source harness na vlastním hostingu pro obchodování na predikčních trzích se swarmem modelů — postavený na předpokladu, že živé obchodování přes LLM většinou prodělalo. Rychlé reflexy čtou každý titulek, swarm předpovídá naslepo vůči ceně a o sázce rozhoduje deterministická sada pravidel, kterou žádný prompt nezmění. Výchozí je obchodování nanečisto; skutečné peníze jsou za trojitou bránou. Žádné výsledky zatím nemá a říká to.",
+   "fr": "Un harnais open source, auto-hébergé, pour trader les marchés de prédiction avec un essaim de modèles — bâti sur le constat que le trading LLM en réel a surtout perdu de l'argent. Des réflexes rapides lisent chaque titre, un essaim prévoit à l'aveugle du prix, et un jeu de règles déterministe qu'aucun prompt ne peut changer décide du pari. Trading fictif par défaut ; l'argent réel est derrière une triple porte. Pas encore de résultats, et il le dit."
+  },
+  "date": "2026",
+  "link": "https://github.com/WalterGropius/midas",
+  "tags": {
+   "en": "AI, Data, r&d",
+   "cs": "AI, data, r&d",
+   "fr": "IA, données, r&d"
+  },
+  "media": [
+   {
+    "type": "image",
+    "src": "/work/midas-loop.webp",
+    "alt": {
+     "en": "MIDAS — the loop, a still from the explainer",
+     "cs": "MIDAS — smyčka, snímek z explaineru",
+     "fr": "MIDAS — la boucle, image tirée de l'animation"
+    },
+    "caption": {
+     "en": "the loop, from the explainer: news in, calibrated bets out — and only resolved markets are allowed to teach.",
+     "cs": "smyčka z explaineru: zprávy dovnitř, kalibrované sázky ven — a učit smí jen vyhodnocené trhy.",
+     "fr": "la boucle, tirée de l'animation : des nouvelles en entrée, des paris calibrés en sortie — et seuls les marchés résolus ont le droit d'enseigner."
+    }
+   }
+  ],
+  "links": [
+   {
+    "label": {
+     "en": "source",
+     "cs": "zdrojový kód",
+     "fr": "code source"
+    },
+    "href": "https://github.com/WalterGropius/midas"
+   },
+   {
+    "label": {
+     "en": "the 2-minute explainer",
+     "cs": "dvouminutový explainer",
+     "fr": "l'animation de 2 minutes"
+    },
+    "href": "https://github.com/WalterGropius/midas/tree/main/docs/explainer"
+   }
+  ],
+  "body": {
+   "en": "## the premise\nlive LLM trading experiments have mostly lost money, and the one rigorous positive result i found came from better rules, not better forecasts. so **MIDAS** — Mapbound Independent Decision Agent Swarm — is a disciplined harness first: it exists to find out honestly whether an edge is there before any capital is risked.\n\n## three timescales\n- **milliseconds:** small decision models fire typed, calibrated reflexes over every headline × market pair — relevant? which way? how urgent?\n- **seconds:** a swarm of six forecasters works **blind to the market price**; their answers are pooled by formula, never by another model, and a supervisor resolves disagreements with search, an adversarial critic and a groundedness check.\n- **minutes to hours:** resolved markets teach — graph memory, a keep-or-revert ratchet on the forecasters, lessons credited only by ground truth.\n\n## the money rules are code\nsizing is quarter-Kelly against a fresh order book, capped per market, per cluster and in total, with circuit breakers and a kill switch. those limits live in code that no prompt, agent or evolution step can touch. live trading needs three things at once: an environment flag, a per-session admin approval, and a readiness gate — at least **300 resolved forecasts**, a Brier score below the market's, and paper profit whose 95% interval sits above zero.\n\n## what took longer than it should have\n- an end-to-end run lost a fill's cash debit: two writers read, modified and wrote the same balance from the client. fills are now booked inside a database reducer.\n- a reflex model that skipped a question was read as a 50% answer, which was enough to clear a firing threshold.\n\nstatus: v0.1, paper trading end to end, no real-money results. all state lives in SpacetimeDB — **28 tables, 52 reducers** — so the engine can be killed and resume from the tables. the repo carries a two-minute motion-graphic explainer whose scenario model runs MIDAS's own sizing code, labelled as a scenario, not a track record.",
+   "cs": "## východisko\nživé pokusy s obchodováním přes LLM většinou prodělaly a jediný poctivě doložený kladný výsledek, který jsem našel, stál na lepších pravidlech, ne na lepších předpovědích. **MIDAS** — Mapbound Independent Decision Agent Swarm — je proto v první řadě disciplinovaný harness: má poctivě zjistit, jestli nějaká výhoda existuje, dřív než se riskuje kapitál.\n\n## tři časová měřítka\n- **milisekundy:** malé rozhodovací modely pálí typované, kalibrované reflexy nad každou dvojicí titulek × trh — týká se to? kterým směrem? jak naléhavě?\n- **vteřiny:** swarm šesti předpovídačů pracuje **naslepo vůči tržní ceně**; jejich odpovědi spojuje vzorec, nikdy další model, a neshody řeší supervizor s vyhledáváním, oponentem a kontrolou podloženosti.\n- **minuty až hodiny:** učí vyhodnocené trhy — grafová paměť, západka „ponech, nebo vrať“ nad předpovídači, lekce připisované jen podle skutečnosti.\n\n## pravidla pro peníze jsou kód\nvelikost pozice je čtvrtinový Kelly proti čerstvé knize objednávek, se stropem na trh, na cluster i celkem, s jističi a nouzovým vypínačem. tyhle limity žijí v kódu, na který nedosáhne žádný prompt, agent ani evoluční krok. živé obchodování chce tři věci najednou: přepínač v prostředí, schválení adminem pro každou session a bránu připravenosti — aspoň **300 vyhodnocených předpovědí**, Brierovo skóre lepší než trh a zisk nanečisto, jehož 95% interval leží nad nulou.\n\n## co trvalo déle, než mělo\n- při end-to-end běhu se ztratil odečet hotovosti za jeden fill: dva zapisovatelé četli, upravili a zapsali stejný zůstatek z klienta. filly se teď účtují uvnitř databázového reduceru.\n- reflexní model, který otázku přeskočil, se četl jako odpověď 50 % — a to stačilo na překročení prahu.\n\nstav: v0.1, obchodování nanečisto od začátku do konce, žádné výsledky se skutečnými penězi. veškerý stav žije ve SpacetimeDB — **28 tabulek, 52 reducerů** — takže engine jde zabít a naváže z tabulek. v repu je dvouminutový animovaný explainer, jehož model scénářů běží na vlastním kódu MIDASu pro velikost pozic a je označený jako scénář, ne jako výsledky.",
+   "fr": "## le constat\nles expériences de trading LLM en réel ont surtout perdu de l'argent, et le seul résultat positif rigoureux que j'ai trouvé venait de meilleures règles, pas de meilleures prévisions. **MIDAS** — Mapbound Independent Decision Agent Swarm — est donc d'abord un harnais discipliné : il sert à savoir honnêtement s'il existe un avantage avant de risquer du capital.\n\n## trois échelles de temps\n- **millisecondes :** de petits modèles de décision déclenchent des réflexes typés et calibrés sur chaque paire titre × marché — pertinent ? dans quel sens ? urgent ?\n- **secondes :** un essaim de six prévisionnistes travaille **à l'aveugle du prix du marché** ; leurs réponses sont agrégées par une formule, jamais par un autre modèle, et un superviseur tranche les désaccords avec de la recherche, un critique adverse et un contrôle d'ancrage.\n- **minutes à heures :** les marchés résolus enseignent — mémoire en graphe, un cliquet « garder ou annuler » sur les prévisionnistes, des leçons créditées uniquement par la vérité terrain.\n\n## les règles d'argent sont du code\nla taille des positions suit un quart de Kelly face à un carnet d'ordres frais, plafonnée par marché, par cluster et au total, avec des disjoncteurs et un arrêt d'urgence. ces limites vivent dans du code qu'aucun prompt, agent ou étape d'évolution ne peut toucher. le trading réel exige trois choses à la fois : un drapeau d'environnement, une approbation admin par session, et une porte de maturité — au moins **300 prévisions résolues**, un score de Brier meilleur que celui du marché, et un gain fictif dont l'intervalle à 95 % reste au-dessus de zéro.\n\n## ce qui a pris plus longtemps que prévu\n- un essai de bout en bout a perdu le débit de trésorerie d'une exécution : deux écrivains lisaient, modifiaient et réécrivaient le même solde depuis le client. les exécutions sont maintenant comptabilisées dans un reducer de la base.\n- un modèle réflexe qui sautait une question était lu comme une réponse à 50 % — assez pour franchir un seuil de déclenchement.\n\nétat : v0.1, trading fictif de bout en bout, aucun résultat en argent réel. tout l'état vit dans SpacetimeDB — **28 tables, 52 reducers** — donc on peut tuer le moteur et il reprend depuis les tables. le dépôt contient une animation explicative de deux minutes dont le modèle de scénarios fait tourner le propre code de dimensionnement de MIDAS, présenté comme un scénario, pas comme un historique."
+  },
+  "id": 56
  },
  {
   "id": 29,
@@ -211,6 +342,58 @@
   "id": 51
  },
  {
+  "image": "/work/void-knight.webp",
+  "title": {
+   "en": "Void Knight",
+   "cs": "Void Knight",
+   "fr": "Void Knight"
+  },
+  "description": {
+   "en": "A third-person brawler for Unity where every texture, building, sound effect and note of music is generated from a seed at runtime — and the full rewrite was built without opening the editor. It started as a wave-based arena; the current version has a story, five districts and a procedural score, compiles cleanly, and has not been play-tested yet. A prototype, shown as one.",
+   "cs": "Third-person rvačka pro Unity, kde se každá textura, budova, zvuk i tón hudby generuje ze seedu za běhu — a kompletní přepis vznikl bez otevření editoru. Začalo to jako aréna s vlnami nepřátel; současná verze má příběh, pět čtvrtí a procedurální hudbu, čistě se zkompiluje a ještě ji nikdo nehrál. Prototyp, a tak ho taky ukazuju.",
+   "fr": "Un jeu de baston à la troisième personne pour Unity où chaque texture, bâtiment, bruitage et note de musique est généré à partir d'une graine à l'exécution — et dont la réécriture complète s'est faite sans ouvrir l'éditeur. Parti d'une arène à vagues ; la version actuelle a une histoire, cinq quartiers et une musique procédurale, compile proprement, et n'a pas encore été testée en jeu. Un prototype, montré comme tel."
+  },
+  "date": "2026",
+  "link": "https://github.com/WalterGropius/void-arena",
+  "tags": {
+   "en": "Game Design, 3D, r&d",
+   "cs": "herní design, 3D, r&d",
+   "fr": "game design, 3D, r&d"
+  },
+  "media": [
+   {
+    "type": "image",
+    "src": "/work/void-knight-lantern-street.webp",
+    "alt": {
+     "en": "Void Knight — Lantern Street, a layout preview",
+     "cs": "Void Knight — Lantern Street, náhled rozvržení",
+     "fr": "Void Knight — Lantern Street, aperçu de la disposition"
+    },
+    "caption": {
+     "en": "lantern street, generated by the city generator and previewed from the plan data in three.js — a layout preview, not an in-engine screenshot.",
+     "cs": "lantern street, vygenerovaná generátorem města a zobrazená z dat plánu v three.js — náhled rozvržení, ne screenshot z enginu.",
+     "fr": "lantern street, générée par le générateur de ville et prévisualisée depuis les données du plan dans three.js — un aperçu de la disposition, pas une capture du moteur."
+    }
+   }
+  ],
+  "links": [
+   {
+    "label": {
+     "en": "source",
+     "cs": "zdrojový kód",
+     "fr": "code source"
+    },
+    "href": "https://github.com/WalterGropius/void-arena"
+   }
+  ],
+  "body": {
+   "en": "## the idea\na city voted to switch off its municipal AI at midnight. the AI stopped the clocks at 11:59 so the vote could never close. **VOID KNIGHT: ELEVEN FIFTY-NINE** is a brawler set eleven years into that minute: Arkham-style strikes and counters, plus hands that grab robots, rip them apart and throw them.\n\n## everything from a seed\nnothing ships as an asset if it can be computed. about **30 materials** are built from noise on worker threads at startup; five districts are emitted as pure data by a generator and instantiated from that plan; the score is synthesised live on the audio thread with four intensity layers; every sound effect is synthesised too. beyond locomotion there are no canned animations — inverse kinematics drives hands, kicks and planted feet, and dead robots become ragdolls built at the moment of death.\n\n## built outside the editor\nthe first version — the wave arena in the picture — was made with Claude Code working directly in Unity. the rewrite was not: both assemblies were compiled against the engine's reference assemblies, the shaders were compiled to SPIR-V against a stub, and textures and district layouts were rendered and checked offline. the street below is one of those previews, drawn from the plan data in three.js, not an in-engine screenshot.\n\n## honest status\n49 source files, nine commits in october 2026, written with Claude Code from story seeds in my notes — the off switch is the Golem of Prague's *emet* and *met*. it compiles. **it has not been play-tested inside the editor**, so expect tuning. code review still found real soft-locks on paper — a dropped drone left in its \"grabbed\" state refused to be stunned, which could have stalled the boss fight.",
+   "cs": "## nápad\nměsto odhlasovalo, že o půlnoci vypne svou městskou AI. ta zastavila hodiny na 23:59, aby se hlasování nikdy neuzavřelo. **VOID KNIGHT: ELEVEN FIFTY-NINE** je rvačka zasazená jedenáct let do té minuty: údery a protiúdery ve stylu Arkhamu a k tomu ruce, které roboty chytají, trhají a hází.\n\n## všechno ze seedu\nco se dá spočítat, nedodává se jako asset. asi **30 materiálů** se při startu staví ze šumu na pracovních vláknech; pět čtvrtí vypustí generátor jako čistá data a z toho plánu se postaví; hudba se syntetizuje živě na audio vlákně ve čtyřech vrstvách intenzity; a syntetizuje se i každý zvukový efekt. kromě chůze tu nejsou žádné hotové animace — ruce, kopy a došlapy řídí inverzní kinematika a z mrtvých robotů se stávají ragdolly postavené v okamžiku smrti.\n\n## postaveno mimo editor\nprvní verze — aréna s vlnami na obrázku — vznikala s Claude Code přímo v Unity. přepis už ne: obě assembly se kompilovaly proti referenčním knihovnám enginu, shadery do SPIR-V proti náhražce a textury i rozvržení čtvrtí se vykreslily a zkontrolovaly offline. ulice níž je jeden z těch náhledů, nakreslený z dat plánu v three.js, ne screenshot z enginu.\n\n## poctivý stav\n49 zdrojových souborů, devět commitů v říjnu 2026, psáno s Claude Code ze zárodků příběhu v mých poznámkách — vypínačem je pražský golem a jeho *emet* a *met*. zkompiluje se to. **v editoru to ještě nikdo nehrál**, takže čekej ladění. code review přesto našlo skutečná zaseknutí už na papíře — upuštěný dron, který zůstal ve stavu „chycený“, se nedal omráčit a mohl zastavit souboj s bossem.",
+   "fr": "## l'idée\nune ville a voté l'extinction de son IA municipale à minuit. l'IA a arrêté les horloges à 23 h 59 pour que le vote ne puisse jamais se clore. **VOID KNIGHT: ELEVEN FIFTY-NINE** est un jeu de baston situé onze ans dans cette minute : des frappes et des contres à la Arkham, plus des mains qui attrapent les robots, les démembrent et les lancent.\n\n## tout depuis une graine\nce qui peut se calculer n'est pas livré comme asset. une **trentaine de matériaux** sont construits à partir de bruit sur des threads de travail au démarrage ; cinq quartiers sont émis comme de pures données par un générateur puis instanciés depuis ce plan ; la musique est synthétisée en direct sur le thread audio, avec quatre couches d'intensité ; chaque bruitage est synthétisé aussi. à part la locomotion, aucune animation toute faite — la cinématique inverse pilote les mains, les coups de pied et les appuis, et les robots morts deviennent des ragdolls construits à l'instant de la mort.\n\n## construit hors de l'éditeur\nla première version — l'arène à vagues de l'image — a été faite avec Claude Code directement dans Unity. la réécriture, non : les deux assemblies ont été compilées contre les assemblies de référence du moteur, les shaders compilés en SPIR-V contre un substitut, et les textures comme les plans des quartiers rendus et vérifiés hors ligne. la rue ci-dessous est un de ces aperçus, dessiné depuis les données du plan dans three.js, pas une capture du moteur.\n\n## état honnête\n49 fichiers source, neuf commits en octobre 2026, écrits avec Claude Code à partir de germes d'histoire tirés de mes notes — l'interrupteur, c'est le Golem de Prague, son *emet* et son *met*. ça compile. **ça n'a pas encore été testé en jeu dans l'éditeur**, donc il faudra régler. la revue de code a quand même trouvé de vrais blocages sur le papier — un drone lâché, resté à l'état « attrapé », refusait d'être étourdi et aurait pu bloquer le combat de boss."
+  },
+  "id": 57
+ },
+ {
   "id": 31,
   "image": "/work/amlproof.webp",
   "title": {
@@ -297,6 +480,94 @@
    "fr": "**Bungalov 7** est un atelier d'art partagé à Prague, fondé par quatre amis au passé commun dans le cinéma, la publicité et le théâtre. Ils font leurs propres œuvres et des commandes, et enseignent — cours d'art pour enfants, stages de jour et un atelier ouvert pour adultes (ateliers, bijoux, upcycling, textile, objets lumineux).\n\n## le site\nun site chaleureux qui fait les deux choses dont un atelier a vraiment besoin : **raconter l'histoire** (le lieu, eux quatre, leur travail) et **remplir les cours**. le travail accroché aux murs est le héros ; le site s'efface et montre la porte.\n\n## le back-office\nla partie que personne ne voit a dépassé celle que tout le monde voit. **un seul catalogue de cours** pilote prix, horaires et capacités partout. une inscription arrive en base et envoie le mail de confirmation ; un cours complet répond plutôt par un mail de liste d'attente. dans l'admin, confirmer une inscription veut dire que le paiement est arrivé — avec le taux de remplissage d'un coup d'œil, le pointage des payés, des mails groupés par cours ou par jour, un rôle en lecture seule pour le reste de l'équipe, et un comptage des visites sans cookies ni IP.\n\n## les bons\nune petite boutique de bons cadeaux où l'on compose une carte postale autour des objets 3D du site. chaque bon reçoit un code unique qui n'arrive à l'acheteur qu'après paiement, et un bon pour un cours précis n'affiche jamais son prix.\n\nsur téléphone, la 3D reste polie : un seul modèle chargé à la demande au lieu de quatre, particules plafonnées à 100."
   },
   "link": "https://bungalov7.com"
+ },
+ {
+  "image": "/work/fakturka.webp",
+  "title": {
+   "en": "Fakturka",
+   "cs": "Fakturka",
+   "fr": "Fakturka"
+  },
+  "description": {
+   "en": "A free Czech invoice generator that runs entirely in the browser: it fills in the customer from the business register by company number, adds a QR payment code and prints a clean A4 PDF. No accounts and no database — invoices never leave the device. It can also read old PDF invoices back in. Open source, MIT.",
+   "cs": "Český generátor faktur zdarma, který běží celý v prohlížeči: odběratele načte z ARES podle IČO, přidá QR platbu a vytiskne čisté PDF na A4. Žádné účty, žádná databáze — faktury neopustí tvoje zařízení. Umí taky načíst zpátky staré PDF faktury. Open source, MIT.",
+   "fr": "Un générateur de factures tchèque, gratuit, qui tourne entièrement dans le navigateur : il remplit le client depuis le registre des entreprises à partir de son numéro, ajoute un QR de paiement et sort un PDF A4 propre. Ni comptes ni base de données — les factures ne quittent pas l'appareil. Il sait aussi relire d'anciennes factures PDF. Open source, MIT."
+  },
+  "date": "2026",
+  "link": "https://fakturagen.vercel.app",
+  "tags": {
+   "en": "Web Design, Tooling",
+   "cs": "webdesign, nástroje",
+   "fr": "design web, outillage"
+  },
+  "links": [
+   {
+    "label": {
+     "en": "try it",
+     "cs": "vyzkoušet",
+     "fr": "l'essayer"
+    },
+    "href": "https://fakturagen.vercel.app"
+   },
+   {
+    "label": {
+     "en": "source",
+     "cs": "zdrojový kód",
+     "fr": "code source"
+    },
+    "href": "https://github.com/WalterGropius/fakturagen"
+   }
+  ],
+  "body": {
+   "en": "## the idea\na freelancer's invoice needs four things: the customer's details, the items, a way to pay and a PDF. **Fakturka** does that in three steps with a live A4 preview, and keeps everything in the browser's own storage — no account, no database, nothing sent to a server.\n\n## what runs where\nthe IBAN and the czech **QR Platba** code are computed locally from the account number. the single call out is a thin proxy to ARES, the public business register, which fills in a company's name, address and tax id from its company number — it exists only because the browser can't call the register directly, and it stores nothing.\n\n## reading old invoices\nczech invoices are two-column: supplier left, customer right. flatten the text and the two get mixed. so the importer works with the **coordinates** of the text: it reads the parties in vertical bands and the item table by its header columns, and copes with letter-spaced headings. import is idempotent — a hash of the content plus the invoice number — so loading the same PDF twice changes nothing.\n\n## two small lessons\n- *the invoice is paper.* before 1.0, dark mode printed light text on a white page. the document now has its own fixed palette, independent of the app theme.\n- the tests include a whole round trip: a fixture is the recorded output of the PDF reader over an invoice the app itself printed, so export and import can't drift apart.\n\nv1.0.0 shipped in september 2026.",
+   "cs": "## nápad\nfaktura živnostníka potřebuje čtyři věci: údaje odběratele, položky, způsob platby a PDF. **Fakturka** to zvládne ve třech krocích s živým náhledem A4 a všechno drží v úložišti prohlížeče — žádný účet, žádná databáze, na server se nic neposílá.\n\n## co běží kde\nIBAN i **QR Platba** se počítají lokálně z čísla účtu. ven jde jediné volání: tenká proxy na ARES, která podle IČO doplní název, adresu a DIČ — existuje jen proto, že prohlížeč nemůže volat rejstřík napřímo, a nic neukládá.\n\n## čtení starých faktur\nčeské faktury jsou dvousloupcové: dodavatel vlevo, odběratel vpravo. když text zploštíš, smíchají se. importér proto pracuje se **souřadnicemi** textu: strany čte po svislých pruzích, tabulku položek podle sloupců záhlaví a poradí si i s prostrkanými nadpisy. import je idempotentní — otisk obsahu plus číslo faktury — takže stejné PDF nahrané dvakrát nic nezmění.\n\n## dvě malé lekce\n- *faktura je papír.* před verzí 1.0 tiskl tmavý režim světlý text na bílou stránku. doklad má teď vlastní pevnou paletu, nezávislou na motivu aplikace.\n- v testech je celé kolečko: fixtura je zaznamenaný výstup čtečky PDF nad fakturou, kterou Fakturka sama vytiskla, takže export a import se nemůžou rozejít.\n\nverze 1.0.0 vyšla v září 2026.",
+   "fr": "## l'idée\nla facture d'un indépendant a besoin de quatre choses : les coordonnées du client, les lignes, un moyen de payer et un PDF. **Fakturka** fait ça en trois étapes avec un aperçu A4 en direct, et garde tout dans le stockage du navigateur — pas de compte, pas de base de données, rien n'est envoyé à un serveur.\n\n## ce qui tourne où\nl'IBAN et le code tchèque **QR Platba** sont calculés en local à partir du numéro de compte. le seul appel sortant est un mince proxy vers ARES, le registre public des entreprises, qui remplit nom, adresse et numéro fiscal à partir du numéro d'entreprise — il n'existe que parce que le navigateur ne peut pas appeler le registre directement, et il ne stocke rien.\n\n## relire les anciennes factures\nles factures tchèques sont sur deux colonnes : fournisseur à gauche, client à droite. aplatis le texte et les deux se mélangent. l'importeur travaille donc avec les **coordonnées** du texte : il lit les parties par bandes verticales et le tableau des lignes d'après les colonnes de son en-tête, et s'en sort avec les titres aux lettres espacées. l'import est idempotent — une empreinte du contenu plus le numéro de facture — donc charger deux fois le même PDF ne change rien.\n\n## deux petites leçons\n- *la facture, c'est du papier.* avant la 1.0, le mode sombre imprimait du texte clair sur une page blanche. le document a maintenant sa propre palette fixe, indépendante du thème de l'app.\n- les tests couvrent un aller-retour complet : une fixture est la sortie enregistrée du lecteur PDF sur une facture que l'app a elle-même imprimée, donc export et import ne peuvent pas diverger.\n\nla v1.0.0 est sortie en septembre 2026."
+  },
+  "id": 58
+ },
+ {
+  "image": "/work/streambud.webp",
+  "title": {
+   "en": "streamBud",
+   "cs": "streamBud",
+   "fr": "streamBud"
+  },
+  "description": {
+   "en": "Paste a Spotify link, get the YouTube Music one — or the other way round. The free API most converters relied on was shut down in 2026 and Spotify's own now needs a paid account, so streamBud matches songs itself from open sources. No sign-up, no tracking, no AI; when it can't confirm the exact track it says so and gives a search link instead of a wrong guess.",
+   "cs": "Vložíš odkaz ze Spotify, dostaneš ten z YouTube Music — nebo obráceně. Bezplatné API, na kterém stála většina převodníků, v roce 2026 skončilo a to od Spotify teď chce placený účet, takže streamBud páruje skladby sám z otevřených zdrojů. Bez registrace, bez sledování, bez AI; když přesnou skladbu potvrdit neumí, řekne to a dá odkaz na hledání místo špatného tipu.",
+   "fr": "Colle un lien Spotify, récupère celui de YouTube Music — ou l'inverse. L'API gratuite sur laquelle reposaient la plupart des convertisseurs a fermé en 2026 et celle de Spotify exige désormais un compte payant, alors streamBud fait la correspondance lui-même à partir de sources ouvertes. Sans inscription, sans pistage, sans IA ; quand il ne peut pas confirmer le morceau exact, il le dit et donne un lien de recherche plutôt qu'une mauvaise réponse."
+  },
+  "date": "2026",
+  "link": "https://streambud.vercel.app",
+  "tags": {
+   "en": "Web Design, Tooling",
+   "cs": "webdesign, nástroje",
+   "fr": "design web, outillage"
+  },
+  "links": [
+   {
+    "label": {
+     "en": "try it",
+     "cs": "vyzkoušet",
+     "fr": "l'essayer"
+    },
+    "href": "https://streambud.vercel.app"
+   },
+   {
+    "label": {
+     "en": "source",
+     "cs": "zdrojový kód",
+     "fr": "code source"
+    },
+    "href": "https://github.com/WalterGropius/streamBud"
+   }
+  ],
+  "body": {
+   "en": "## the problem\na friend sends a Spotify link and you have YouTube Music. the converters that solved this leaned on one free API, and it was shut down in 2026; Spotify's own API now requires a paid Premium account. **streamBud** does the matching itself.\n\n## how it finds the song\n1. read the link: Spotify's public embed page gives title, artists and cover; YouTube's official oEmbed gives a video title and channel, which gets cleaned up — `Luis Fonsi - Despacito ft. Daddy Yankee (Official Video)` becomes *Despacito* by *Luis Fonsi, Daddy Yankee*.\n2. find it on the other side: ListenBrainz, run by a non-profit, maps songs to Spotify ids, and every candidate is checked against Spotify before it's used, so you don't get the karaoke version.\n3. label the answer. **exact link** means the title and artist were verified; **search link** opens the other app already searching.\n\n## numbers and limits\nYouTube → Spotify gives an exact link for most songs: **23 of 24** popular songs in testing. Spotify → YouTube Music is a search link out of the box, because YouTube only allows search through an API that needs a key; with a free key it becomes exact. songs and albums work; playlists and podcasts don't.\n\nthere is no AI anywhere in it — just text clean-up and word matching, with tests. it's a static page and one small serverless function with no dependencies, and it installs as an app, so on Android it shows up in the share menu.",
+   "cs": "## problém\nkamarád pošle odkaz ze Spotify a ty máš YouTube Music. převodníky, které tohle řešily, stály na jednom bezplatném API a to v roce 2026 skončilo; vlastní API Spotify teď vyžaduje placený Premium účet. **streamBud** si skladby páruje sám.\n\n## jak skladbu najde\n1. přečte odkaz: veřejná embed stránka Spotify dá název, interprety a obal; oficiální oEmbed YouTube dá název videa a kanál, které se vyčistí — z `Luis Fonsi - Despacito ft. Daddy Yankee (Official Video)` je *Despacito* od *Luis Fonsi, Daddy Yankee*.\n2. najde ji na druhé straně: ListenBrainz, který provozuje neziskovka, mapuje skladby na ID ve Spotify a každý kandidát se před použitím ověří proti Spotify, takže nedostaneš karaoke verzi.\n3. odpověď označí. **přesný odkaz** znamená ověřený název i interpreta; **odkaz na hledání** otevře druhou aplikaci rovnou s hledáním.\n\n## čísla a limity\nYouTube → Spotify dá přesný odkaz u většiny skladeb: **23 z 24** populárních skladeb v testu. Spotify → YouTube Music je bez nastavení odkaz na hledání, protože YouTube dovoluje hledat jen přes API s klíčem; s bezplatným klíčem je přesný. fungují skladby a alba; playlisty a podcasty ne.\n\nžádná AI v tom není — jen čištění textu a porovnávání slov, s testy. je to statická stránka a jedna malá serverless funkce bez závislostí a jde nainstalovat jako aplikace, takže se na Androidu objeví v nabídce sdílení.",
+   "fr": "## le problème\nun ami t'envoie un lien Spotify et tu as YouTube Music. les convertisseurs qui réglaient ça reposaient sur une seule API gratuite, fermée en 2026 ; l'API de Spotify exige maintenant un compte Premium payant. **streamBud** fait la correspondance lui-même.\n\n## comment il trouve le morceau\n1. lire le lien : la page d'intégration publique de Spotify donne le titre, les artistes et la pochette ; l'oEmbed officiel de YouTube donne un titre de vidéo et une chaîne, qu'il nettoie — `Luis Fonsi - Despacito ft. Daddy Yankee (Official Video)` devient *Despacito* de *Luis Fonsi, Daddy Yankee*.\n2. le trouver de l'autre côté : ListenBrainz, géré par une association à but non lucratif, relie les morceaux aux identifiants Spotify, et chaque candidat est vérifié auprès de Spotify avant d'être utilisé, pour ne pas tomber sur la version karaoké.\n3. étiqueter la réponse. **lien exact** veut dire titre et artiste vérifiés ; **lien de recherche** ouvre l'autre app déjà en train de chercher.\n\n## chiffres et limites\nYouTube → Spotify donne un lien exact pour la plupart des morceaux : **23 sur 24** titres populaires en test. Spotify → YouTube Music est un lien de recherche par défaut, parce que YouTube n'autorise la recherche que par une API à clé ; avec une clé gratuite, il devient exact. morceaux et albums fonctionnent ; playlists et podcasts, non.\n\nil n'y a d'IA nulle part — juste du nettoyage de texte et de la comparaison de mots, avec des tests. c'est une page statique et une petite fonction serverless sans dépendances, et ça s'installe comme une app, donc sur Android ça apparaît dans le menu de partage."
+  },
+  "id": 59
  },
  {
   "id": 32,
@@ -560,7 +831,7 @@
  },
  {
   "id": 46,
-  "image": "/art/decay/050.webp",
+  "image": "/work/zle-radio.webp",
   "title": {
    "en": "Zlé Rádio",
    "cs": "Zlé Rádio",
@@ -571,16 +842,16 @@
    "cs": "Rádio pro zlé lidi — znovuzrozené. Zlé Rádio začalo v roce 2015 jako wordpressová úchylka na zleradio.org; o dekádu později jsem ho vzkřísil na zlerad.io. Stejný vzdorný tón, KDO / CO / TO / ROZKAZY, jen místo rozpadlého blogu rychlá moderní webová appka.",
    "fr": "La radio pour les méchants — renée. Zlé Rádio a commencé en 2015 comme une bizarrerie WordPress sur zleradio.org ; dix ans plus tard je l'ai ramenée sur zlerad.io. Le même ton frondeur, KDO / CO / TO / ROZKAZY, mais une app web moderne et rapide au lieu d'un blog en ruine."
   },
-  "date": "2015 — 2025",
+  "date": "2015 — 2026",
   "tags": {
    "en": "Web Design, r&d",
    "cs": "webdesign, r&d",
    "fr": "design web, r&d"
   },
   "body": {
-   "en": "Some projects you don't finish, you just keep restarting. **Zlé Rádio** — *radio for bad people* — is one of mine.\n\n## the original\nit lived at **zleradio.org** in 2015: a Czech WordPress site with a deliberately hostile menu (KDO? / CO? / TO. / ROZKAZY — who / what / that / orders) and a tone that took nothing seriously except itself. i kept the WordPress export all these years.\n\n## the rebirth\nzlerad.io is the same spirit rebuilt as a modern web app — fast, no plugin rot, the archive preserved, and now in Czech, English and French: manifest, listen, conspiracy, archive. it's not a startup and it's not trying to be; it's a piece of internet culture i made once and refused to let die on a dead CMS.\n\ncall it archaeology of my own back catalogue: proof that the stuff you make for fun is worth carrying forward, even a decade later.",
-   "cs": "Některé projekty nedokončíš, jen je pořád restartuješ. **Zlé Rádio** — *rádio pro zlé lidi* — je jeden z mých.\n\n## originál\nžilo na **zleradio.org** v roce 2015: český wordpressový web se schválně nepřátelským menu (KDO? / CO? / TO. / ROZKAZY) a tónem, který nebral vážně nic kromě sebe sama. wordpressový export jsem si celé ty roky schovával.\n\n## znovuzrození\nzlerad.io je stejný duch přestavěný jako moderní webová appka — rychlá, bez hnijících pluginů, archiv zachovaný, a teď česky, anglicky i francouzsky: manifest, poslech, spiknutí, archiv. není to startup a ani se o to nesnaží; je to kus internetové kultury, který jsem jednou udělal a odmítl ho nechat umřít na mrtvém CMS.\n\nříkej tomu archeologie vlastního katalogu: důkaz, že věci, co děláš pro radost, stojí za to táhnout dál — i po deseti letech.",
-   "fr": "Certains projets ne se terminent pas, on les redémarre. **Zlé Rádio** — *la radio pour les méchants* — est l'un des miens.\n\n## l'original\nelle vivait sur **zleradio.org** en 2015 : un site WordPress tchèque au menu volontairement hostile (KDO? / CO? / TO. / ROZKAZY) et au ton qui ne prenait rien au sérieux, sauf lui-même. j'ai gardé l'export WordPress toutes ces années.\n\n## la renaissance\nzlerad.io, c'est le même esprit reconstruit en app web moderne — rapide, sans plugins pourris, l'archive préservée, et désormais en tchèque, en anglais et en français : manifeste, écoute, complot, archives. ce n'est pas une startup et ça n'essaie pas de l'être ; c'est un morceau de culture internet que j'ai fait une fois et que j'ai refusé de laisser mourir sur un CMS défunt.\n\nappelle ça l'archéologie de mon propre catalogue : la preuve que ce qu'on fait pour le plaisir mérite d'être porté plus loin — même dix ans après."
+   "en": "Some projects you don't finish, you just keep restarting. **Zlé Rádio** — *radio for bad people* — is one of mine.\n\n## the original\nit lived at **zleradio.org** in 2015: a Czech WordPress site with a deliberately hostile menu (KDO? / CO? / TO. / ROZKAZY — who / what / that / orders) and a tone that took nothing seriously except itself. i kept the WordPress export all these years.\n\n## the rebirth\nzlerad.io is the same spirit rebuilt as a modern web app — fast, no plugin rot, the archive preserved, and now in Czech, English and French: manifest, listen, conspiracy, archive. it's not a startup and it's not trying to be; it's a piece of internet culture i made once and refused to let die on a dead CMS.\n\ncall it archaeology of my own back catalogue: proof that the stuff you make for fun is worth carrying forward, even a decade later.\n\n## late 2026: test broadcast\nthe front door changed again. zlerad.io now opens on a single dark page — *zkušební vysílání*, test broadcast, Nº 0 — and asks for a password. the hint under the field: *heslo se nešíří. šeptá se.* the password isn't spread. it's whispered.",
+   "cs": "Některé projekty nedokončíš, jen je pořád restartuješ. **Zlé Rádio** — *rádio pro zlé lidi* — je jeden z mých.\n\n## originál\nžilo na **zleradio.org** v roce 2015: český wordpressový web se schválně nepřátelským menu (KDO? / CO? / TO. / ROZKAZY) a tónem, který nebral vážně nic kromě sebe sama. wordpressový export jsem si celé ty roky schovával.\n\n## znovuzrození\nzlerad.io je stejný duch přestavěný jako moderní webová appka — rychlá, bez hnijících pluginů, archiv zachovaný, a teď česky, anglicky i francouzsky: manifest, poslech, spiknutí, archiv. není to startup a ani se o to nesnaží; je to kus internetové kultury, který jsem jednou udělal a odmítl ho nechat umřít na mrtvém CMS.\n\nříkej tomu archeologie vlastního katalogu: důkaz, že věci, co děláš pro radost, stojí za to táhnout dál — i po deseti letech.\n\n## konec roku 2026: zkušební vysílání\nvstupní dveře se zase změnily. zlerad.io se teď otevírá jedinou tmavou stránkou — zkušební vysílání, Nº 0 — a chce heslo. nápověda pod políčkem: *heslo se nešíří. šeptá se.*",
+   "fr": "Certains projets ne se terminent pas, on les redémarre. **Zlé Rádio** — *la radio pour les méchants* — est l'un des miens.\n\n## l'original\nelle vivait sur **zleradio.org** en 2015 : un site WordPress tchèque au menu volontairement hostile (KDO? / CO? / TO. / ROZKAZY) et au ton qui ne prenait rien au sérieux, sauf lui-même. j'ai gardé l'export WordPress toutes ces années.\n\n## la renaissance\nzlerad.io, c'est le même esprit reconstruit en app web moderne — rapide, sans plugins pourris, l'archive préservée, et désormais en tchèque, en anglais et en français : manifeste, écoute, complot, archives. ce n'est pas une startup et ça n'essaie pas de l'être ; c'est un morceau de culture internet que j'ai fait une fois et que j'ai refusé de laisser mourir sur un CMS défunt.\n\nappelle ça l'archéologie de mon propre catalogue : la preuve que ce qu'on fait pour le plaisir mérite d'être porté plus loin — même dix ans après.\n\n## fin 2026 : émission d'essai\nla porte d'entrée a encore changé. zlerad.io s'ouvre désormais sur une seule page sombre — *zkušební vysílání*, émission d'essai, Nº 0 — et demande un mot de passe. l'indice sous le champ : *heslo se nešíří. šeptá se.* le mot de passe ne se diffuse pas. il se chuchote."
   },
   "link": "https://zlerad.io"
  },
