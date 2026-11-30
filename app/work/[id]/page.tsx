@@ -13,6 +13,7 @@ import { MotionText } from "@/components/motion-text"
 import { InkLine } from "@/components/ink-line"
 import { useI18n } from "@/lib/i18n/provider"
 import { pick, type Localized } from "@/lib/i18n/localize"
+import { WorkWithMe } from "@/components/work-with-me"
 
 type Media =
   | { type: "image"; src: string; alt?: Localized; caption?: Localized }
@@ -257,6 +258,8 @@ function ProjectArticle({ project, related }: { project: ProjectItem; related: P
               </div>
             </section>
           )}
+
+          <WorkWithMe from="work" />
         </div>
 
         <aside className="md:sticky md:top-32 md:self-start">

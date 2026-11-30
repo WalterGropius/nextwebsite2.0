@@ -1,87 +1,62 @@
-[![Downloads](https://img.shields.io/npm/dt/create-r3f-app.svg?style=flat&colorA=000000&colorB=000000)](https://www.npmjs.com/package/create-r3f-app) [![Discord Shield](https://img.shields.io/discord/740090768164651008?style=flat&colorA=000000&colorB=000000&label=discord&logo=discord&logoColor=ffffff)](https://discord.gg/ZZjjNvJ)
+# zenbauhaus
 
-# :japanese_castle: React-Three-Next starter
+The personal site of Eliáš Bauer: creative technologist in Prague. Work, art, a notebook, and a set of small drills for the eye, ear and hand.
 
-A minimalist starter for NextJS, @react-three/fiber and Threejs.
+Live at **[zenbauhaus.vercel.app](https://zenbauhaus.vercel.app)**.
 
-![](https://user-images.githubusercontent.com/2223602/192515435-a3d2c1bb-b79a-428e-92e5-f44c97a54bf7.jpg)
+## What's in here
 
-- TTL ~ 100ms
-- First load JS ~ 79kb
-- Lighthouse score of 100 (Performance, Accessibility, Best Practices, SEO)
+| Route | What it is |
+| --- | --- |
+| `/landing` | Statement, selected work, the newest notebook entries, contact. The hero is a Gaussian splat with a still-frame fallback for devices that shouldn't run it. |
+| `/portfolio-s`, `/portfolio`, `/work/[id]` | Projects, from `public/portfolio.json`. |
+| `/blog`, `/blog/[slug]` | The notebook, from `public/blogs.json`. |
+| `/art`, `/art/[id]` | Painting and photo series, from `public/art.json`. |
+| `/games` | The trainer: drills grouped by what they train (eye, hand, ear, head). |
+| `/more` | The off-the-record half: now, taste, what drags, what lifts, experiments. |
+| `/cv`, `/reel`, `/sketchfab`, `/contact` | The rest of the dossier. |
+| `/experiments/ink`, `/experiments/flow`, `/boids` | WebGPU and GPGPU experiments. |
 
-This starter allows you to navigate seamlessly between pages with dynamic dom and/or canvas content without reloading or creating a new canvas every time. 3D components are usable anywhere in the dom. The events, dom, viewport, everything is synchronized!
+## Stack
 
-### ⚫ Demo :
+Next.js 15 (app router), React 19, TypeScript, Tailwind 3, `motion`, react-three-fiber with drei, and Spark for the splat hero. No CMS: content is JSON in `public/`, so a copy edit is a diff.
 
-[![image](https://user-images.githubusercontent.com/15867665/231395343-fd4770e3-0e39-4f5c-ac30-71d823a9ef1c.png)](https://react-three-next.vercel.app/)
-
-### How to use
-
-#### Installation
-
-_Tailwind is the default style. styled-components (styled) are also available._
-
-```sh
-yarn create r3f-app next my-app
-# yarn create r3f-app <next> my-app <tailwind|styled>? -ts?
-# npx create-r3f-app next my-app
-```
-
-### :passport_control: Typescript
-
-For typescript add the parameter `-ts` or `--typescript`:
-
-```sh
-yarn create r3f-app next my-app -ts
-# npx create-r3f-app next my-app -ts
-```
-
-### :mount_fuji: Features
-
-- [x] GLSL imports
-- [x] Canvas is not getting unmounted while navigating between pages
-- [x] Canvas components usable in any div of the page
-- [x] Based on the App directory architecture
-- [x] PWA Support
-
-### :bullettrain_side: Architecture
-
-Thanks to [tunnel-rat](https://github.com/pmndrs/tunnel-rat) the starter can portal components between separate renderers. Anything rendered inside the `<View/>` component of the starter will be rendered in the 3D Context. For better performances it uses gl.scissor to cut the viewport into segments.
-
-```jsx
-<div className='relative'>
-  <View orbit className='relative sm:h-48 sm:w-full'>
-    <Dog scale={2} />
-    // Some 3D components will be rendered here
-  </View>
-</div>
-```
-
-### :control_knobs: Available Scripts
-
-- `yarn dev` - Next dev
-- `yarn analyze` - Generate bundle-analyzer
-- `yarn lint` - Audit code quality
-- `yarn build` - Next build
-- `yarn start` - Next start
-
-### ⬛ Stack
-
-- [`create-r3f-app`](https://github.com/utsuboco/create-r3f-app) &ndash; Command line tool to simplify the installation.
-- [`threejs`](https://github.com/mrdoob/three.js/) &ndash; A lightweight, 3D library with a default WebGL renderer.
-- [`@react-three/fiber`](https://github.com/pmndrs/react-three-fiber) &ndash; A React renderer for Threejs on the web and react-native.
-- [`@react-three/drei` - Optional](https://github.com/pmndrs/drei) &ndash; useful helpers for react-three-fiber
-- [`@react-three/a11y` - Optional](https://github.com/pmndrs/react-three-a11y/) &ndash; Accessibility tools for React Three Fiber
-- [`r3f-perf` - Optional](https://github.com/RenaudRohlinger/r3f-perf) &ndash; Tool to easily monitor react threejs performances.
-
-### How to contribute :
+## Run it
 
 ```bash
-git clone https://github.com/pmndrs/react-three-next
-&& cd react-three-next && yarn install
+yarn install
 ```
 
-### Maintainers :
+```bash
+yarn dev
+```
 
-- [`twitter 🐈‍⬛ @onirenaud`](https://twitter.com/onirenaud)
+```bash
+yarn build
+```
+
+Optional environment variables, only needed for the AI-backed features (`/games/kviz` deck generation, the `/games/glance` timed-read check): `ANTHROPIC_API_KEY`, or `AI_GATEWAY` with `AI_GATEWAY_API_KEY`. Everything else runs without keys.
+
+## Content
+
+All user-facing copy carries its own translations as `{ "en": …, "cs": …, "fr": … }`.
+
+- **Projects** — `public/portfolio.json`. File order is display order. Pictures live in `public/work/`.
+- **Posts** — `public/blogs.json`. Sorted by `date` on the page; bodies are Markdown.
+- **Art** — `public/art.json`, generated by `scripts/build-art-json.py`.
+- **Interface strings** — `src/lib/i18n/dictionaries.ts`. English, Czech and French are written by hand. Other languages are machine-translated on demand and cached in the browser.
+
+The English copy is mirrored into a personal notes vault for editing; `docs/laifea-website-mirror.md` describes the export and sync scripts.
+
+## Adding a drill
+
+1. Create `app/games/<slug>/page.tsx` and `copy.ts`. Wrap the page in `GameShell`, keep every visible string in `copy.ts` as `{ en, cs, fr }`, and save the best score to `localStorage` under `<slug>.best`.
+2. Add a card to `LAB_LINKS` in `app/more/data.ts`.
+3. In `app/games/page.tsx`, add the best-score key to `BEST`, the route to one of the `GROUPS`, and a 48-unit ink glyph to `GLYPHS`.
+4. Add the route to `app/sitemap.ts`.
+
+`app/games/hueshift` is the reference for structure: intro, adaptive rounds, results.
+
+## Credits
+
+Started from the [react-three-next](https://github.com/pmndrs/react-three-next) starter by Renaud Rohlinger. Licence in `LICENSE`.

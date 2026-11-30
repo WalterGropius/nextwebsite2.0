@@ -16,6 +16,10 @@ const navLinks = [
   { href: "/sketchfab", key: "nav.3d" },
   { href: "/art", key: "nav.art" },
   { href: "/cv", key: "nav.cv" },
+  // `wide`: only in the inline desktop row when there is room for them
+  // (the Czech labels fill it sooner); always in the mobile menu.
+  { href: "/blog", key: "nav.blog", wide: true },
+  { href: "/games", key: "nav.play", wide: true },
   { href: "/more", key: "nav.more" },
   { href: "/contact", key: "nav.contact" },
 ]
@@ -161,7 +165,7 @@ export function Navigation() {
                     <Link
                       key={l.href}
                       href={l.href}
-                      className="relative whitespace-nowrap text-[0.85rem] transition-transform hover:-translate-y-0.5"
+                      className={`relative whitespace-nowrap text-[0.85rem] transition-transform hover:-translate-y-0.5 ${"wide" in l && l.wide ? "hidden min-[1340px]:inline-block" : ""}`}
                       style={{
                         fontFamily: "var(--font-display)",
                         color: "var(--ink)",

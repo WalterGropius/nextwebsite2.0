@@ -13,6 +13,7 @@ import { MotionText } from "@/components/motion-text"
 import { InkLine } from "@/components/ink-line"
 import { useI18n } from "@/lib/i18n/provider"
 import { pick, type Localized } from "@/lib/i18n/localize"
+import { WorkWithMe } from "@/components/work-with-me"
 
 interface Post {
   id: string
@@ -143,6 +144,8 @@ export default function BlogPostPage() {
                   </Link>
                 </div>
               )}
+
+              <WorkWithMe from="blog" />
             </>
           )}
         </article>
