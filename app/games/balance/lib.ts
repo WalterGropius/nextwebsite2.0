@@ -67,7 +67,7 @@ export const TONE_ROUND = LEVELS.findIndex((l) => l.greys[1] > 0)
 // A triangle reaches much further than a circle of the same area.
 const MAX_AREA: Record<Kind, number> = { circle: 900, square: 900, triangle: 640 }
 
-export const DRAG_EDGE = 2 // how close to the edge the loose shape can be dragged
+export const DRAG_EDGE = 4 // how close to the edge the loose shape can be dragged
 export const EDGE = 5 // fixed shapes, and the loose one's start, keep this far in
 export const ANSWER_EDGE = 7 // the answer further still: the wall never gives it away
 export const CLEAR = 3 // the gap kept between shapes
@@ -83,7 +83,6 @@ export const ZERO_AT = 12 // a miss this big is nothing
 // ------------------------------------------------------------- geometry
 
 const TAU = Math.PI * 2
-const ROUND = 24 // a circle stands in as a 24-gon when checking gaps
 
 export const dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y)
 
@@ -143,49 +142,58 @@ export const clampTo = (p: Pt, b: Box): Pt => ({
   y: Math.min(b.y1, Math.max(b.y0, p.y)),
 })
 
-// The shape's outline as a convex polygon, with its centroid at `at`.
-export function hull(s: Shape, at: Pt = s): Pt[] {
-  let rel = corners(s)
-  if (s.kind === "circle") {
-    const r = reach(s) / Math.cos(Math.PI / ROUND) // just outside the true circle
-    rel = Array.from({ length: ROUND }, (_, i) => {
-      const a = (i / ROUND) * TAU
-      return { x: r * Math.cos(a), y: r * Math.sin(a) }
-    })
-  }
-  return rel.map((p) => ({ x: at.x + p.x, y: at.y + p.y }))
+// Distance from p to the segment u–v.
+function toSegment(p: Pt, u: Pt, v: Pt): number {
+  const dx = v.x - u.x
+  const dy = v.y - u.y
+  const t = Math.min(1, Math.max(0, ((p.x - u.x) * dx + (p.y - u.y) * dy) / (dx * dx + dy * dy)))
+  return Math.hypot(p.x - u.x - t * dx, p.y - u.y - t * dy)
 }
 
-// The gap between two convex outlines along their best separating edge
-// normal. Never more than the true gap, and negative when they overlap,
-// so "gap >= CLEAR" is a promise the shapes stay apart.
-export function gap(a: Pt[], b: Pt[]): number {
-  let best = -Infinity
-  for (const poly of [a, b]) {
-    for (let i = 0; i < poly.length; i++) {
-      const u = poly[i]
-      const v = poly[(i + 1) % poly.length]
-      const len = Math.hypot(v.x - u.x, v.y - u.y)
-      const nx = (v.y - u.y) / len
-      const ny = (u.x - v.x) / len
-      let a0 = Infinity
-      let a1 = -Infinity
-      let b0 = Infinity
-      let b1 = -Infinity
-      for (const p of a) {
-        const d = p.x * nx + p.y * ny
-        a0 = Math.min(a0, d)
-        a1 = Math.max(a1, d)
-      }
-      for (const p of b) {
-        const d = p.x * nx + p.y * ny
-        b0 = Math.min(b0, d)
-        b1 = Math.max(b1, d)
-      }
-      best = Math.max(best, b0 - a1, a0 - b1)
+// Distance from p to a convex outline, negative inside it. corners() runs
+// one way round, so inside is the same side of every edge.
+function toOutline(p: Pt, poly: Pt[]): number {
+  let d = Infinity
+  let within = true
+  for (let i = 0; i < poly.length; i++) {
+    const u = poly[i]
+    const v = poly[(i + 1) % poly.length]
+    d = Math.min(d, toSegment(p, u, v))
+    if ((v.x - u.x) * (p.y - u.y) - (v.y - u.y) * (p.x - u.x) < 0) within = false
+  }
+  return within ? -d : d
+}
+
+// Two convex outlines are apart exactly when some edge of one has the
+// whole of the other on its far side.
+function apart(a: Pt[], b: Pt[]): boolean {
+  for (const [p, q] of [
+    [a, b],
+    [b, a],
+  ]) {
+    for (let i = 0; i < p.length; i++) {
+      const u = p[i]
+      const v = p[(i + 1) % p.length]
+      if (q.every((w) => (v.x - u.x) * (w.y - u.y) - (v.y - u.y) * (w.x - u.x) < 0)) return true
     }
   }
-  return best
+  return false
+}
+
+// The gap between two shapes, exact; negative when they overlap. `aAt`
+// and `bAt` try a shape somewhere other than where it sits.
+export function gap(a: Shape, b: Shape, aAt: Pt = a, bAt: Pt = b): number {
+  const pa = corners(a).map((c) => ({ x: aAt.x + c.x, y: aAt.y + c.y }))
+  const pb = corners(b).map((c) => ({ x: bAt.x + c.x, y: bAt.y + c.y }))
+  if (!pa.length && !pb.length) return dist(aAt, bAt) - reach(a) - reach(b)
+  if (!pa.length) return toOutline(aAt, pb) - reach(a)
+  if (!pb.length) return toOutline(bAt, pa) - reach(b)
+  if (!apart(pa, pb)) return -1
+  // apart, so the closest approach is at a corner of one of them
+  let d = Infinity
+  for (const p of pa) d = Math.min(d, toOutline(p, pb))
+  for (const p of pb) d = Math.min(d, toOutline(p, pa))
+  return d
 }
 
 // --------------------------------------------------------------- weight
@@ -279,30 +287,25 @@ export function dealOnce(level: Level, rand: Rand = Math.random): Puzzle | null 
     }
   }
 
-  // somewhere on the sheet, clear of everything placed so far
-  const settle = (s: Shape, others: Pt[][], tries: number, ok: (at: Pt) => boolean = () => true): Pt[] | null => {
+  // somewhere on the sheet, clear of the shapes already down
+  const fixed: Shape[] = []
+  const settle = (s: Shape, tries: number, ok: (at: Pt) => boolean = () => true): boolean => {
     const box = room(s, EDGE)
     for (let k = 0; k < tries; k++) {
       const at = { x: between(box.x0, box.x1), y: between(box.y0, box.y1) }
-      if (!ok(at)) continue
-      const h = hull(s, at)
-      if (others.every((o) => gap(h, o) >= CLEAR)) {
+      if (ok(at) && fixed.every((o) => gap(s, o, at) >= CLEAR)) {
         s.x = at.x
         s.y = at.y
-        return h
+        return true
       }
     }
-    return null
+    return false
   }
 
-  const fixed: Shape[] = []
-  const hulls: Pt[][] = []
   for (let i = 0; i < n; i++) {
     const s = blank(i, level.area)
-    const h = settle(s, hulls, 40)
-    if (!h) return null
+    if (!settle(s, 40)) return null
     fixed.push(s)
-    hulls.push(h)
   }
   const fixedWeight = fixed.reduce((sum, s) => sum + weight(s), 0)
 
@@ -315,14 +318,13 @@ export function dealOnce(level: Level, rand: Rand = Math.random): Puzzle | null 
     const answer = balancePoint(fixed, loose)
     if (!inside(answer, room(loose, ANSWER_EDGE))) continue
     if (part * dist(answer, CENTRE) < CENTRED_MISS) continue
-    const there = hull(loose, answer)
-    if (!hulls.every((o) => gap(there, o) >= CLEAR)) continue
+    if (!fixed.every((o) => gap(loose, o, answer) >= CLEAR)) continue
 
     const far = (at: Pt) => {
       const d = dist(at, answer)
       return d >= START_FAR && part * d >= START_MISS
     }
-    if (settle(loose, hulls, 60, far)) return { fixed, loose, answer }
+    if (settle(loose, 60, far)) return { fixed, loose, answer }
   }
   return null
 }

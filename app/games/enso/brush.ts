@@ -12,9 +12,9 @@
 //   3. a walker that drops a dab every STEP along that curve. Each dab
 //      carries the width its speed earned: slow is thick, fast is thin.
 //
-// ribbons() then turns the dabs into outlines to fill: a few bristle bands
-// that sit shoulder to shoulder while the brush is slow and full, and pull
-// apart into streaks as it runs fast and dry.
+// ribbons() then turns the dabs into outlines to fill: a row of bristle
+// bands that sit shoulder to shoulder while the brush is slow and full, and
+// thin out into streaks as it runs fast and dry.
 
 export interface Dab {
   x: number
@@ -31,12 +31,14 @@ const LAZY = 0.011
 const W_MIN = 0.009
 const W_MAX = 0.046
 const V_HALF = 1.5 // sheet-widths per second at which the line is half-way thin
-const TAU_V = 70 // ms of memory in the speed estimate
-const TAPER_IN = 0.045 // the brush lands quickly…
+const TAU_V = 90 // ms of memory in the speed estimate
+const EASE_W = 0.1 // how fast the width follows the speed, per dab, twice over
+const TAPER_IN = 0.05 // the brush lands quickly…
 const TAPER_OUT = 0.085 // …and lifts slowly
 const H_MIN = 0.0016 // the finest hair the tip can leave
-const STREAKS = 4
+const BANDS = 7
 const LAP = 0.05 // how far neighbouring bands overlap, in half-widths
+const HEAD = [0.98, 0.85, 0.65, 0.4, 0.15] // the rounded head, in head radii behind the first dab
 
 const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n)
 const smooth = (n: number) => {
@@ -73,7 +75,8 @@ export class Brush {
   private wt: number
   private carry = 0
   private v = 0
-  private w = W_MAX * 0.85
+  private aim = W_MAX * 0.8
+  private w = W_MAX * 0.8
   private accD = 0
   private accT = 0
 
@@ -210,16 +213,19 @@ export class Brush {
 
   private drop(x: number, y: number, t: number) {
     if (this.dabs.length >= MAX_DABS) return
-    this.w += (widthFor(this.v) - this.w) * 0.14
+    // Eased twice, so the line swells and thins without a visible shoulder.
+    this.aim += (widthFor(this.v) - this.aim) * EASE_W
+    this.w += (this.aim - this.w) * EASE_W
     this.dabs.push({ x, y, t, w: this.w })
   }
 }
 
-// Outlines to fill for dabs[from..]: STREAKS + 1 bands laid side by side
-// across the stroke. Each polygon runs up one edge and back down the other,
-// flattened as [x0, y0, x1, y1, …]. All bands wind the same way, so one
-// nonzero fill takes their union and a stroke that crosses itself stays
-// solid where it crosses.
+// Outlines to fill for dabs[from..]: BANDS strips laid side by side across
+// the stroke, each flattened as [x0, y0, x1, y1, …] running up one edge and
+// back down the other. Every strip winds the same way, so a single nonzero
+// fill takes their union and a stroke that crosses itself stays solid where
+// it crosses. A wet strip overlaps its neighbours; a dry one shrinks towards
+// its own middle and lets the paper through.
 export function ribbons(dabs: Dab[], seed: number, from = 0, stride = 1): number[][] {
   const n = dabs.length
   const total = (n - 1) * STEP
@@ -237,33 +243,35 @@ export function ribbons(dabs: Dab[], seed: number, from = 0, stride = 1): number
     return [dot]
   }
 
-  // Where each streak sits across the brush, how wide it can open and how
-  // dry the brush must be before it does.
-  const at: number[] = []
-  const open: number[] = []
+  // Where each strip sits across the brush, and how dry the brush must be
+  // before it starts to thin.
+  const mid: number[] = []
   const shy: number[] = []
   const phase: number[] = []
-  for (let k = 0; k < STREAKS; k++) {
-    at.push(-0.6 + 0.4 * k + (rand(seed, k, 1) - 0.5) * 0.16)
-    open.push(0.07 + 0.07 * rand(seed, k, 2))
-    shy.push(0.18 + 0.3 * rand(seed, k, 3))
-    phase.push(rand(seed, k, 4) * 100)
+  for (let b = 0; b < BANDS; b++) {
+    mid.push(-1 + (2 * b + 1) / BANDS + (rand(seed, b, 1) - 0.5) * 0.06)
+    shy.push(0.1 + 0.32 * rand(seed, b, 2))
+    phase.push(rand(seed, b, 3) * 100)
   }
+  const wide = 1 / BANDS + LAP
 
   const idx: number[] = []
   for (let i = from; i < n; i += stride) idx.push(i)
   if (idx[idx.length - 1] !== n - 1) idx.push(n - 1)
-  const m = idx.length
+  const head = from === 0 ? HEAD.length : 0
+  const m = idx.length + head
 
   const cx = new Float64Array(m)
   const cy = new Float64Array(m)
   const hx = new Float64Array(m) // normal × half-width
   const hy = new Float64Array(m)
-  const gap = new Float64Array(m * STREAKS)
+  const lo = new Float64Array(m * BANDS)
+  const hi = new Float64Array(m * BANDS)
   let tx = 1
   let ty = 0
-  for (let j = 0; j < m; j++) {
+  for (let j = 0; j < idx.length; j++) {
     const i = idx[j]
+    const k = j + head
     const p = dabs[i]
     const a = dabs[Math.max(0, i - 2)]
     const b = dabs[Math.min(n - 1, i + 2)]
@@ -275,37 +283,63 @@ export function ribbons(dabs: Dab[], seed: number, from = 0, stride = 1): number
       ty = dy / len
     }
     const s = i * STEP
-    const tin = 0.16 + 0.84 * Math.sin((clamp01(s / TAPER_IN) * Math.PI) / 2)
+    const tin = 0.4 + 0.6 * Math.sin((clamp01(s / TAPER_IN) * Math.PI) / 2)
     const tout = 0.07 + 0.93 * Math.sin((clamp01((total - s) / TAPER_OUT) * Math.PI) / 2)
     const h = Math.max(H_MIN, 0.5 * p.w * tin * tout)
-    cx[j] = p.x
-    cy[j] = p.y
-    hx[j] = -ty * h
-    hy[j] = tx * h
+    cx[k] = p.x
+    cy[k] = p.y
+    hx[k] = -ty * h
+    hy[k] = tx * h
 
     // Dry when fast, drier the further the brush has travelled.
     const wet = clamp01((p.w - W_MIN) / (W_MAX - W_MIN))
     const dry = clamp01(0.9 * (1 - wet) + 0.5 * Math.min(1, s / 2.4) - 0.22)
-    for (let k = 0; k < STREAKS; k++) {
-      const u = s / 0.09 + phase[k]
+    for (let band = 0; band < BANDS; band++) {
+      const u = s / 0.07 + phase[band]
       const cell = Math.floor(u)
       const f = smooth(u - cell)
-      const noise = rand(seed, k * 7 + 11, cell) * (1 - f) + rand(seed, k * 7 + 11, cell + 1) * f
-      gap[j * STREAKS + k] = open[k] * smooth((dry * (0.7 + 0.6 * noise) - shy[k]) / 0.3)
+      const noise = rand(seed, band * 7 + 11, cell) * (1 - f) + rand(seed, band * 7 + 11, cell + 1) * f
+      const thin = smooth((dry * (0.5 + noise) - shy[band]) / 0.35)
+      const centre = mid[band] + (noise - 0.5) * 0.1 * thin
+      const half = wide * (1 - 0.72 * thin)
+      let low = band === 0 ? -1 + 0.14 * thin : Math.max(-1, centre - half)
+      let high = band === BANDS - 1 ? 1 - 0.14 * thin : Math.min(1, centre + half)
+      if (high < low) low = high = centre
+      lo[k * BANDS + band] = low
+      hi[k * BANDS + band] = high
+    }
+  }
+
+  if (head) {
+    // A round nose behind the first dab, so the stroke starts like a
+    // loaded brush touching down rather than a cut ribbon.
+    const h0 = Math.hypot(hx[head], hy[head])
+    const fx = hy[head] / h0
+    const fy = -hx[head] / h0
+    for (let c = 0; c < head; c++) {
+      const f = Math.sqrt(1 - HEAD[c] * HEAD[c])
+      cx[c] = cx[head] - fx * h0 * HEAD[c]
+      cy[c] = cy[head] - fy * h0 * HEAD[c]
+      hx[c] = hx[head] * f
+      hy[c] = hy[head] * f
+      for (let band = 0; band < BANDS; band++) {
+        lo[c * BANDS + band] = lo[head * BANDS + band]
+        hi[c * BANDS + band] = hi[head * BANDS + band]
+      }
     }
   }
 
   const out: number[][] = []
-  for (let band = 0; band <= STREAKS; band++) {
+  for (let band = 0; band < BANDS; band++) {
     const poly: number[] = new Array(m * 4)
-    for (let j = 0; j < m; j++) {
-      const hi = band === STREAKS ? 1 : at[band] - gap[j * STREAKS + band] + LAP
-      const lo = band === 0 ? -1 : at[band - 1] + gap[j * STREAKS + band - 1] - LAP
-      poly[j * 2] = cx[j] + hx[j] * hi
-      poly[j * 2 + 1] = cy[j] + hy[j] * hi
-      const back = (2 * m - 1 - j) * 2
-      poly[back] = cx[j] + hx[j] * lo
-      poly[back + 1] = cy[j] + hy[j] * lo
+    for (let k = 0; k < m; k++) {
+      const up = hi[k * BANDS + band]
+      const down = lo[k * BANDS + band]
+      poly[k * 2] = cx[k] + hx[k] * up
+      poly[k * 2 + 1] = cy[k] + hy[k] * up
+      const back = (2 * m - 1 - k) * 2
+      poly[back] = cx[k] + hx[k] * down
+      poly[back + 1] = cy[k] + hy[k] * down
     }
     out.push(poly)
   }

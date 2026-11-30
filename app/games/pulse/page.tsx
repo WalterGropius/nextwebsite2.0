@@ -38,7 +38,9 @@ const LEAD_MS = 800 // a breath between pressing start and the first click
 const LOOKAHEAD_MS = 25 // how often the click scheduler wakes up
 const AHEAD_S = 0.12 // how far ahead of the audio clock it queues clicks
 const RESUME_WAIT_MS = 1000 // if the audio has not woken by then, play the round without it
-const GUARD_MS = 600 // after a round ends, "next" ignores input this long: one tap too many must not skip the reveal
+const ARM_BEATS = 1.5 // after a round ends, "next" stays inert this many beats: one tap too many must not skip the reveal
+const ARM_MIN_MS = 700
+const ARM_MAX_MS = 1500
 const FRAME_LEAD_MS = 8 // show the pulse half a frame early rather than up to a frame late
 const MASTER_GAIN = 0.35
 const BEST_KEY = "pulse.best"
@@ -85,6 +87,19 @@ function reducedMotion(): boolean {
   } catch {
     return false
   }
+}
+
+// The strip and the timeline are drawn in px; wider screens get a larger cut.
+function useWide(): boolean {
+  const [wide, setWide] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 640px)")
+    const read = () => setWide(mq.matches)
+    read()
+    mq.addEventListener("change", read)
+    return () => mq.removeEventListener("change", read)
+  }, [])
+  return wide
 }
 
 // Prefer the event's own timestamp: it is taken when the input arrived, not
@@ -166,6 +181,7 @@ export default function PulsePage() {
     return lang === "cs" || lang === "fr" ? s.replace(".", ",") : s
   }
   const ms = (v: number) => num(v, v >= 10 ? 0 : 1)
+  const wide = useWide()
 
   const [stage, setStage] = useState<Stage>("intro")
   const [phase, setPhase] = useState<Phase>("ready")
@@ -179,6 +195,7 @@ export default function PulsePage() {
   const [best, setBest] = useState(0)
   const [isNewBest, setIsNewBest] = useState(false)
   const [soundOff, setSoundOff] = useState(false)
+  const [armed, setArmed] = useState(false) // is "next" live yet
 
   const boardRef = useRef<HTMLDivElement | null>(null)
   const numRef = useRef<HTMLSpanElement | null>(null)
@@ -189,7 +206,7 @@ export default function PulsePage() {
   const rafRef = useRef(0)
   const stopClicksRef = useRef<(() => void) | null>(null)
   const runRef = useRef(0)
-  const revealAtRef = useRef(0)
+  const armRef = useRef(0)
 
   useEffect(() => {
     setBest(loadBest())
@@ -202,6 +219,7 @@ export default function PulsePage() {
       runRef.current++
       liveRef.current = null
       cancelAnimationFrame(rafRef.current)
+      window.clearTimeout(armRef.current)
       stopClicksRef.current?.()
       const ctx = ctxRef.current
       ctxRef.current = null
@@ -243,9 +261,14 @@ export default function PulsePage() {
     cancelAnimationFrame(rafRef.current)
     stopClicksRef.current?.()
     const res = analyse(L.taps, L.t0, L.bpm, L.beats, complete)
-    revealAtRef.current = performance.now()
     setResults((r) => [...r, res])
     setPhase("reveal")
+    setArmed(false)
+    window.clearTimeout(armRef.current)
+    armRef.current = window.setTimeout(
+      () => setArmed(true),
+      Math.min(ARM_MAX_MS, Math.max(ARM_MIN_MS, ARM_BEATS * L.period)),
+    )
   }, [])
 
   // The visual pulse is written straight to the DOM: it has to land on this
@@ -349,8 +372,7 @@ export default function PulsePage() {
   }, [startRound])
 
   const next = useCallback(() => {
-    if (stage !== "playing" || phase !== "reveal") return
-    if (performance.now() - revealAtRef.current < GUARD_MS) return
+    if (stage !== "playing" || phase !== "reveal" || !armed) return
     const n = index + 1
     if (n < TOTAL_ROUNDS) {
       startRound(n, tempos[n])
@@ -364,7 +386,7 @@ export default function PulsePage() {
       setIsNewBest(prev > 0)
     } else setBest(prev)
     setStage("results")
-  }, [stage, phase, index, tempos, results, startRound])
+  }, [stage, phase, armed, index, tempos, results, startRound])
 
   const tap = useCallback(
     (ts: number) => {
@@ -490,12 +512,13 @@ export default function PulsePage() {
 
             {live && (
               <>
-                <Strip beat={beat} hits={hits} reached={reached} />
+                <Strip beat={beat} hits={hits} reached={reached} wide={wide} />
 
                 <button
                   type="button"
                   aria-label={p(C.padLabel)}
                   onPointerDown={onPad}
+                  onMouseDown={(e) => e.preventDefault()} // a mouse tap should not pull focus onto the pad
                   onContextMenu={(e) => e.preventDefault()}
                   className="pulse-pad relative flex min-h-[250px] flex-1 flex-col items-center justify-center gap-4 px-3 py-5"
                   style={{
@@ -554,13 +577,14 @@ export default function PulsePage() {
                   className="text-[26px] leading-none sm:text-[34px]"
                   style={{ fontFamily: display, color: scoreColor(last.score) }}
                 >
-                  {verdictOf(last)}{" "}
+                  {last.complete ? verdictOf(last) : p(C.stopped)}{" "}
                   <span style={{ ...muted, fontSize: "0.62em" }}>+{last.score}</span>
                 </div>
 
-                <Timeline r={last} label={p(C.timeline)} click={p(C.click)} silence={p(C.silence)} />
+                <Timeline r={last} wide={wide} label={p(C.timeline)} click={p(C.click)} silence={p(C.silence)} />
 
                 <div className="text-[13px] leading-snug sm:text-[14px]" style={muted}>
+                  {!last.complete && `${verdictOf(last)} · `}
                   {last.mean !== null && last.sd !== null ? (
                     <>
                       {fill(p(C.tempos), { a: last.bpm, b: num(60000 / last.mean) })}
@@ -570,7 +594,7 @@ export default function PulsePage() {
                   ) : (
                     fill(p(C.bpm), { n: last.bpm })
                   )}
-                  {!last.complete ? ` · ${p(C.stopped)}` : last.missed > 0 ? ` · ${fill(p(C.missed), { n: last.missed })}` : ""}
+                  {last.complete && last.missed > 0 && ` · ${fill(p(C.missed), { n: last.missed })}`}
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px]" style={muted}>
@@ -579,7 +603,12 @@ export default function PulsePage() {
                   <Legend label={p(C.legendDrift)} kind="drift" />
                 </div>
 
-                <button onClick={next} className="btn-primary">
+                <button
+                  onClick={next}
+                  disabled={!armed}
+                  className="btn-primary"
+                  style={{ opacity: armed ? 1 : 0.35, transition: "opacity 0.2s" }}
+                >
                   <span>{index + 1 >= TOTAL_ROUNDS ? t("game.results") : t("game.next")}</span>
                   <span aria-hidden style={{ filter: "url(#ink-wobble)" }}>→</span>
                 </button>
@@ -590,7 +619,7 @@ export default function PulsePage() {
         )}
 
         {stage === "results" && sum && (
-          <div className="relative flex flex-1 flex-col items-center justify-center gap-4 p-5 text-center sm:gap-5 sm:p-8">
+          <div className="relative flex flex-1 flex-col items-center justify-center gap-4 px-5 py-8 text-center sm:gap-5 sm:p-8">
             <div className="text-xs uppercase tracking-[0.3em]" style={muted}>
               {t("game.final")}
             </div>
@@ -672,15 +701,18 @@ export default function PulsePage() {
 // Four boxes for the clicks, then one hairline per silent beat. Clicks ink
 // their box; your taps ink the hairlines. Evenly spaced on purpose: it shows
 // how far there is to go and nothing about the tempo.
-function Strip({ beat, hits, reached }: { beat: number; hits: boolean[]; reached: number }) {
+function Strip({ beat, hits, reached, wide }: { beat: number; hits: boolean[]; reached: number; wide: boolean }) {
+  const w = wide ? 13 : 9
+  const h = wide ? 21 : 15
+  const basis = `0 1 ${w}px`
   return (
-    <div aria-hidden className="flex items-end justify-center" style={{ gap: 3, height: 22 }}>
+    <div aria-hidden className="flex items-end justify-center" style={{ gap: wide ? 5 : 3, height: h + 7 }}>
       {Array.from({ length: COUNT_IN }, (_, k) => (
         <span
           key={k}
           style={{
-            flex: "0 1 9px",
-            height: k === 0 ? 22 : 15,
+            flex: basis,
+            height: k === 0 ? h + 7 : h, // the accented first click stands taller
             border: "1.5px solid var(--ink)",
             background: beat >= k ? "var(--ink)" : "transparent",
           }}
@@ -690,10 +722,10 @@ function Strip({ beat, hits, reached }: { beat: number; hits: boolean[]; reached
       {hits.map((hit, j) => {
         const skipped = !hit && j < reached
         return (
-          <span key={j} className="flex justify-center" style={{ flex: "0 1 9px", height: 15 }}>
+          <span key={j} className="flex justify-center" style={{ flex: basis, height: h }}>
             <span
               style={{
-                width: hit ? 3 : 1,
+                width: hit ? (wide ? 4 : 3) : 1,
                 height: "100%",
                 background: skipped ? RED : "var(--ink)",
                 opacity: hit || skipped ? 1 : 0.4,
@@ -708,12 +740,11 @@ function Strip({ beat, hits, reached }: { beat: number; hits: boolean[]; reached
 
 // --- the timeline ------------------------------------------------
 
-const TL_H = 116
 const TL_LEFT = -0.7 // beats shown before the first click
-const TL_TICK_TOP = 20
-const TL_TICK_BOTTOM = 58
-const TL_TAP_TOP = 74
-const TL_TAP_BOTTOM = 108
+const TL_SIZE = {
+  narrow: { h: 116, font: 11, tickTop: 20, tickBottom: 58, tapTop: 74, tapBottom: 108, nib: 1.8, head: 5 },
+  wide: { h: 158, font: 13, tickTop: 26, tickBottom: 80, tapTop: 102, tapBottom: 148, nib: 2.4, head: 7 },
+}
 
 // Thin ticks are the beat: the four clicks (with a head), then where the
 // beats would have fallen had the tempo been held. Ink marks are the taps.
@@ -721,18 +752,27 @@ const TL_TAP_BOTTOM = 108
 // picture shows is drift, not latency: marks creeping left of their ticks
 // are rushing, marks sliding right are dragging. A red line ties each tap
 // to its beat and leans the way the tap is off.
-function Timeline({ r, label, click, silence }: { r: RoundResult; label: string; click: string; silence: string }) {
+function Timeline({
+  r, wide, label, click, silence,
+}: {
+  r: RoundResult
+  wide: boolean
+  label: string
+  click: string
+  silence: string
+}) {
+  const z = wide ? TL_SIZE.wide : TL_SIZE.narrow
   const lastBeat = COUNT_IN - 1 + r.beats
   const at = (time: number) => (time - r.origin) / r.period
   const marks = r.marks.filter((m) => at(m.t) > TL_LEFT)
   const right = Math.max(lastBeat, ...marks.map((m) => at(m.t))) + 0.7
   const x = (u: number) => `${(1.5 + ((u - TL_LEFT) / (right - TL_LEFT)) * 97).toFixed(2)}%`
-  const text = { fill: "var(--text-muted)", fontSize: 11, letterSpacing: "0.08em" }
+  const text = { fill: "var(--text-muted)", fontSize: z.font, letterSpacing: "0.08em" }
 
   return (
-    <svg role="img" aria-label={label} width="100%" height={TL_H} className="block" style={{ overflow: "visible" }}>
-      <text x={x(-0.3)} y={11} style={text}>{click}</text>
-      <text x={x(COUNT_IN - 0.3)} y={11} style={text}>{silence}</text>
+    <svg role="img" aria-label={label} width="100%" height={z.h} className="block" style={{ overflow: "visible" }}>
+      <text x={x(-0.3)} y={z.font} style={text}>{click}</text>
+      <text x={x(COUNT_IN - 0.3)} y={z.font} style={text}>{silence}</text>
 
       {Array.from({ length: lastBeat + 1 }, (_, k) => {
         const sounded = k < COUNT_IN
@@ -741,14 +781,14 @@ function Timeline({ r, label, click, silence }: { r: RoundResult; label: string;
             <line
               x1={x(k)}
               x2={x(k)}
-              y1={TL_TICK_TOP}
-              y2={TL_TICK_BOTTOM}
+              y1={z.tickTop}
+              y2={z.tickBottom}
               stroke="var(--ink)"
               strokeWidth={sounded ? 1.5 : 1}
               opacity={sounded ? 1 : 0.55}
             />
             {sounded && (
-              <line x1={x(k)} x2={x(k)} y1={TL_TICK_TOP} y2={TL_TICK_TOP + 5} stroke="var(--ink)" strokeWidth={5} />
+              <line x1={x(k)} x2={x(k)} y1={z.tickTop} y2={z.tickTop + z.head} stroke="var(--ink)" strokeWidth={z.head} />
             )}
           </g>
         )
@@ -757,15 +797,15 @@ function Timeline({ r, label, click, silence }: { r: RoundResult; label: string;
       {marks.map((m, i) => {
         const judged = m.kind === "anchor" || m.kind === "hit"
         const paired = judged && m.beat !== null && m.beat <= lastBeat
-        const bottom = TL_TAP_BOTTOM - ((i * 5) % 7) // uneven like pen strokes; the x is exact
+        const bottom = z.tapBottom - ((i * 5) % 7) // uneven like pen strokes; the x is exact
         return (
           <g key={i} className="pulse-ink" style={{ animationDelay: `${i * 22}ms` }}>
             {paired && (
               <line
                 x1={x(m.beat as number)}
-                y1={TL_TICK_BOTTOM}
+                y1={z.tickBottom}
                 x2={x(at(m.t))}
-                y2={TL_TAP_TOP}
+                y2={z.tapTop}
                 stroke={`var(--vermilion, ${RED})`}
                 strokeWidth={1.25}
               />
@@ -773,7 +813,7 @@ function Timeline({ r, label, click, silence }: { r: RoundResult; label: string;
             {/* a nested svg lets a px-sized stroke sit at a % position; taps that were not judged are drawn faint */}
             <svg x={x(at(m.t))} y={0} style={{ overflow: "visible" }}>
               <path
-                d={`M-1.8,${TL_TAP_TOP} L1.8,${TL_TAP_TOP} L0.7,${bottom} L-0.7,${bottom} Z`}
+                d={`M${-z.nib},${z.tapTop} L${z.nib},${z.tapTop} L0.7,${bottom} L-0.7,${bottom} Z`}
                 fill="var(--ink)"
                 fillOpacity={judged ? 1 : 0.35}
               />

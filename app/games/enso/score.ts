@@ -4,16 +4,19 @@
 // the line, so a slow passage weighs no more than a fast one.
 //
 //   roundness  RMS distance from the fitted circle, as a share of its
-//              radius. 1% off is about 95, 3% about 84, 10% about 39 and
-//              15% is nothing.
-//   closure    how nearly the two ends meet, and how far round the stroke
-//              went. Crossing or touching is a full close. Short of about
-//              330° it falls away fast; a long overlap costs a little.
+//              radius. 1% off is about 94, 3% about 81, 5% about 67, 10%
+//              about 26 and by 14% there is nothing left.
+//   closure    the opening left between the two ends, as an angle seen
+//              from the centre: either the part of the turn never drawn or
+//              the distance the ends miss each other by, whichever is
+//              worse. Touching or crossing is a full close. 10° open is
+//              about 76, 30° about 39, 90° nothing. Running on past the
+//              start is free for 25°, then costs a little, then a lot.
 //
-// The score leans on roundness (weight 0.7) but multiplies, so half a
-// perfect circle is still nothing. Small circles are scaled down: below a
-// quarter of the sheet in radius they lose points, at an eighth they have
-// none left.
+// The score is a weighted geometric mean, roundness 0.6 and closure 0.4:
+// near enough "60% round, 40% closed" when the two agree, but half a
+// perfect circle is still nothing. Small circles are scaled down: under
+// 0.22 of the sheet in radius they lose points, at 0.11 none are left.
 
 import { STEP, type Dab } from "./brush"
 
@@ -28,11 +31,13 @@ export interface Verdict {
   rms: number // RMS radial deviation / radius
   sweep: number // degrees travelled around the centre
   gap: number // closest the two ends come / radius
+  open: number // degrees the circle is left open
+  extra: number // degrees drawn twice: past the start, or back over itself
   size: number // 0..1, what the size lets through
 }
 
-const R_FULL = 0.25
-const R_NONE = 0.125
+const R_FULL = 0.22
+const R_NONE = 0.11
 const NONE: Verdict = {
   ok: false,
   score: 0,
@@ -44,6 +49,8 @@ const NONE: Verdict = {
   rms: 1,
   sweep: 0,
   gap: 9,
+  open: 360,
+  extra: 0,
   size: 0,
 }
 
@@ -153,6 +160,7 @@ export function judge(dabs: Dab[]): Verdict {
 
   let sq = 0
   let turned = 0
+  let travelled = 0
   let prev = Math.atan2(dabs[0].y - cy, dabs[0].x - cx)
   for (let i = 0; i < n; i++) {
     const p = dabs[i]
@@ -164,13 +172,16 @@ export function judge(dabs: Dab[]): Verdict {
       if (da > Math.PI) da -= 2 * Math.PI
       else if (da < -Math.PI) da += 2 * Math.PI
       turned += da
+      travelled += Math.abs(da)
       prev = a
     }
   }
+  const deg = 180 / Math.PI
   const rms = Math.sqrt(sq / n) / r
-  const sweep = (Math.abs(turned) * 180) / Math.PI
+  const sweep = Math.abs(turned) * deg
 
   // How close the opening quarter of the line comes to the closing quarter.
+  // Every other dab is plenty; the slack covers the spacing that leaves.
   const q = Math.max(2, Math.floor(n / 4))
   let near = Infinity
   for (let i = 0; i < q; i += 2) {
@@ -182,15 +193,16 @@ export function judge(dabs: Dab[]): Verdict {
   }
   const gap = Math.max(0, near - STEP * 2) / r
 
-  const roundness = 100 * clamp01(1 - 5 * rms - 11 * rms * rms)
+  const roundness = 100 * clamp01(1 - 6 * rms - 14 * rms * rms)
 
-  const reach = sweep >= 350 ? 1 : sweep >= 330 ? 1 - (0.15 * (350 - sweep)) / 20 : (0.85 * (sweep - 225)) / 105
-  const over = Math.max(0, sweep - 385) * 0.2
-  const closure = Math.max(0, Math.min(100, 100 * clamp01(1 - gap / 1.2) * clamp01(reach) - over))
+  const open = Math.max(2 * Math.asin(Math.min(1, gap / 2)) * deg, 360 - sweep, 0)
+  const extra = Math.max(0, sweep - 360) + (travelled * deg - sweep) / 2
+  const spare = Math.max(0, extra - 25)
+  const closure = Math.max(0, 100 * Math.pow(clamp01(1 - open / 90), 2.33) - 0.2 * spare - 0.0012 * spare * spare)
 
   const size = clamp01((r - R_NONE) / (R_FULL - R_NONE))
   const ok = roundness > 0 && closure > 0
-  const score = ok ? 100 * Math.pow(roundness / 100, 0.7) * Math.pow(closure / 100, 0.3) * size : 0
+  const score = ok ? 100 * Math.pow(roundness / 100, 0.6) * Math.pow(closure / 100, 0.4) * size : 0
 
   return {
     ok,
@@ -203,6 +215,8 @@ export function judge(dabs: Dab[]): Verdict {
     rms,
     sweep,
     gap,
+    open,
+    extra,
     size,
   }
 }
