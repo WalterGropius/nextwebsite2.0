@@ -22,7 +22,8 @@ const C = {
   unplayed: { en: "not played yet", cs: "zatím nehráno", fr: "pas encore joué" },
   play: { en: "play", cs: "hrát", fr: "jouer" },
   fresh: { en: "new", cs: "nové", fr: "nouveau" },
-  played: { en: "{n} of {m} played", cs: "odehráno {n} z {m}", fr: "{n} sur {m} joués" },
+  // Counts the drills that keep a score, not every card on the page.
+  played: { en: "scores saved: {n} of {m}", cs: "uložená skóre: {n} z {m}", fr: "scores enregistrés : {n} sur {m}" },
 } satisfies Record<string, Localized>
 
 // Where each lab keeps its best score, and what to call each one.
