@@ -233,12 +233,16 @@ export function Navigation() {
             // z-[55] — above the landing-page hero (z-40), but below
             // the fixed <nav> bar itself (z-50) so the close (X)
             // button on top stays clickable.
-            className="fixed inset-0 z-[55] flex flex-col items-center justify-center gap-1 px-8 lg:hidden"
+            // The overlay scrolls; the inner column is margin-centred, so
+            // the list sits in the middle when it fits and starts under the
+            // bar (never above it) on short or landscape screens.
+            className="fixed inset-0 z-[55] flex flex-col overflow-y-auto px-8 pt-16 lg:hidden"
             style={{
               background:
                 "color-mix(in srgb, var(--surface-dark) 97%, transparent)",
             }}
           >
+            <div className="m-auto flex flex-col items-center gap-1 py-4">
             {navLinks.map((l, i) => (
               <motion.div
                 key={l.href}
@@ -255,10 +259,15 @@ export function Navigation() {
                 <Link
                   href={l.href}
                   onClick={() => setIsOpen(false)}
-                  className="block py-2 text-5xl"
+                  className="block"
                   style={{
                     fontFamily: "var(--font-display)",
                     color: "var(--ink)",
+                    // Sized by viewport height so nine links fit a phone
+                    // without the first one sliding under the bar.
+                    fontSize: "clamp(1.5rem, 5.2vh, 3rem)",
+                    lineHeight: 1.1,
+                    paddingBlock: "clamp(2px, 0.7vh, 8px)",
                   }}
                 >
                   {t(l.key)}
@@ -270,10 +279,12 @@ export function Navigation() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.55 }}
               transition={{ delay: 0.6, duration: 0.8 }}
-              className="og-note mt-12"
+              className="og-note"
+              style={{ marginTop: "clamp(1rem, 5vh, 3rem)" }}
             >
               {t("nav.mobile.easter")}
             </motion.span>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
