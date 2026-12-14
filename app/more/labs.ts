@@ -161,6 +161,27 @@ export const LAB_LINKS: Array<{ href: string; title: string; sub: Localized; cta
     cta: PLAY,
   },
   {
+    href: "/games/divide",
+    title: "divide",
+    sub: {
+      en: "Cut a line at a third, two fifths, the golden section. No ruler, no grid.",
+      cs: "Rozděl čáru ve třetině, ve dvou pětinách, zlatým řezem. Bez pravítka, bez mřížky.",
+      fr: "Coupe un trait au tiers, aux deux cinquièmes, à la section d'or. Sans règle, sans grille.",
+    },
+    cta: PLAY,
+  },
+  {
+    href: "/games/parallel",
+    title: "parallel",
+    sub: {
+      en: "Two lines, almost parallel. On which side would they meet? The angle shrinks with every hit.",
+      cs: "Dvě čáry, skoro rovnoběžné. Na které straně by se protnuly? Úhel se s každým zásahem zmenšuje.",
+      fr: "Deux traits presque parallèles. De quel côté se croiseraient-ils ? L'angle diminue à chaque réussite.",
+    },
+    cta: PLAY,
+  },
+  // NEW-DRILLS
+  {
     href: "/games/kviz",
     title: "quiz",
     sub: {

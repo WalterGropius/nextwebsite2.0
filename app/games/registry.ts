@@ -74,6 +74,8 @@ export const BEST: Record<string, Array<{ key: string; label?: Localized }>> = {
     { key: "mix.best.light", label: { en: "light", cs: "světlo", fr: "lumière" } },
     { key: "mix.best.paint", label: { en: "paint", cs: "barva", fr: "peinture" } },
   ],
+  "/games/divide": [{ key: "divide.best" }],
+  "/games/parallel": [{ key: "parallel.best" }],
   "/games/angles": [{ key: "angles.best" }],
   "/games/balance": [{ key: "balance.best" }],
   "/games/enso": [{ key: "enso.best" }],

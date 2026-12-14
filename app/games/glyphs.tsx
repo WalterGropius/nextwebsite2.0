@@ -13,6 +13,19 @@ export const GLYPHS: Record<string, ReactNode> = {
       <path d="M18.5 13v22" />
     </>
   ),
+  "/games/divide": (
+    <>
+      <path d="M7 27h34M7 23v8M41 23v8" />
+      <path d="M28 15v20" />
+      <circle cx="28" cy="12" r="3" />
+    </>
+  ),
+  "/games/parallel": (
+    <>
+      <path d="M5 14 30 17.5M10 36 30 32.5" />
+      <path d="M33.5 18 43 19.3M33.5 31.9 43 30.2" strokeDasharray="3 3.5" />
+    </>
+  ),
   "/games/shade": (
     <>
       {[0, 1, 2, 3, 4].map((i) => (
