@@ -95,6 +95,31 @@ export const GLYPHS: Record<string, ReactNode> = {
     </>
   ),
   "/games/enso": <path d="M35 11.5a16 16 0 1 0 5.5 9" strokeWidth="3.4" strokeLinecap="round" />,
+  "/games/line": (
+    <>
+      <path d="M10 36 32.5 17.5" strokeWidth="3.4" strokeLinecap="round" />
+      <circle cx="9.5" cy="36.5" r="2.6" fill="currentColor" />
+      <circle cx="38" cy="13" r="3.6" />
+    </>
+  ),
+  "/games/knight": (
+    <>
+      <path
+        d="M14.3 39.1h18.4l-1.2-3.6H15.5zM16.7 34.3c0.4-5.6 4.8-8 5.6-12.8c-2 2-4.4 3.6-7.2 3.2l-2.8-3.6c2.8-3.2 4.8-6.8 8.8-9.6l0.4-3.6l3.6 3.2c6.4 1.6 10 8 9.6 16c-0.4 3.2-1.2 5.2-1.2 7.2z"
+        fill="currentColor"
+        fillOpacity="0.2"
+        strokeLinejoin="round"
+      />
+      <circle cx="39" cy="11" r="3.4" />
+    </>
+  ),
+  "/games/tick": (
+    <>
+      <rect x="6" y="14" width="27" height="7" />
+      <rect x="6" y="27" width="34" height="7" fill="currentColor" fillOpacity="0.55" />
+      <path d="M33 9v30" strokeDasharray="2.5 3" />
+    </>
+  ),
   "/games/pitch": (
     <>
       <path d="M5 32h38M5 24h38M5 16h38" strokeOpacity="0.35" />

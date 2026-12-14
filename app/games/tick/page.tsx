@@ -135,6 +135,17 @@ export default function TickPage() {
   const logged = useRef(false)
   const frameRef = useRef<HTMLDivElement | null>(null)
 
+  // The pad takes its own touch events (the hold runs on pointer events), so
+  // a long press is never the browser's: no callout, no selection, no scroll.
+  const padRef = useCallback((el: HTMLDivElement | null) => {
+    if (!el) return
+    const take = (e: TouchEvent) => {
+      if (e.cancelable) e.preventDefault()
+    }
+    el.addEventListener("touchstart", take, { passive: false })
+    el.addEventListener("touchmove", take, { passive: false })
+  }, [])
+
   const target = targets[index] ?? 0
   const total = rounds.reduce((s, r) => s + r.points, 0)
 
@@ -375,6 +386,7 @@ export default function TickPage() {
 
                 {phase !== "reveal" && (
                   <div
+                    ref={padRef}
                     role="button"
                     tabIndex={0}
                     aria-label={fill(p(C.padLabel), { n: target })}

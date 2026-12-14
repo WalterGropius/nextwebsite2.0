@@ -200,6 +200,36 @@ export const LAB_LINKS: Array<{ href: string; title: string; sub: Localized; cta
     },
     cta: PLAY,
   },
+  {
+    href: "/games/line",
+    title: "line",
+    sub: {
+      en: "Two dots, one straight stroke, no corrections. Then the far ring hides, then the ink fades behind the brush.",
+      cs: "Dva body, jeden rovný tah, žádné opravy. Pak cílový kroužek zmizí a tuš za štětcem začne blednout.",
+      fr: "Deux points, un seul trait droit, sans retouche. Puis l'anneau d'arrivée se cache, puis l'encre s'efface derrière le pinceau.",
+    },
+    cta: PLAY,
+  },
+  {
+    href: "/games/knight",
+    title: "knight",
+    sub: {
+      en: "A knight and a marked square. Say how few moves it needs. The board opens up, then the clock closes in.",
+      cs: "Jezdec a označené pole. Řekni, kolik nejméně tahů potřebuje. Šachovnice se otevírá, čas se krátí.",
+      fr: "Un cavalier et une case marquée. Dis en combien de coups au minimum. L'échiquier s'ouvre, puis le temps se resserre.",
+    },
+    cta: PLAY,
+  },
+  {
+    href: "/games/tick",
+    title: "tick",
+    sub: {
+      en: "Hold for a set number of seconds with no clock on screen. See whether your inner clock runs fast or slow.",
+      cs: "Drž zadaný počet sekund, bez hodin na obrazovce. Uvidíš, jestli ti vnitřní hodiny jdou napřed, nebo pozadu.",
+      fr: "Tiens le nombre de secondes demandé, sans horloge à l'écran. Tu verras si ton horloge intérieure avance ou retarde.",
+    },
+    cta: PLAY,
+  },
   // NEW-DRILLS
   {
     href: "/games/kviz",

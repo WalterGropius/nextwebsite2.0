@@ -79,10 +79,13 @@ export const BEST: Record<string, Array<{ key: string; label?: Localized }>> = {
   "/games/angles": [{ key: "angles.best" }],
   "/games/balance": [{ key: "balance.best" }],
   "/games/enso": [{ key: "enso.best" }],
+  "/games/line": [{ key: "line.best" }],
   "/games/pitch": [{ key: "pitch.best" }],
   "/games/interval": [{ key: "interval.best" }],
   "/games/tune": [{ key: "tune.best" }],
   "/games/pulse": [{ key: "pulse.best" }],
+  "/games/knight": [{ key: "knight.best" }],
+  "/games/tick": [{ key: "tick.best" }],
 }
 
 // Drills that write their finished runs to the trainer log (logRun in

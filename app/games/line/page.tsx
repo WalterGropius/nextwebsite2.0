@@ -159,6 +159,24 @@ export default function LinePage() {
     }
   }, [stage, repaint])
 
+  // A stroke that lifts while still moving reads to the browser as a scroll
+  // fling, and it then swallows the tap that follows, which here is the tap
+  // on "next". Taking the sheet's touch events (the brush itself runs on
+  // pointer events) keeps the stroke from ever being a scroll.
+  useEffect(() => {
+    const c = canvasRef.current
+    if (stage !== "playing" || !c) return
+    const take = (e: TouchEvent) => {
+      if (e.cancelable) e.preventDefault()
+    }
+    c.addEventListener("touchstart", take, { passive: false })
+    c.addEventListener("touchmove", take, { passive: false })
+    return () => {
+      c.removeEventListener("touchstart", take)
+      c.removeEventListener("touchmove", take)
+    }
+  }, [stage])
+
   // Once the stroke is an SVG the canvas under it can go. After a fading
   // round the faded tail stays while the whole stroke develops over it.
   useLayoutEffect(() => {

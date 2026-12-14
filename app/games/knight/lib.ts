@@ -115,8 +115,7 @@ export function makePuzzle(maxDist: number, avoid?: Puzzle | null, rng: () => nu
       for (let b = 0; b < 64; b++) if (dist[b] === want) pairs.push([a, b])
     }
     const [knight, target] = pairs[Math.floor(rng() * pairs.length)]
-    // Not the same position twice running, and not the same answer three
-    // times out of habit: one repeat of the answer is allowed through.
+    // Not the same position twice running.
     if (avoid && avoid.knight === knight && avoid.target === target) continue
     return { knight, target, answer: want }
   }
