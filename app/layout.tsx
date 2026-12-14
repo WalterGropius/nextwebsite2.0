@@ -5,6 +5,8 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { I18nProvider } from '@/lib/i18n/provider'
 import { PaperBackdrop } from '@/components/paper-backdrop'
 import { PaperDecorations } from '@/components/paper-decorations'
+import { PaletteHost } from '@/components/palette-host'
+import { SITE_URL } from '@/lib/site'
 import '@/global.css'
 
 // Fallback fonts for glyphs Zenhand doesn't carry (diacritics, non-latin).
@@ -31,7 +33,7 @@ const cormorant = Cormorant_Garamond({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://zenbauhaus.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'zenbauhaus | Art & Tech Polymath',
     template: '%s | zenbauhaus',
@@ -66,7 +68,7 @@ export const metadata: Metadata = {
     'innovation',
     'Prague',
   ],
-  authors: [{ name: 'zenbauhaus', url: 'https://zenbauhaus.vercel.app' }],
+  authors: [{ name: 'zenbauhaus', url: SITE_URL }],
   creator: 'zenbauhaus',
   robots: 'index, follow',
   openGraph: {
@@ -76,18 +78,50 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     siteName: 'zenbauhaus',
-    url: 'https://zenbauhaus.vercel.app',
-    images: [{ url: '/icons/share.png', width: 800, height: 800, alt: 'zenbauhaus' }],
+    url: SITE_URL,
+    // The share picture comes from app/opengraph-image.tsx (and the
+    // opengraph-image.tsx next to each section that has its own card).
   },
   twitter: {
     card: 'summary_large_image',
     title: 'zenbauhaus | Art & Tech Polymath',
     description:
       'Eliáš Bauer — autodidact creative technologist in Prague. Systems, messy problems, code.',
-    images: ['/icons/share.png'],
   },
   generator: 'Next.js',
 }
+
+// Who this site belongs to, in the form search engines read. Only the
+// public profiles the site already links to.
+const JSON_LD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: 'zenbauhaus',
+      inLanguage: ['en', 'cs', 'fr'],
+      publisher: { '@id': `${SITE_URL}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#person`,
+      name: 'Eliáš Bauer',
+      alternateName: 'zenbauhaus',
+      url: SITE_URL,
+      jobTitle: 'Creative technologist',
+      address: { '@type': 'PostalAddress', addressLocality: 'Prague', addressCountry: 'CZ' },
+      sameAs: [
+        'https://github.com/WalterGropius',
+        'https://linkedin.com/in/zenbauhaus',
+        'https://instagram.com/y4ngyin',
+        'https://sketchfab.com/zenbauhaus',
+        'https://soundcloud.com/mczenbauhaus',
+      ],
+    },
+  ],
+}).replace(/</g, '\\u003c')
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -112,6 +146,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preload" as="font" type="font/woff2" href="/fonts/zenhand-bold.woff2?v=6" crossOrigin="anonymous" />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
         {/* SVG filter sprite — referenced via filter: url(#ink-wobble) on
             elements that want a hand-drawn edge */}
         <svg
@@ -148,6 +183,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <PaperBackdrop />
             <PaperDecorations />
             <Layout>{children}</Layout>
+            <PaletteHost />
           </I18nProvider>
         </ThemeProvider>
       </body>

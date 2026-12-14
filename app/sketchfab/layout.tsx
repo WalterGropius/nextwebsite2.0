@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: '3D Models | zenbauhaus',
     description: 'Interactive 3D models and Gaussian splats on Sketchfab.',
-    url: 'https://zenbauhaus.vercel.app/sketchfab',
+    url: '/sketchfab',
   },
 }
 
