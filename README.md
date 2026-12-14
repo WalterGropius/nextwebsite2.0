@@ -61,6 +61,7 @@ The English copy is mirrored into a personal notes vault for editing; `docs/laif
 2. Add a card to `LAB_LINKS` in `app/more/labs.ts`.
 3. In `app/games/registry.ts`, add the route to one of the `GROUPS` and the best-score key to `BEST` (and to `NEW`, if it should carry the tag for a while).
 4. Draw a 48-unit ink glyph for it in `app/games/glyphs.tsx`.
+5. Copy a five-line `layout.tsx` from any other drill and change the slug. It gives the page its own title, description and share text, taken from the card (`app/games/meta.ts`).
 
 The hub, the previous / next links under each drill, the search palette and the sitemap all read the registry, so there is nothing else to register.
 

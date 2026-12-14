@@ -1159,7 +1159,7 @@ export const CHAPTERS: Chapter[] = [
     id: "lab",
     shelf: "made",
     title: { en: "the lab", cs: "laborka", fr: "le labo" },
-    hook: { en: "Six experiments that actually run.", cs: "Šest experimentů, které fakt běží.", fr: "Six expériences qui tournent vraiment." },
+    hook: { en: "Experiments and drills that actually run.", cs: "Experimenty a drily, které fakt běží.", fr: "Des expériences et des exercices qui tournent vraiment." },
     img: "/art/surfaces/219.webp",
     ratio: "5 / 4",
     tilt: 1.7,

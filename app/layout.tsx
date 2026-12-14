@@ -41,7 +41,9 @@ export const metadata: Metadata = {
   description:
     'Eliáš Bauer — autodidact creative technologist in Prague. I build systems, untangle messy problems, and write code: VR/AR, real-time 3D, AI, and the occasional impossible thing.',
   manifest: '/manifest.json',
-  alternates: { canonical: '/' },
+  // './' resolves against the page being rendered, so a page without its
+  // own canonical names itself instead of inheriting the home page's.
+  alternates: { canonical: './' },
   icons: {
     icon: [
       { url: '/icons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
