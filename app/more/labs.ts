@@ -230,7 +230,26 @@ export const LAB_LINKS: Array<{ href: string; title: string; sub: Localized; cta
     },
     cta: PLAY,
   },
-  // NEW-DRILLS
+  {
+    href: "/games/life",
+    title: "life",
+    sub: {
+      en: "One generation of Conway's Game of Life is on the grid. Mark the next one in your head. Get it clean and the grid grows.",
+      cs: "Na mřížce je jedna generace Conwayovy hry Život. Tu další vyznač z hlavy. Když je bez chyby, mřížka poroste.",
+      fr: "Une génération du jeu de la vie de Conway est sur la grille. Marque la suivante de tête. Sans faute, la grille grandit.",
+    },
+    cta: PLAY,
+  },
+  {
+    href: "/games/rotate",
+    title: "rotate",
+    sub: {
+      en: "Two ink shapes: the same one turned, or its mirror image? The shapes grow, the angles stop being square and the clock shortens.",
+      cs: "Dva tvary tuší: tentýž, jen otočený, nebo jeho zrcadlový obraz? Tvary rostou, úhly přestanou být pravé a času ubývá.",
+      fr: "Deux formes à l'encre : la même, tournée, ou son image miroir ? Les formes grandissent, les angles cessent d'être droits et le temps raccourcit.",
+    },
+    cta: PLAY,
+  },
   {
     href: "/games/kviz",
     title: "quiz",

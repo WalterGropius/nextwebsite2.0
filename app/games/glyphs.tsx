@@ -102,6 +102,27 @@ export const GLYPHS: Record<string, ReactNode> = {
       <circle cx="38" cy="13" r="3.6" />
     </>
   ),
+  "/games/life": (
+    <>
+      <rect x="19.5" y="8.5" width="8" height="8" fill="currentColor" fillOpacity="0.85" />
+      <rect x="30.5" y="19.5" width="8" height="8" fill="currentColor" fillOpacity="0.85" />
+      <rect x="8.5" y="30.5" width="8" height="8" fill="currentColor" fillOpacity="0.85" />
+      <rect x="19.5" y="30.5" width="8" height="8" fill="currentColor" fillOpacity="0.85" />
+      <rect x="30.5" y="30.5" width="8" height="8" fill="currentColor" fillOpacity="0.85" />
+      <rect x="8.5" y="8.5" width="8" height="8" strokeOpacity="0.3" />
+      <rect x="30.5" y="8.5" width="8" height="8" strokeOpacity="0.3" />
+      <rect x="8.5" y="19.5" width="8" height="8" strokeOpacity="0.3" />
+      <rect x="19.5" y="19.5" width="8" height="8" strokeOpacity="0.3" />
+    </>
+  ),
+  "/games/rotate": (
+    <>
+      <path d="M6 17h6v12h6v6H6z" />
+      <path d="M42 22v6H30v6h-6V22z" fill="currentColor" fillOpacity="0.2" />
+      <path d="M15 12.5c5-5 13-5 18 0" />
+      <path d="M33 12.5l-.4-4.4M33 12.5l-4.4.4" />
+    </>
+  ),
   "/games/knight": (
     <>
       <path

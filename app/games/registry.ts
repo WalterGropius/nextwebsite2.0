@@ -84,6 +84,8 @@ export const BEST: Record<string, Array<{ key: string; label?: Localized }>> = {
   "/games/interval": [{ key: "interval.best" }],
   "/games/tune": [{ key: "tune.best" }],
   "/games/pulse": [{ key: "pulse.best" }],
+  "/games/life": [{ key: "life.best" }],
+  "/games/rotate": [{ key: "rotate.best" }],
   "/games/knight": [{ key: "knight.best" }],
   "/games/tick": [{ key: "tick.best" }],
 }

@@ -6,12 +6,11 @@
 // which you mark the cells that will be alive one generation later. Check,
 // and the answer grid is marked up: right cells stay solid, missed ones
 // appear as a dashed box, cells that should be empty are crossed out, and
-// the first grid shows the live-neighbour count of every cell you got
-// wrong. A clean grid moves you up a level (5 × 5
-// presets, soups, then 6 × 6 and 7 × 7 with a generous clock); three or
-// more cells off moves you down. Eight rounds. A clean grid is worth all
-// of the round's points, a nearly right one at most 60 %. Rule and dealing
-// live in ./lib.ts.
+// the first grid shows the live-neighbour count of every cell you got wrong.
+// A clean grid moves you up a level (5 × 5 presets, then soups, then 6 × 6
+// and 7 × 7 with a generous clock); three or more cells off moves you down.
+// Eight rounds. A clean grid is worth all of the round's points, a nearly
+// right one at most 60 %. The rule and the dealing live in ./lib.ts.
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react"
 import { GameShell } from "@/components/game-shell"
