@@ -37,6 +37,7 @@ const BEST_KEY = "life.best"
 const BIG_VERSION = "https://life3d-woad.vercel.app"
 const STILL_CHANCE = 0.3 // the first-level round is sometimes a still life, once per run
 const KEY_GUARD_MS = 400 // a held or doubled enter never skips the marked-up grid
+const RESTART_GUARD_MS = 600 // the key or tap that ended a run doesn't also start the next
 const GREEN = "#3a9d4e"
 const RED = "var(--vermilion, #ee4a44)"
 const INK = "var(--ink)"
@@ -92,6 +93,14 @@ export default function LifePage() {
   const [cursor, setCursor] = useState<Pos>({ r: 2, c: 2 })
   const [kbd, setKbd] = useState(false) // the cursor ring only shows once the keys are in use
 
+  // Where the run stands, updated the moment it changes. State only catches
+  // up at the next render, and the clock, a key and a tap can all land
+  // before that; each of them checks this first, so a grid is graded once
+  // and a run is finished (and logged) once.
+  const phase = useRef<"idle" | "marking" | "checked" | "done">("idle")
+  const dealt = useRef<Puzzle | null>(null) // the grid on the table, and
+  const marks = useRef<Cells>([]) // the marks on it, for the same reason
+  const finishedAt = useRef(0)
   const stillUsed = useRef(false)
   const checkedAt = useRef(0)
   const barRef = useRef<HTMLDivElement | null>(null)
@@ -103,14 +112,19 @@ export default function LifePage() {
     const allowStill = !stillUsed.current && Math.random() < STILL_CHANCE
     const pz = makePuzzle(lv, Math.random, allowStill)
     if (pz.still) stillUsed.current = true
+    phase.current = "marking"
+    dealt.current = pz
+    marks.current = new Array(pz.n * pz.n).fill(0)
     setPuzzle(pz)
-    setMarked(new Array(pz.n * pz.n).fill(0))
+    setMarked(marks.current)
     setResult(null)
     const mid = Math.floor(pz.n / 2)
     setCursor({ r: mid, c: mid })
   }, [])
 
   const start = useCallback(() => {
+    if (phase.current === "marking" || phase.current === "checked") return
+    if (performance.now() - finishedAt.current < RESTART_GUARD_MS) return
     stillUsed.current = false
     setScore(0)
     setCleanCount(0)
@@ -127,6 +141,7 @@ export default function LifePage() {
   }, [deal])
 
   const finish = useCallback((finalScore: number) => {
+    finishedAt.current = performance.now()
     const prev = loadBest(BEST_KEY)
     if (finalScore > prev) {
       saveBest(BEST_KEY, finalScore)
@@ -137,46 +152,43 @@ export default function LifePage() {
     setStage("results")
   }, [])
 
-  const toggle = useCallback(
-    (i: number) => {
-      if (!puzzle || result) return
-      setMarked((m) => {
-        const next = m.slice()
-        next[i] = next[i] ? 0 : 1
-        return next
-      })
-    },
-    [puzzle, result],
-  )
+  const toggle = useCallback((i: number) => {
+    if (phase.current !== "marking") return
+    const next = marks.current.slice()
+    next[i] = next[i] ? 0 : 1
+    marks.current = next
+    setMarked(next)
+  }, [])
 
   const clear = useCallback(() => {
-    if (!puzzle || result) return
-    setMarked(new Array(puzzle.n * puzzle.n).fill(0))
-  }, [puzzle, result])
+    if (phase.current !== "marking") return
+    marks.current = marks.current.map(() => 0)
+    setMarked(marks.current)
+  }, [])
 
-  const check = useCallback(
-    (timedOut = false) => {
-      if (!puzzle || result) return
-      const g = grade(puzzle.next, marked)
-      const points = roundScore(puzzle.level, g)
-      checkedAt.current = performance.now()
-      setResult({ ...g, score: points, timedOut })
-      setScore((s) => s + points)
-      setLevel(nextLevel(puzzle.level, g.wrong))
-      if (g.perfect) {
-        setCleanCount((n) => n + 1)
-        setLargest((n) => Math.max(n, puzzle.n))
-        playSfx("/correct.wav", 0.4)
-      } else playSfx(timedOut ? "/nb.wav" : "/incorrect.wav", g.wrong <= 2 ? 0.2 : 0.35)
-    },
-    [puzzle, result, marked],
-  )
+  const check = useCallback((timedOut = false) => {
+    const pz = dealt.current
+    if (!pz || phase.current !== "marking") return
+    phase.current = "checked"
+    const g = grade(pz.next, marks.current)
+    const points = roundScore(pz.level, g)
+    checkedAt.current = performance.now()
+    setResult({ ...g, score: points, timedOut })
+    setScore((s) => s + points)
+    setLevel(nextLevel(pz.level, g.wrong))
+    if (g.perfect) {
+      setCleanCount((n) => n + 1)
+      setLargest((n) => Math.max(n, pz.n))
+      playSfx("/correct.wav", 0.4)
+    } else playSfx(timedOut ? "/nb.wav" : "/incorrect.wav", g.wrong <= 2 ? 0.2 : 0.35)
+  }, [])
 
   const advance = useCallback(() => {
-    if (!result) return
+    if (!result || phase.current !== "checked") return
     if (performance.now() - checkedAt.current < KEY_GUARD_MS) return
     const next = index + 1
     if (next >= TOTAL_ROUNDS) {
+      phase.current = "done"
       finish(score)
       return
     }
@@ -184,10 +196,7 @@ export default function LifePage() {
     deal(level)
   }, [result, index, score, level, finish, deal])
 
-  // The clock (levels on 6 × 6 and up). It reads the latest `check` through
-  // a ref so marking a cell never restarts it. Time out = check as it stands.
-  const checkRef = useRef(check)
-  checkRef.current = check
+  // The clock (levels on 6 × 6 and up). Time out = check the grid as it stands.
   const seconds = puzzle ? LEVELS[puzzle.level - 1].seconds : 0
   useEffect(() => {
     if (stage !== "playing" || !puzzle || result || !seconds) return
@@ -197,12 +206,12 @@ export default function LifePage() {
     const tick = (now: number) => {
       const left = Math.max(0, total - (now - t0))
       if (barRef.current) barRef.current.style.transform = `scaleX(${left / total})`
-      if (left <= 0) checkRef.current(true)
+      if (left <= 0) check(true)
       else raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [stage, puzzle, result, seconds])
+  }, [stage, puzzle, result, seconds, check])
 
   // Keyboard: arrows move the cursor, space marks, enter checks; enter or
   // space also start, restart and step past the marked-up grid.

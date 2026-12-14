@@ -34,6 +34,7 @@ const GHOST_DELAY_MS = 120
 const GHOST_MS = 700 // the dashed copy travelling home
 const HOLD_HIT_MS = 1500 // how long the answer stays up after a hit
 const HOLD_MISS_MS = 2700 // and after a miss, when it is worth a longer look
+const RESTART_GUARD_MS = 600 // the key or tap that ended a run doesn't also start the next
 const PANEL_MIN_R = 2.3 // small shapes don't fill the whole panel
 const PANEL_PAD = 0.55
 const PANEL_GAP = 0.5
@@ -78,6 +79,12 @@ export default function RotatePage() {
   const [best, setBest] = useState(0)
   const [isNewBest, setIsNewBest] = useState(false)
 
+  // Where the run stands, updated the moment it changes. State only catches
+  // up at the next render, and the clock, the reveal timer, a key and a tap
+  // can all land before that; each of them checks this first, so a round is
+  // scored once and a run is finished (and logged) once.
+  const phase = useRef<"idle" | "asking" | "shown" | "done">("idle")
+  const finishedAt = useRef(0)
   const remaining = useRef(0)
   const barRef = useRef<HTMLDivElement | null>(null)
   const boardRef = useRef<HTMLDivElement | null>(null)
@@ -86,6 +93,9 @@ export default function RotatePage() {
   useEffect(() => setBest(loadBest(BEST_KEY)), [])
 
   const start = useCallback(() => {
+    if (phase.current === "asking" || phase.current === "shown") return
+    if (performance.now() - finishedAt.current < RESTART_GUARD_MS) return
+    phase.current = "asking"
     setScore(0)
     setHits(0)
     setTop(1)
@@ -102,6 +112,7 @@ export default function RotatePage() {
   }, [])
 
   const finish = useCallback((finalScore: number) => {
+    finishedAt.current = performance.now()
     const prev = loadBest(BEST_KEY)
     if (finalScore > prev) {
       saveBest(BEST_KEY, finalScore)
@@ -114,7 +125,8 @@ export default function RotatePage() {
 
   const answer = useCallback(
     (picked: Pick | null) => {
-      if (!round || result) return
+      if (!round || phase.current !== "asking") return
+      phase.current = "shown"
       const hit = picked === (round.mirrored ? "mirrored" : "same")
       const points = hit ? hitScore(round.level, remaining.current / LEVELS[round.level - 1].ms) : 0
       setResult({ picked, hit, points })
@@ -125,16 +137,18 @@ export default function RotatePage() {
         playSfx("/correct.wav", 0.4)
       } else playSfx(picked === null ? "/nb.wav" : "/incorrect.wav", 0.35)
     },
-    [round, result],
+    [round],
   )
 
   const advance = useCallback(() => {
     if (!result) return
     const next = index + 1
     if (next >= TOTAL_ROUNDS) {
+      phase.current = "done"
       finish(score)
       return
     }
+    phase.current = "asking"
     setIndex(next)
     setTop((n) => Math.max(n, level))
     setRound(makeRound(level))
