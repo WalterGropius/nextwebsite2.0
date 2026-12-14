@@ -1042,33 +1042,6 @@
   "id": 66
  },
  {
-  "image": "/work/line-events.webp",
-  "title": {
-   "en": "LINE EVENTS",
-   "cs": "LINE EVENTS",
-   "fr": "LINE EVENTS"
-  },
-  "description": {
-   "en": "The landing page for a Prague events and venue company, built strictly from the client's brand manual: the two-word staircase logo became the headline system for the whole page. Finished and waiting on its launch.",
-   "cs": "Landing page pro pražskou eventovou firmu s vlastním prostorem, postavená striktně podle klientova manuálu značky: dvouslovné logo ve tvaru schodu se stalo systémem nadpisů pro celou stránku. Hotovo, čeká se na spuštění.",
-   "fr": "La landing page d'une société pragoise d'événements et de lieux, construite strictement d'après le manuel de marque du client : le logo en escalier, deux mots, est devenu le système de titres de toute la page. Terminée, en attente de lancement."
-  },
-  "date": "2026",
-  "link": "",
-  "tags": {
-   "en": "Web Design",
-   "cs": "web design",
-   "fr": "web design"
-  },
-  "links": [],
-  "body": {
-   "en": "## the brief\na brand manual and an email. the logo is two words on two lines, LINE above EVENTS, meeting on one letter and joined by a red line. the manual gave three colours and one typeface. everything else had to come out of that.\n\n## the staircase\nso the logo became the layout. every headline on the page is two words in a staircase, the first letter of the lower word sitting exactly under the last letter of the upper one. a fixed offset can't do that, because every pair of words has a different width, so the page **measures the rendered words** and places the second line from the measurement. on narrow screens the shift is capped so nothing runs off the edge.\n\n## the háček\nthe hero says BUĎTE, and the caron on the Ď kept getting clipped by the mask the word slides in through. i raised the padding four times and it never helped. the padding was in `em`, and on that wrapper one em was 16 pixels, not the 216 of the headline. one line fixed it.\n\n## small things\na custom cursor drawn as a three-stroke arrow, light and dark themes with no flash on load, and a 404 page that uses the same staircase.\n\nthe site is finished and waiting on its launch. link when it launches.",
-   "cs": "## zadání\nmanuál značky a jeden e-mail. logo jsou dvě slova na dvou řádcích, LINE nad EVENTS, která se potkávají na jednom písmenu a spojuje je červená linka. manuál dal tři barvy a jedno písmo. všechno ostatní muselo vyjít z toho.\n\n## schod\nz loga se tak stal layout. každý nadpis na stránce jsou dvě slova do schodu: první písmeno spodního slova sedí přesně pod posledním písmenem horního. pevným posunem to udělat nejde, protože každá dvojice slov je jinak široká, takže stránka **změří vykreslená slova** a druhý řádek umístí podle měření. na úzkých obrazovkách má posun strop, aby nic neuteklo za okraj.\n\n## háček\nhero říká BUĎTE a háček nad Ď pořád ořezávala maska, kterou slovo vjíždí. čtyřikrát jsem zvětšil odsazení a nikdy to nepomohlo. odsazení bylo v `em` a na tom obalu byl jeden em 16 pixelů, ne 216 jako u nadpisu. spravil to jeden řádek.\n\n## drobnosti\nvlastní kurzor nakreslený jako šipka ze tří tahů, světlý a tmavý režim bez probliknutí při načtení a stránka 404, která používá stejný schod.\n\nweb je hotový a čeká na spuštění. odkaz, až to bude venku.",
-   "fr": "## le brief\nun manuel de marque et un mail. le logo, ce sont deux mots sur deux lignes, LINE au-dessus d'EVENTS, qui se rejoignent sur une lettre et qu'un trait rouge relie. le manuel donnait trois couleurs et une police. tout le reste devait sortir de là.\n\n## l'escalier\nle logo est donc devenu la mise en page. chaque titre de la page, ce sont deux mots en escalier, la première lettre du mot du bas posée exactement sous la dernière lettre du mot du haut. un décalage fixe ne peut pas faire ça, parce que chaque paire de mots a une largeur différente, alors la page **mesure les mots une fois rendus** et place la seconde ligne d'après la mesure. sur les écrans étroits, le décalage est plafonné pour que rien ne sorte du cadre.\n\n## le háček\nle hero dit BUĎTE, et le caron du Ď se faisait sans cesse rogner par le masque à travers lequel le mot glisse. j'ai augmenté la marge quatre fois, sans jamais rien changer. la marge était en `em`, et sur ce conteneur un em valait 16 pixels, pas les 216 du titre. une ligne a tout réglé.\n\n## petites choses\nun curseur sur mesure dessiné comme une flèche en trois traits, des thèmes clair et sombre sans flash au chargement, et une page 404 qui reprend le même escalier.\n\nle site est terminé et attend son lancement. lien au lancement."
-  },
-  "id": 76
- },
- {
   "image": "/work/czech-gpt.webp",
   "title": {
    "en": "CzechGPT",
@@ -1166,42 +1139,6 @@
    "cs": "## co to je\nau au vezme lékařskou zprávu, které skoro nerozumíš, a udělá ji čitelnou. dokument **vyfotíš nebo nahraješ**, multimodální **gemini 2.5 flash** z něj vytáhne text a sám ho pojmenuje, pak přepíše terminologii do lidské řeči — co diagnóza znamená, co dělá léčba. **chat 24/7** odpovídá na doplňující otázky s tvými zprávami jako kontextem a ví, kdy přestat a poslat tě ke skutečnému lékaři. je to výslovně nástroj na porozumění, ne na diagnostiku.\n\n## uspořádané kolem tebe\nzprávy žijí na **vizuální časové ose** seskupené po měsících, každá se shrnutím na první pohled. zdravotní profil drží chronická onemocnění, alergie, současné léky a nouzové kontakty, aby mohly být odpovědi personalizované.\n\n## sdílení bez úniků\nsdílení běží na **kryptografických tokenech**: vygeneruješ bezpečný odkaz a pošleš zprávu lékaři nebo rodině, a vidíš, kdo a kolikrát ji otevřel. postaveno na next.js 15, typescriptu, gemini přes ai sdk, postgresu (neon) s drizzle a google oauth. česky, responzivně, s nativními aplikacemi na roadmapě.\n\n## o rok později\npředplatné přes stripe a **rodinné profily** — rodič může vést zprávy svého dítěte, s pravidly souhlasu pro nezletilé. než se jakákoli fotka dostane k modelu, jednoduché deterministické kontroly odmítnou, co není dokument: aspoň **900 px**, ostrost podle Laplaciánu **100** a víc, hustota hran **8 %** a víc, a pak skóre, jestli text vůbec vypadá zdravotnicky. nejlevnější volání AI je to, které rozmazaná fotka kočky nikdy neudělá.",
    "fr": "## ce que c'est\nau au prend un compte rendu médical auquel tu ne comprends presque rien et le rend lisible. tu **photographies ou téléverses** le document, **gemini 2.5 flash** multimodal en extrait le texte et le titre automatiquement, puis réécrit la terminologie en langage clair — ce que veut dire le diagnostic, ce que fait le traitement. un **chat 24/7** répond aux questions de suivi avec tes rapports comme contexte, et sait quand s'arrêter pour te renvoyer vers un vrai médecin. c'est explicitement un outil de compréhension, pas de diagnostic.\n\n## organisé autour de toi\nles rapports vivent sur une **frise chronologique visuelle** groupée par mois, chacun avec un résumé en un coup d'œil. un profil santé conserve maladies chroniques, allergies, traitements en cours et contacts d'urgence, pour que les réponses soient personnalisées.\n\n## partager sans fuiter\nle partage repose sur des **jetons cryptographiques** : tu génères un lien sécurisé pour envoyer un rapport à un médecin ou à un proche, et tu vois qui l'a ouvert et combien de fois. construit sur next.js 15, typescript, gemini via l'ai sdk, postgres (neon) avec drizzle, et google oauth. en tchèque, responsive, avec des apps natives sur la feuille de route.\n\n## un an après\ndes abonnements via stripe, et des **profils famille** — un parent peut garder les comptes rendus d'un enfant, avec des règles de consentement pour les mineurs. avant qu'une photo n'atteigne le modèle, de simples contrôles déterministes rejettent ce qui n'est pas un document : au moins **900 px**, une netteté laplacienne de **100** ou plus, une densité de contours de **8 %** ou plus, puis un score indiquant si le texte a l'air médical. l'appel IA le moins cher est celui qu'une photo floue de chat ne déclenche jamais."
   }
- },
- {
-  "image": "/work/tripomat.webp",
-  "title": {
-   "en": "Tripomat",
-   "cs": "Tripomat",
-   "fr": "Tripomat"
-  },
-  "description": {
-   "en": "A travel organiser. Forward your booking confirmations, or paste a PDF or a photo of a boarding pass, and it builds the trip: flights, hotels and trains in order, with the documents attached. A language model does the reading and you confirm what it found. Live, in Czech and English.",
-   "cs": "Organizér cest. Přepošleš potvrzení rezervací, nebo vložíš PDF či fotku palubní vstupenky, a on z toho poskládá cestu: lety, hotely a vlaky popořadě, i s přiloženými doklady. Čte to jazykový model a ty potvrdíš, co našel. Běží naživo, česky i anglicky.",
-   "fr": "Un organisateur de voyages. Tu transfères tes confirmations de réservation, ou tu colles un PDF ou la photo d'une carte d'embarquement, et il reconstitue le voyage : vols, hôtels et trains dans l'ordre, documents joints. Un modèle de langage lit, et tu confirmes ce qu'il a trouvé. En ligne, en tchèque et en anglais."
-  },
-  "date": "2026",
-  "link": "https://tripomat.app",
-  "tags": {
-   "en": "AI, Web Design",
-   "cs": "AI, web design",
-   "fr": "IA, web design"
-  },
-  "links": [
-   {
-    "label": {
-     "en": "open it",
-     "cs": "otevřít",
-     "fr": "ouvrir"
-    },
-    "href": "https://tripomat.app"
-   }
-  ],
-  "body": {
-   "en": "## the idea\na trip arrives as a pile of emails: one from the airline, one from the hotel, a PDF from the railway. **Tripomat** takes the pile and gives back a timeline. the name is a trip plus the ending of *bankomat*, the czech word for a cash machine.\n\n## how it reads\nyou forward a confirmation to the app's address, or paste text, a PDF or a photo. a language model (Gemini) pulls out the segments as structured data: flight legs with booking code and airports, passengers, baggage, hotel nights, train connections. then comes a **preview** where you confirm what it found, the year included, before anything is saved.\n\n## the fiddly parts\n- **which trip is this?** a new email either starts a trip or joins an existing one, and the other people on that trip are told\n- **the same flight twice**: segments and flight legs are de-duplicated once airport codes are normalised, and passengers are matched ignoring diacritics\n- **greetings are not passengers**: the name after \"dear\" must not become a traveller\n- **time zones**: a table of airports gives each one its zone, so the app can show how far that airport's time is from yours\n\n## sharing\na trip can be shared by email or as a public link. past trips archive themselves two days after they end.\n\nbuilt at Lucid Solution Designers in spring 2026.",
-   "cs": "## nápad\ncesta přichází jako hromada e-mailů: jeden od aerolinky, jeden z hotelu, PDF od dráhy. **Tripomat** tu hromadu vezme a vrátí časovou osu. jméno je trip a koncovka z bankomatu.\n\n## jak čte\npotvrzení přepošleš na adresu aplikace, nebo vložíš text, PDF či fotku. jazykový model (Gemini) z toho vytáhne úseky jako strukturovaná data: lety s rezervačním kódem a letišti, cestující, zavazadla, noci v hotelu, vlaková spojení. pak přijde **náhled**, kde potvrdíš, co našel, včetně roku, a teprve potom se cokoli uloží.\n\n## piplačky\n- **která cesta to je?** nový e-mail buď založí cestu, nebo se přidá k existující, a ostatní lidé z té cesty se o tom dozvědí\n- **tentýž let dvakrát**: úseky a lety se po sjednocení kódů letišť zbavují duplicit a cestující se párují bez ohledu na diakritiku\n- **pozdrav není cestující**: jméno za „dobrý den“ se nesmí stát pasažérem\n- **časová pásma**: tabulka letišť dává každému jeho pásmo, takže aplikace ukáže, o kolik se čas na letišti liší od tvého\n\n## sdílení\ncestu jde sdílet e-mailem nebo veřejným odkazem. proběhlé cesty se dva dny po skončení samy archivují.\n\npostaveno v Lucid Solution Designers na jaře 2026.",
-   "fr": "## l'idée\nun voyage arrive sous forme d'un tas de mails : un de la compagnie aérienne, un de l'hôtel, un PDF des chemins de fer. **Tripomat** prend le tas et rend une chronologie. le nom, c'est trip plus la fin de *bankomat*, le mot tchèque pour distributeur de billets.\n\n## comment il lit\ntu transfères une confirmation à l'adresse de l'app, ou tu colles du texte, un PDF ou une photo. un modèle de langage (Gemini) en tire les segments sous forme de données structurées : les vols avec code de réservation et aéroports, les passagers, les bagages, les nuits d'hôtel, les trains. vient ensuite un **aperçu** où tu confirmes ce qu'il a trouvé, année comprise, avant que rien ne soit enregistré.\n\n## les détails pénibles\n- **c'est quel voyage ?** un nouveau mail ouvre un voyage ou en rejoint un qui existe, et les autres personnes du voyage sont prévenues\n- **le même vol deux fois** : segments et vols sont dédoublonnés une fois les codes d'aéroport normalisés, et les passagers rapprochés sans tenir compte des accents\n- **une formule de politesse n'est pas un passager** : le nom après « bonjour » ne doit pas devenir un voyageur\n- **les fuseaux horaires** : une table des aéroports donne à chacun son fuseau, et l'app peut montrer l'écart entre l'heure de l'aéroport et la tienne\n\n## partager\nun voyage se partage par mail ou par un lien public. les voyages passés s'archivent tout seuls deux jours après leur fin.\n\nconstruit chez Lucid Solution Designers au printemps 2026."
-  },
-  "id": 74
  },
  {
   "image": "/work/decarbonizer.webp",
