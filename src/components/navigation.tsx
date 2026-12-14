@@ -4,9 +4,10 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "motion/react"
-import { Menu, X } from "lucide-react"
+import { Menu, Search, X } from "lucide-react"
 import { useT } from "@/lib/i18n/provider"
 import { LangThemeSwitcher } from "./lang-theme-switcher"
+import { openPalette } from "./palette-host"
 
 // "o mně" lives at /landing, which is already the brand-mark
 // destination — keeping it as a separate link is redundant.
@@ -24,6 +25,23 @@ const navLinks = [
   { href: "/contact", key: "nav.contact" },
 ]
 
+// The magnifier opens the search palette (also on cmd/ctrl+K and "/").
+function SearchButton({ compact = false }: { compact?: boolean }) {
+  const t = useT()
+  return (
+    <button
+      type="button"
+      onClick={openPalette}
+      aria-label={t("nav.search")}
+      title={`${t("nav.search")} (ctrl K)`}
+      aria-keyshortcuts="Control+K Meta+K"
+      className="flex h-9 w-9 items-center justify-center transition-transform hover:-translate-y-0.5"
+      style={{ color: "var(--ink)" }}
+    >
+      <Search size={compact ? 18 : 20} strokeWidth={2.2} style={{ filter: "url(#ink-wobble)" }} />
+    </button>
+  )
+}
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -178,10 +196,12 @@ export function Navigation() {
                 </motion.div>
               )}
             </AnimatePresence>
+            <SearchButton />
             <LangThemeSwitcher />
           </div>
 
           <div className="flex items-center gap-1 lg:hidden">
+            <SearchButton compact />
             <LangThemeSwitcher compact />
             <button
               onClick={() => setIsOpen(!isOpen)}

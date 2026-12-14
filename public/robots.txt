@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zenbauhaus.vercel.app/sitemap.xml
+Sitemap: https://zenbau.haus/sitemap.xml

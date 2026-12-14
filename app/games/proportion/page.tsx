@@ -16,6 +16,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import { GameShell } from "@/components/game-shell"
+import { logRun } from "@/lib/trainer"
 import { useT } from "@/lib/i18n/provider"
 
 type Verdict = "spot-on" | "ballpark" | "miss"
@@ -249,6 +250,7 @@ export default function ProportionPage() {
       const isNew = prev === null || score > prev
       if (isNew) writeBest(mode, score)
       setBest({ prev, isNew })
+      logRun("proportion", score, mode)
       setStage("results")
       return
     }

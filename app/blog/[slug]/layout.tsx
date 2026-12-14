@@ -38,7 +38,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${title} | zenbauhaus`,
       description,
-      url: `https://zenbauhaus.vercel.app/blog/${slug}`,
+      url: `/blog/${slug}`,
       type: 'article',
     },
   }

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Portfolio | zenbauhaus',
     description: 'Selected work across VR/AR, 3D, creative technology, and design.',
-    url: 'https://zenbauhaus.vercel.app/portfolio',
+    url: '/portfolio',
   },
 }
 

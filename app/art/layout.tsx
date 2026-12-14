@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Art | zenbauhaus',
     description: 'A photographic art book in fourteen series — surfaces, landscape, the weird, decay, and more.',
-    url: 'https://zenbauhaus.vercel.app/art',
+    url: '/art',
   },
 }
 

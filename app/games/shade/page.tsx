@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { motion } from "motion/react"
 import { GameShell } from "@/components/game-shell"
+import { logRun } from "@/lib/trainer"
 import { useI18n, useT } from "@/lib/i18n/provider"
 import { pick } from "@/lib/i18n/localize"
 import { C, fill } from "./copy"
@@ -190,6 +191,7 @@ export default function ShadePage() {
   // Save the best once the game ends.
   useEffect(() => {
     if (stage !== "results") return
+    logRun("shade", score, mode)
     if (score > bests[mode]) {
       saveBest(mode, score)
       setBests((b) => ({ ...b, [mode]: score }))

@@ -32,7 +32,6 @@ export async function generateMetadata({
   }
   const title = pick(project.title, 'en') || 'Work'
   const description = pick(project.description, 'en').slice(0, 200)
-  const image = project.image ?? '/icons/share.png'
   return {
     title,
     description,
@@ -40,14 +39,13 @@ export async function generateMetadata({
     openGraph: {
       title: `${title} | zenbauhaus`,
       description,
-      url: `https://zenbauhaus.vercel.app/work/${id}`,
-      images: [{ url: image }],
+      url: `/work/${id}`,
     },
+    // The share picture is drawn by opengraph-image.tsx in this folder.
     twitter: {
       card: 'summary_large_image',
       title: `${title} | zenbauhaus`,
       description,
-      images: [image],
     },
   }
 }

@@ -22,6 +22,7 @@ import { OrbitControls, Text } from "@react-three/drei"
 import { XR, createXRStore } from "@react-three/xr"
 import * as THREE from "three"
 import { GameShell } from "@/components/game-shell"
+import { logRun } from "@/lib/trainer"
 
 type Round = {
   distance: number   // metres from camera origin
@@ -82,6 +83,7 @@ export default function ScaleVRPage() {
 
   const next = useCallback(() => {
     if (roundIndex >= TOTAL_ROUNDS) {
+      logRun("scale-vr", score)
       setStage("results")
     } else {
       setRoundIndex((i) => i + 1)
@@ -89,7 +91,7 @@ export default function ScaleVRPage() {
       setGuess(1)
       setReveal(null)
     }
-  }, [roundIndex])
+  }, [roundIndex, score])
 
   return (
     <GameShell

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'More | zenbauhaus',
     description: 'Off the record: what I love, fight, fail at and keep.',
-    url: 'https://zenbauhaus.vercel.app/more',
+    url: '/more',
   },
 }
 
