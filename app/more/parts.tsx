@@ -140,7 +140,36 @@ function thumbPool(): string[] {
 
 // Entries added after the wall was first laid out are seeded last, so the
 // frames already paired with older lines stay exactly where they were.
-const LATE_SEEDS = new Set(["planning", "the order"])
+const LATE_SEEDS = new Set([
+  "planning",
+  "the order",
+  "shipped",
+  "developing",
+  "Boris Vian",
+  "Miles Davis",
+  "Elliott Smith",
+  "Wes Anderson",
+  "Franky Villani",
+  "The Diary",
+  "Small Is Beautiful",
+  "Small games, fast",
+  "Jorge Luis Borges",
+  "Handstand walk",
+  "Zugzwang",
+  "Karel Čapek",
+  "Michael Stevens",
+  "John Cleese",
+  // the drills added to the trainer in the same batch
+  "divide",
+  "parallel",
+  "line",
+  "interval",
+  "tune",
+  "life",
+  "rotate",
+  "knight",
+  "tick",
+])
 const SEEDS_IN_ORDER: string[] = [
   ...NOW.map((n) => n.k),
   ...LOVE_FLAT.filter((i) => !i.img).map((i) => i.name),
@@ -261,7 +290,11 @@ function Feature({ item, flip }: { item: Item; flip: boolean }) {
         </p>
         {item.href && (
           <div className="mt-4">
-            <CtaButton href={item.href} label={pick(item.cta ?? defaultCta(item.href), lang)} />
+            <CtaButton
+              href={item.href}
+              label={pick(item.cta ?? defaultCta(item.href), lang)}
+              internal={item.href.startsWith("/")}
+            />
           </div>
         )}
       </div>
@@ -272,12 +305,18 @@ function Feature({ item, flip }: { item: Item; flip: boolean }) {
 function Entry({ item }: { item: Item }) {
   const { lang } = useI18n()
   const name = pick(item.label ?? item.name, lang)
+  // A link to another page of this site stays in the tab.
+  const internal = !!item.href?.startsWith("/")
   return (
     <div className="flex items-start gap-4">
-      <Thumb seed={item.name} href={item.href} className="w-16 sm:w-20" />
+      <Thumb seed={item.name} href={item.href} internal={internal} className="w-16 sm:w-20" />
       <div className="flex min-w-0 flex-col gap-1.5">
         <h3 className="text-lg" style={{ ...ink, lineHeight: 1.1 }}>
-          {item.href ? (
+          {item.href && internal ? (
+            <Link href={item.href}>
+              <span className="ink-underline-hover">{name}</span>
+            </Link>
+          ) : item.href ? (
             <a href={item.href} target="_blank" rel="noopener noreferrer">
               <span className="ink-underline-hover">{name}</span>
             </a>
@@ -290,7 +329,7 @@ function Entry({ item }: { item: Item }) {
         </p>
         {item.href && (
           <div className="mt-1">
-            <CtaButton href={item.href} label={pick(item.cta ?? defaultCta(item.href), lang)} />
+            <CtaButton href={item.href} label={pick(item.cta ?? defaultCta(item.href), lang)} internal={internal} />
           </div>
         )}
       </div>

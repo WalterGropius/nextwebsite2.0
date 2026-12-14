@@ -23,6 +23,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react"
 import { GameShell } from "@/components/game-shell"
+import { logRun } from "@/lib/trainer"
 import { useI18n, useT } from "@/lib/i18n/provider"
 import { pick as pickLang, type Localized } from "@/lib/i18n/localize"
 import { Brush, ribbons, toPath, STEP, TAP, type Dab } from "./brush"
@@ -411,6 +412,7 @@ export default function EnsoPage() {
       setBest(score)
       setIsNewBest(prev > 0)
     } else setBest(prev)
+    logRun("enso", score)
     setStage("results")
   }, [phase, attempts])
 

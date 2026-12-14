@@ -12,6 +12,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import { GameShell } from "@/components/game-shell"
+import { logRun } from "@/lib/trainer"
 import { useI18n, useT } from "@/lib/i18n/provider"
 import { pick } from "@/lib/i18n/localize"
 import { C } from "./copy"
@@ -201,6 +202,7 @@ export default function MixPage() {
         }
         return b
       })
+      logRun("mix", total, model)
       setStage("results")
       return
     }

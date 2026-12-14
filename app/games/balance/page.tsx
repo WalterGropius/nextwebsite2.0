@@ -12,6 +12,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { GameShell } from "@/components/game-shell"
+import { logRun } from "@/lib/trainer"
 import { useI18n, useT } from "@/lib/i18n/provider"
 import { pick as pickLang } from "@/lib/i18n/localize"
 import { C, fill } from "./copy"
@@ -189,6 +190,7 @@ export default function BalancePage() {
         setBest(score)
         setIsNewBest(prev > 0)
       } else setBest(prev)
+      logRun("balance", score)
       setStage("results")
       return
     }

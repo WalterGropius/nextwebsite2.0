@@ -1,0 +1,142 @@
+// One small ink drawing per drill, shared by the hub's cards and its stamp
+// card. To add one: a few stroke-only shapes in a 48-unit box, keyed by
+// the drill's route.
+
+import type { CSSProperties, ReactNode } from "react"
+
+// One small ink drawing per drill. 48-unit box, stroke only, wobbled by
+// the same SVG filter the rest of the site's line work uses.
+export const GLYPHS: Record<string, ReactNode> = {
+  "/games/proportion": (
+    <>
+      <rect x="7" y="13" width="34" height="22" />
+      <path d="M18.5 13v22" />
+    </>
+  ),
+  "/games/shade": (
+    <>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect
+          key={i}
+          x={3.5 + i * 8.5}
+          y="18"
+          width="7"
+          height="12"
+          fill="currentColor"
+          fillOpacity={[0.12, 0.3, 0.5, 0.3, 0.75][i]}
+        />
+      ))}
+    </>
+  ),
+  "/games/complement": (
+    <>
+      <circle cx="24" cy="24" r="15" />
+      <path d="M13.4 13.4 34.6 34.6" strokeDasharray="2.5 3" />
+      <circle cx="13.4" cy="13.4" r="3" fill="currentColor" />
+      <circle cx="34.6" cy="34.6" r="3" />
+    </>
+  ),
+  "/games/hueshift": (
+    <>
+      <rect x="7" y="19" width="17" height="17" fill="currentColor" fillOpacity="0.2" />
+      <rect x="24" y="19" width="17" height="17" fill="currentColor" fillOpacity="0.45" />
+      <path d="M18 12c4-4 10-4 14 0" />
+      <path d="M32 12l-.4-4.2M32 12l-4.2.4" />
+    </>
+  ),
+  "/games/mix": (
+    <>
+      <path d="M7 14h34M7 24h34M7 34h34" />
+      <circle cx="17" cy="14" r="3.2" fill="var(--surface-dark)" />
+      <circle cx="31" cy="24" r="3.2" fill="var(--surface-dark)" />
+      <circle cx="22" cy="34" r="3.2" fill="var(--surface-dark)" />
+    </>
+  ),
+  "/games/balance": (
+    <>
+      <path d="M6 28h36" />
+      <path d="M24 28l-6 11h12z" />
+      <circle cx="13" cy="20" r="7" fill="currentColor" fillOpacity="0.5" />
+      <rect x="33" y="20" width="7" height="7" fill="currentColor" fillOpacity="0.5" />
+    </>
+  ),
+  "/games/scale-vr": (
+    <>
+      <path d="M4 40h40" />
+      <rect x="24" y="14" width="13" height="26" />
+      <path d="M13 14v26M10 17.5l3-3.5 3 3.5M10 36.5l3 3.5 3-3.5" />
+    </>
+  ),
+  "/games/angles": (
+    <>
+      <path d="M9 34 15 11l19-3 6 19-13 13z" />
+      {[
+        [9, 34],
+        [15, 11],
+        [34, 8],
+        [40, 27],
+        [27, 40],
+      ].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.8" fill="currentColor" />
+      ))}
+    </>
+  ),
+  "/games/enso": <path d="M35 11.5a16 16 0 1 0 5.5 9" strokeWidth="3.4" strokeLinecap="round" />,
+  "/games/pitch": (
+    <>
+      <path d="M5 32h38M5 24h38M5 16h38" strokeOpacity="0.35" />
+      <ellipse cx="15" cy="30" rx="4.2" ry="3.2" fill="currentColor" transform="rotate(-18 15 30)" />
+      <path d="M19 29V12" />
+      <ellipse cx="31" cy="22" rx="4.2" ry="3.2" fill="currentColor" transform="rotate(-18 31 22)" />
+      <path d="M35 21V5" />
+    </>
+  ),
+  "/games/pulse": (
+    <>
+      <path d="M8 14v20M16 14v20M24 14v20" strokeWidth="2.4" />
+      <path d="M32 14v20M40 14v20" strokeDasharray="2 3.5" strokeOpacity="0.6" />
+    </>
+  ),
+  "/games/glance": (
+    <>
+      <path d="M5 24c5-8 12-12 19-12s14 4 19 12c-5 8-12 12-19 12S10 32 5 24z" />
+      <circle cx="24" cy="24" r="5.5" fill="currentColor" fillOpacity="0.5" />
+    </>
+  ),
+  "/games/kviz": (
+    <>
+      <path d="M17 17c0-4.5 3-7.5 7.5-7.5S32 12.5 31 17c-1 4.5-6.5 4.5-6.5 11" />
+      <circle cx="24.5" cy="36" r="1.7" fill="currentColor" />
+    </>
+  ),
+}
+
+export function Glyph({
+  href,
+  className = "",
+  style,
+  strokeWidth = 1.7,
+}: {
+  href: string
+  className?: string
+  style?: CSSProperties
+  strokeWidth?: number
+}) {
+  const art = GLYPHS[href]
+  if (!art) return null
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 48 48"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      style={{ color: "var(--ink)", filter: "url(#ink-wobble)", ...style }}
+    >
+      {art}
+    </svg>
+  )
+}
