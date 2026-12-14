@@ -78,7 +78,8 @@ export const C = {
     cs: "nejvíc intervalů ve hře: {n} z {m}",
     fr: "le plus d'intervalles en jeu : {n} sur {m}",
   },
-  mixedUp: { en: "mixed up", cs: "spletené", fr: "confondus" },
+  // the colon is part of the label: French sets a space before it
+  mixedUp: { en: "mixed up:", cs: "spletené:", fr: "confondus :" },
   mixedPair: { en: "{a} (you said {b})", cs: "{a} (tvoje volba: {b})", fr: "{a} (tu as dit {b})" },
   clean: { en: "nothing mixed up", cs: "nic spleteného", fr: "rien de confondu" },
 } satisfies Record<string, Localized>

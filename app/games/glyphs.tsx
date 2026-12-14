@@ -104,6 +104,24 @@ export const GLYPHS: Record<string, ReactNode> = {
       <path d="M35 21V5" />
     </>
   ),
+  "/games/interval": (
+    <>
+      <path d="M6 21h36v19H6zM15 21v19M24 21v19M33 21v19" />
+      <path d="M12.6 21h4.8v10h-4.8zM30.6 21h4.8v10h-4.8z" fill="currentColor" />
+      <path d="M10.5 15.5c6.5-9.5 20.5-9.5 27 0" />
+      <path d="M37.5 15.5l-.2-4.6M37.5 15.5l-4.5-.9" />
+      <circle cx="10.5" cy="35" r="1.9" fill="currentColor" />
+      <circle cx="37.5" cy="35" r="1.9" fill="currentColor" />
+    </>
+  ),
+  "/games/tune": (
+    <>
+      <path d="M17.5 6v15.5a6.5 6.5 0 0 0 13 0V6" />
+      <path d="M24 28v14" />
+      <path d="M11 8.5v9M37 8.5v9" strokeOpacity="0.45" />
+      <path d="M6.5 11v4M41.5 11v4" strokeOpacity="0.25" />
+    </>
+  ),
   "/games/pulse": (
     <>
       <path d="M8 14v20M16 14v20M24 14v20" strokeWidth="2.4" />

@@ -256,7 +256,7 @@ export default function GamesPage() {
 
         {/* Today's three */}
         <section aria-labelledby="today-title" className="flex flex-col p-5" style={{ border: "1.5px solid var(--ink)" }}>
-          <header className="mb-1 flex flex-wrap items-baseline justify-between gap-x-4">
+          <header className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h2 id="today-title" className="text-2xl leading-none" style={{ color: "var(--ink)" }}>
               {pick(C.today, lang)}
             </h2>

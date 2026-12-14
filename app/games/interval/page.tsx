@@ -693,7 +693,7 @@ export default function IntervalPage() {
               <br />
               {mixed.length === 0
                 ? p(C.clean)
-                : `${p(C.mixedUp)}: ${mixed.map((m) => fill(p(C.mixedPair), { a: name(m.was), b: name(m.said) })).join(", ")}`}
+                : `${p(C.mixedUp)} ${mixed.map((m) => fill(p(C.mixedPair), { a: name(m.was), b: name(m.said) })).join(", ")}`}
             </p>
             <button onClick={restart} className="btn-primary">
               <span>{t("game.again")}</span>

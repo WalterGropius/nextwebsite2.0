@@ -180,6 +180,26 @@ export const LAB_LINKS: Array<{ href: string; title: string; sub: Localized; cta
     },
     cta: PLAY,
   },
+  {
+    href: "/games/interval",
+    title: "interval",
+    sub: {
+      en: "Two notes. Name the distance between them. Every hit lets one more interval in.",
+      cs: "Dva tóny. Pojmenuj vzdálenost mezi nimi. S každým zásahem přibude další interval.",
+      fr: "Deux notes. Nomme la distance qui les sépare. Chaque réussite fait entrer un intervalle de plus.",
+    },
+    cta: PLAY,
+  },
+  {
+    href: "/games/tune",
+    title: "tune",
+    sub: {
+      en: "One string is right, yours is out. Turn it until they agree, by ear alone.",
+      cs: "Jedna struna ladí, tvoje ne. Otáčej, dokud se neshodnou, jen podle ucha.",
+      fr: "Une corde est juste, la tienne est fausse. Tourne jusqu'à ce qu'elles s'accordent, à l'oreille seulement.",
+    },
+    cta: PLAY,
+  },
   // NEW-DRILLS
   {
     href: "/games/kviz",
