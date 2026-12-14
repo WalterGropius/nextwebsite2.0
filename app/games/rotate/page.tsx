@@ -20,6 +20,7 @@ import { C, fill } from "./copy"
 import {
   LEVELS,
   TOTAL_ROUNDS,
+  dealSides,
   hitScore,
   homeAngle,
   makeRound,
@@ -85,6 +86,7 @@ export default function RotatePage() {
   // scored once and a run is finished (and logged) once.
   const phase = useRef<"idle" | "asking" | "shown" | "done">("idle")
   const finishedAt = useRef(0)
+  const sides = useRef<boolean[]>([]) // which rounds of this run are mirrored
   const remaining = useRef(0)
   const barRef = useRef<HTMLDivElement | null>(null)
   const boardRef = useRef<HTMLDivElement | null>(null)
@@ -102,7 +104,8 @@ export default function RotatePage() {
     setIndex(0)
     setLevel(1)
     setIsNewBest(false)
-    setRound(makeRound(1))
+    sides.current = dealSides()
+    setRound(makeRound(1, Math.random, sides.current[0]))
     setResult(null)
     setStage("playing")
     requestAnimationFrame(() => {
@@ -141,7 +144,7 @@ export default function RotatePage() {
   )
 
   const advance = useCallback(() => {
-    if (!result) return
+    if (!result || phase.current !== "shown") return
     const next = index + 1
     if (next >= TOTAL_ROUNDS) {
       phase.current = "done"
@@ -151,7 +154,7 @@ export default function RotatePage() {
     phase.current = "asking"
     setIndex(next)
     setTop((n) => Math.max(n, level))
-    setRound(makeRound(level))
+    setRound(makeRound(level, Math.random, sides.current[next]))
     setResult(null)
   }, [result, index, level, score, finish])
 
@@ -175,10 +178,10 @@ export default function RotatePage() {
 
   // The answer stays up for a moment, then the next pair is dealt.
   useEffect(() => {
-    if (!result) return
+    if (stage !== "playing" || !result) return
     const id = setTimeout(advance, result.hit ? HOLD_HIT_MS : HOLD_MISS_MS)
     return () => clearTimeout(id)
-  }, [result, advance])
+  }, [stage, result, advance])
 
   // Keyboard: left = same, right = mirrored; enter or space start, restart
   // or skip the reveal.

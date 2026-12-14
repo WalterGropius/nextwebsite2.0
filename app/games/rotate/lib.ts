@@ -244,12 +244,38 @@ export const loopIsWhole = (cells: readonly Cell[]) => {
 
 const QUARTERS = [90, 180, 270]
 
-/** Deal one round at a level. */
-export function makeRound(level: number, rnd: Rnd = Math.random): Round {
+/**
+ * Which rounds of a run are mirrored: half of them, shuffled, and never
+ * more than three of a kind in a row. Fourteen coin flips come up 11 to 3
+ * often enough that "always say same" would sometimes pay.
+ */
+export function dealSides(n: number = TOTAL_ROUNDS, rnd: Rnd = Math.random): boolean[] {
+  const sides = Array.from({ length: n }, (_, i) => i < Math.floor(n / 2))
+  const longestRun = () => {
+    let best = 1
+    let run = 1
+    for (let i = 1; i < n; i++) {
+      run = sides[i] === sides[i - 1] ? run + 1 : 1
+      if (run > best) best = run
+    }
+    return best
+  }
+  for (let tries = 0; tries < 200; tries++) {
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1))
+      ;[sides[i], sides[j]] = [sides[j], sides[i]]
+    }
+    if (longestRun() <= 3) break
+  }
+  return sides
+}
+
+/** Deal one round at a level. Pass `mirrored` to fix the answer; otherwise it is a coin flip. */
+export function makeRound(level: number, rnd: Rnd = Math.random, side?: boolean): Round {
   const lv = Math.max(1, Math.min(MAX_LEVEL, level))
   const spec = LEVELS[lv - 1]
   const cells = makeShape(spec.cells, rnd)
-  const mirrored = rnd() < 0.5
+  const mirrored = side ?? rnd() < 0.5
   // free angles stay clear of 0 so the pair is never simply a copy
   const turn = spec.free ? 25 + Math.floor(rnd() * 311) : QUARTERS[Math.floor(rnd() * 3)]
   const base = spec.tilt ? Math.floor(rnd() * 360) : 0
