@@ -30,8 +30,8 @@ import {
 
 const SLUG = "rotate"
 const BEST_KEY = "rotate.best"
-const GHOST_DELAY_MS = 150
-const GHOST_MS = 850 // the dashed copy travelling home
+const GHOST_DELAY_MS = 120
+const GHOST_MS = 700 // the dashed copy travelling home
 const HOLD_HIT_MS = 1500 // how long the answer stays up after a hit
 const HOLD_MISS_MS = 2700 // and after a miss, when it is worth a longer look
 const PANEL_MIN_R = 2.3 // small shapes don't fill the whole panel
@@ -396,7 +396,7 @@ export default function RotatePage() {
               </svg>
             </div>
 
-            <div className="flex gap-[12px]">
+            <div className="mx-auto flex w-full max-w-[620px] gap-[12px]">
               {pickButton("same")}
               {pickButton("mirrored")}
             </div>

@@ -506,9 +506,7 @@ export default function LinePage() {
                           </span>
                         </div>
                         <div className="mt-[6px] text-[11px] leading-snug md:text-[13px]" style={muted}>
-                          {fill(p(C.wobble), { n: pct(last.rms) })}
-                          <br />
-                          {fill(p(C.missed), { n: pct(last.miss) })}
+                          {fill(p(C.raw), { a: pct(last.rms), b: pct(last.miss) })}
                         </div>
                       </>
                     )}

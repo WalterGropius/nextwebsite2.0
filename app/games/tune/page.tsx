@@ -118,6 +118,7 @@ export default function TunePage() {
   const testTimer = useRef(0)
   const centsRef = useRef(0)
   const airUntil = useRef(0) // performance.now() at which the air falls silent
+  const airMine = useRef(false) // whether your own string is part of what is ringing
   const airId = useRef(0)
   const lastHeard = useRef<Heard>("both")
   const roundAt = useRef(0)
@@ -187,6 +188,7 @@ export default function TunePage() {
         end = Math.max(end, part.at + lag + part.ms)
       })
       airUntil.current = performance.now() + end
+      airMine.current = parts.some((part) => part.who !== "ref")
     },
     [clearTimeline],
   )
@@ -305,11 +307,11 @@ export default function TunePage() {
 
   // Turning a string nobody can hear is no use. Taking hold of the wheel
   // sounds it, and so does turning on after the note has died away: once per
-  // touch or turn, never on a loop, and together with the reference if that
-  // is how it was last heard and the level still allows it.
+  // touch or turn, never on a loop, and together with the reference unless
+  // the string was last heard alone or the level no longer allows it.
   const sing = useCallback(
     (r: Round) => {
-      if (performance.now() < airUntil.current) return // something is still ringing
+      if (airMine.current && performance.now() < airUntil.current) return // it is still ringing
       const both = levelSpec(r.level).both
       hear(lastHeard.current === "mine" || !both ? "mine" : "both", r)
     },
@@ -530,7 +532,7 @@ export default function TunePage() {
 
         {stage === "intro" && (
           <div className="relative flex flex-1 flex-col items-center justify-center gap-5 p-6 text-center sm:gap-6 sm:p-8">
-            <p className="max-w-xl text-base sm:text-lg" style={{ ...muted, ...display }}>
+            <p className="max-w-[900px] text-[19px] leading-[1.45] sm:text-[26px]" style={{ ...muted, ...display }}>
               {p(C.intro)}
             </p>
             {audioOk ? (

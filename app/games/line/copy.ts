@@ -59,15 +59,11 @@ export const C = {
   ends: { en: "ends", cs: "konce", fr: "extrémités" },
   pace: { en: "pace", cs: "tempo", fr: "allure" },
   pct: { en: "{n}%", cs: "{n} %", fr: "{n} %" },
-  wobble: {
-    en: "off its own line by {n} of its length",
-    cs: "od vlastní přímky o {n} délky",
-    fr: "écart à sa propre droite : {n} de sa longueur",
-  },
-  missed: {
-    en: "ended {n} of the length from the ring",
-    cs: "konec {n} délky od kroužku",
-    fr: "fin à {n} de la longueur de l'anneau",
+  // both figures are shares of the line's length
+  raw: {
+    en: "wobble {a} · {b} off the ring (of the length)",
+    cs: "odchylka {a} · {b} vedle kroužku (z délky)",
+    fr: "ondulation {a} · à {b} de l'anneau (de la longueur)",
   },
   notLine: { en: "that's not a line", cs: "to není čára", fr: "ce n'est pas un trait" },
   bent: { en: "that's a curve, not a line", cs: "to je oblouk, ne čára", fr: "c'est une courbe, pas un trait" },

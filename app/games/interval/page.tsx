@@ -470,7 +470,7 @@ export default function IntervalPage() {
 
         {stage === "intro" && (
           <div className="relative flex flex-1 flex-col items-center justify-center gap-5 p-6 text-center sm:gap-6 sm:p-8">
-            <p className="max-w-lg text-base sm:text-lg" style={{ ...muted, ...display }}>
+            <p className="max-w-[900px] text-[19px] leading-[1.45] sm:text-[26px]" style={{ ...muted, ...display }}>
               {p(C.intro)}
             </p>
             {audioOk ? (
