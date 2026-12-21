@@ -1,0 +1,758 @@
+[
+  {
+    "bucket": "index",
+    "title": "Website — Master Index",
+    "parentDir": "BASE/Projects/int/website",
+    "file": "docs/laifea-export-2026-12/Website — Master Index.md"
+  },
+  {
+    "bucket": "art",
+    "title": "Surfaces",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/surfaces.md"
+  },
+  {
+    "bucket": "art",
+    "title": "Landscape",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/landscape.md"
+  },
+  {
+    "bucket": "art",
+    "title": "The Weird",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/weird.md"
+  },
+  {
+    "bucket": "art",
+    "title": "Research Stalking",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/stalking.md"
+  },
+  {
+    "bucket": "art",
+    "title": "Reflections",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/reflections.md"
+  },
+  {
+    "bucket": "art",
+    "title": "Decay",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/decay.md"
+  },
+  {
+    "bucket": "art",
+    "title": "Flaws in the Grain",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/grain.md"
+  },
+  {
+    "bucket": "art",
+    "title": "Light Object",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/light-object.md"
+  },
+  {
+    "bucket": "art",
+    "title": "Acrylic over Acrylic",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/acrylic.md"
+  },
+  {
+    "bucket": "art",
+    "title": "From the Sketchbook",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/sketches.md"
+  },
+  {
+    "bucket": "art",
+    "title": "Pietà",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/requiem.md"
+  },
+  {
+    "bucket": "art",
+    "title": "The Injury",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/injury.md"
+  },
+  {
+    "bucket": "art",
+    "title": "Coffee",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/coffee.md"
+  },
+  {
+    "bucket": "art",
+    "title": "PLASTIC",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/plastic.md"
+  },
+  {
+    "bucket": "art",
+    "title": "The Diary",
+    "parentDir": "BASE/Projects/int/website/Art",
+    "file": "docs/laifea-export-2026-12/Art/diary.md"
+  },
+  {
+    "bucket": "project",
+    "title": "VERSO",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/54-verso.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Words, words, words",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/62-words-words-words.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Stealth 01",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/60-stealth-01.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Ramify",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/79-ramify.md"
+  },
+  {
+    "bucket": "project",
+    "title": "ARGMAX",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/50-argmax.md"
+  },
+  {
+    "bucket": "project",
+    "title": "RECURJEV",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/55-recurjev.md"
+  },
+  {
+    "bucket": "project",
+    "title": "digisky",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/80-digisky.md"
+  },
+  {
+    "bucket": "project",
+    "title": "MIDAS",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/56-midas.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Be Mindful",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/29-be-mindful.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Chat SPC",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/30-chat-spc.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Holy RAG",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/51-holy-rag.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Void Knight",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/57-void-knight.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Numinos, the history game",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/81-numinos-the-history-game.md"
+  },
+  {
+    "bucket": "project",
+    "title": "AMLProof",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/31-amlproof.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Threesome",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/45-threesome.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Bungalov 7",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/48-bungalov-7.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Fakturka",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/58-fakturka.md"
+  },
+  {
+    "bucket": "project",
+    "title": "streamBud",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/59-streambud.md"
+  },
+  {
+    "bucket": "project",
+    "title": "T-Mobile AR router guide",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/67-t-mobile-ar-router-guide.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Jiří Konvalinka portfolio",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/63-ji-konvalinka-portfolio.md"
+  },
+  {
+    "bucket": "project",
+    "title": "2MEDIA website, 2026",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/64-2media-website-2026.md"
+  },
+  {
+    "bucket": "project",
+    "title": "n2k",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/65-n2k.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Stealth 02",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/61-stealth-02.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Schill Dental Clinic landing page",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/66-schill-dental-clinic-landing-page.md"
+  },
+  {
+    "bucket": "project",
+    "title": "CzechGPT",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/68-czechgpt.md"
+  },
+  {
+    "bucket": "project",
+    "title": "HomeProof",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/32-homeproof.md"
+  },
+  {
+    "bucket": "project",
+    "title": "AuAu",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/37-auau.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Trust Perfumes",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/26-trust-perfumes.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Expressive TTS",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/53-expressive-tts.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Tidewatch",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/40-tidewatch.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Shiftrs",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/33-shiftrs.md"
+  },
+  {
+    "bucket": "project",
+    "title": "A Universe for a Library",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/47-a-universe-for-a-library.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Zlé Rádio",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/46-zl-r-dio.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Pilsner Urquell — Pilsner Fest projections",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/35-pilsner-urquell-pilsner-fest-projections.md"
+  },
+  {
+    "bucket": "project",
+    "title": "ČÚZK Land Registry Dashboard",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/49-zk-land-registry-dashboard.md"
+  },
+  {
+    "bucket": "project",
+    "title": "hopsík",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/28-hops-k.md"
+  },
+  {
+    "bucket": "project",
+    "title": "numinos VR timetravel",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/27-numinos-vr-timetravel.md"
+  },
+  {
+    "bucket": "project",
+    "title": "eyetrainer",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/41-eyetrainer.md"
+  },
+  {
+    "bucket": "project",
+    "title": "FocusFrameFinder",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/39-focusframefinder.md"
+  },
+  {
+    "bucket": "project",
+    "title": "2MEDIA website",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/25-2media-website.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Johnny Majestic mv",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/24-johnny-majestic-mv.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Burian LP GFX",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/23-burian-lp-gfx.md"
+  },
+  {
+    "bucket": "project",
+    "title": "HPNOVERSE VFX",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/22-hpnoverse-vfx.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Kevin Gates mv VFX",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/21-kevin-gates-mv-vfx.md"
+  },
+  {
+    "bucket": "project",
+    "title": "CPT. Demo CNN reportage",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/20-cpt-demo-cnn-reportage.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Cpt. Demo mv VFX",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/19-cpt-demo-mv-vfx.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Cpt. Demo EP",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/18-cpt-demo-ep.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Cpt. Demo LP",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/17-cpt-demo-lp.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Cpt. Demo EP (October 2021)",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/16-cpt-demo-ep.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Adrex advertisement",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/14-adrex-advertisement.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Vlak LED screen UE4 support",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/15-vlak-led-screen-ue4-support.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Mancuska VR exhibit",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/12-mancuska-vr-exhibit.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Hotdog Shooter",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/13-hotdog-shooter.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Jan Kaláb sculpture",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/11-jan-kal-b-sculpture.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Epos 257 - Vanitas",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/09-epos-257-vanitas.md"
+  },
+  {
+    "bucket": "project",
+    "title": "ALIENDIESEL EP",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/10-aliendiesel-ep.md"
+  },
+  {
+    "bucket": "project",
+    "title": "VR and AR for Svoboda Williams",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/08-vr-and-ar-for-svoboda-williams.md"
+  },
+  {
+    "bucket": "project",
+    "title": "CIEXPO",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/05-ciexpo.md"
+  },
+  {
+    "bucket": "project",
+    "title": "ARROW",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/07-arrow.md"
+  },
+  {
+    "bucket": "project",
+    "title": "old fancy AR tests",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/06-old-fancy-ar-tests.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Bee Game",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/04-bee-game.md"
+  },
+  {
+    "bucket": "project",
+    "title": "BANK renders and VR",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/03-bank-renders-and-vr.md"
+  },
+  {
+    "bucket": "project",
+    "title": "Excalibur military",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/02-excalibur-military.md"
+  },
+  {
+    "bucket": "project",
+    "title": "ŽIDLICKÝ VR gallery",
+    "parentDir": "BASE/Projects/int/website/Projects",
+    "file": "docs/laifea-export-2026-12/Projects/01-idlick-vr-gallery.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "humility is at index zero",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/humility-at-index-zero.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "eleven lanes, nine red suites",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/eleven-lanes-nine-red-suites.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "a refused token is not a dead database",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/a-refused-token-is-not-a-dead-database.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "the grid that grew after it drew",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/the-grid-that-grew-after-it-drew.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "the cache nobody read",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/the-cache-nobody-read.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "thirty-one bytes a fish",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/thirty-one-bytes-a-fish.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "removals were a bad call",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/removals-were-a-bad-call.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "101 songs, one in, one out",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/one-in-one-out.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "self-taught, with help",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/self-taught-with-help.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "eat genmai",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/eat-genmai.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "that's what counts",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/thats-what-counts.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "reading without thinking about it",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/reading-without-thinking-about-it.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "every scan reset the clock",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/every-scan-reset-the-clock.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "one hash, four hosts",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/one-hash-four-hosts.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "the timer became a recording",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/the-timer-became-a-recording.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "a typed line is an edit",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/a-typed-line-is-an-edit.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "shipped, documented, and dead",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/shipped-documented-and-dead.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "your p95 is just the max",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/your-p95-is-just-the-max.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "a 202 is not the page",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/a-202-is-not-the-page.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "you can't photograph a nebula",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/splatting-a-nebula.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "move the camera, not the world",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/move-the-camera-not-the-world.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "int8 was slower than real time",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/int8-was-slower-than-real-time.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "the fallback that hid a missing tier",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/the-fallback-that-hid-a-missing-tier.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "the marker the sanitizer ate",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/the-marker-the-sanitizer-ate.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "every tool shipped an empty schema",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/double-converted-schema.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "unicode broke my name",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/unicode-broke-my-name.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "a food grade you can open",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/a-food-grade-you-can-open.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "every face becomes a camera",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/faces-to-cameras.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "a language that can't pass a string",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/a-language-that-cant-pass-a-string.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "grounded or silent",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/grounded-or-silent.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "the polymath's time debt is the only debt that compounds for free",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/polymath-time-debt.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "agents that ship",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/agents-that-ship.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "betting the whole stack on spacetimedb",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/betting-on-spacetimedb.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "the paranoid grader",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/the-paranoid-grader.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "blackbox protocol",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/blackbox-protocol.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "measuring gemini's invisible cache",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/measuring-gemini-cache.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "scoring a lemon",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/scoring-a-lemon.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "a neuron as a pid controller",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/neuron-as-pid-controller.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "your taste is a feature, not a bug",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/taste-is-a-feature.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "liquidating 4,863 videos",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/liquidating-4863-videos.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "address to parcel",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/address-to-parcel.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "moving 200 gb for free",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/moving-200gb-for-free.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "hardware is a grammar",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/hardware-as-grammar.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "boids on a database",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/boids-on-a-database.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "spatial computing is going to be the default, not the niche",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/spatial-is-the-default.md"
+  },
+  {
+    "bucket": "blog",
+    "title": "a quiz from anything",
+    "parentDir": "BASE/Projects/int/website/Blog",
+    "file": "docs/laifea-export-2026-12/Blog/kviz-z-cehokoli.md"
+  }
+]
