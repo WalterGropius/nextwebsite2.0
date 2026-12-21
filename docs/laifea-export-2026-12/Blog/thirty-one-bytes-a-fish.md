@@ -23,7 +23,7 @@ My first flock in a database gave every boid its own row and gave up at about a 
 
 ## Body
 <!-- sync:body:en -->
-Last year I put a [flock of boids in a database](/blog/boids-on-a-database): one row per boid, twenty updates a second, every browser subscribed to the table. It proved the point and made a poor aquarium. At about **1,000 fish** the tick already took 26 of its 50 milliseconds. At 2,000 it couldn't keep up, and every viewer was pulling **2.1 MB/s**.
+I once put a [flock of boids in a database](/blog/boids-on-a-database): one row per boid, twenty updates a second, every browser subscribed to the table. It proved the point and made a poor aquarium. At about **1,000 fish** the tick already took 26 of its 50 milliseconds. At 2,000 it couldn't keep up, and every viewer was pulling **2.1 MB/s**.
 
 At the end of November I rebuilt it as [Tidewatch](/work/40), a kelp reef where every fish still lives in SpacetimeDB.
 

@@ -672,6 +672,13 @@
     font-style: italic;
     opacity: 0.9;
   }
+  .prose-md table { display: block; overflow-x: auto; margin: 1em 0; }
+  .prose-md th, .prose-md td {
+    padding: 0.2em 1.5em 0.2em 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-md th { color: var(--ink); }
   .prose-md a {
     color: var(--ink);
     border-bottom: 1px solid currentColor;
