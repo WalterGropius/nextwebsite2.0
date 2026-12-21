@@ -33,7 +33,7 @@ services, talent, press and the agency's magazine in one place, in czech and eng
 the hero is one shader: drops of glass that melt, drip and follow the pointer. the wordmark is drawn at full resolution and melted on the graphics card, and it sags most where you touch it. the liquid itself renders at half to 0.7 of the size and is put together with sharp letters on top, so nobody notices. the site opens stirred into a blur and un-stirs itself while it loads. the note under the percentage says: *thermodynamics? never mind.*
 
 ## a typeface from ten letters
-nobody could name the font in the logo of art2friends, their magazine. so i traced the **ten characters** it has, A R T 2 F I E N D S, and built the rest out of their parts. O comes from the round E, M from the arches of N, W is M upside down, 3 and 7 come from the 2. the font is called **Dvojka Display** and has two weights and the full set of czech accents.
+nobody could name the font in the logo of art2friends, their magazine. so i traced the **ten characters** it has, A R T 2 F I E N D S, and made the rest to match: some letters from their parts, others drawn to the same stroke weights. O comes from the round E, M from the arches of N, W is M upside down, 3 and 7 come from the 2. the font is called **Dvojka Display** and has two weights and the full set of czech accents.
 
 ## the hidden game
 there's a *paparazzi* mini-game in there somewhere. the konami code is one way in.
@@ -43,4 +43,4 @@ link when it launches. the [2022 version](/work/25) is here too.
 
 ## Media
 ![specimen of the Dvojka Display typeface](https://zenbauhaus.vercel.app/work/2media-dvojka-display.webp)
-*Dvojka Display: ten letters traced, the rest built from them*
+*Dvojka Display: ten characters traced, the rest made to match*

@@ -35,7 +35,7 @@ before this there was a lamp with two channels: white for the day, amber for the
 ## how to use it
 one line of css, a small script, or a json file. all three come from the same engine, plain typescript with no dom and with tests around it. the timeline at the bottom of the demo drags through a whole day.
 
-the sun and the moon are computed on the device, the weather comes from Open-Meteo. the precise location is used only when somebody asks for it, is rounded to about a kilometre before it goes to the weather service, and never reaches digisky's own server.
+the sun and the moon are computed on the device, the weather comes from Open-Meteo. the precise location is used only when somebody asks for it, is rounded to about a kilometre before it goes to the weather and place-name services, and never reaches digisky's own server.
 <!-- /sync -->
 
 ## Links

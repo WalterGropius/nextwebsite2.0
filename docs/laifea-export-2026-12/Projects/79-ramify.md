@@ -21,7 +21,7 @@ tags:
 
 ## Summary
 <!-- sync:description:en -->
-An AI chat that branches. Click any sentence of an answer and a side question opens next to it, while the main thread stays clean. Each branch sends only the messages on its own path. Your key and your conversations stay in the browser.
+An AI chat that branches. Click any sentence of an answer and a side question opens next to it, while the main thread stays clean. Each branch sends only the messages on its own path. Your key and your conversations are stored only in your browser.
 <!-- /sync -->
 
 ## Details
