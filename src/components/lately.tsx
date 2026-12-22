@@ -30,7 +30,11 @@ const C = {
     fr: "Ce qui a cassé, ce que j'ai mesuré, et depuis peu ce à quoi je tiens.",
   },
   allPosts: { en: "all posts", cs: "všechny zápisky", fr: "tous les billets" },
-  play: { en: "train your eye, ear and hand", cs: "potrénuj oko, ucho a ruku", fr: "entraîne l'œil, l'oreille et la main" },
+  play: {
+    en: "train your eye, hand, ear and head",
+    cs: "potrénuj oko, ruku, ucho a hlavu",
+    fr: "entraîne l'œil, la main, l'oreille et la tête",
+  },
   more: { en: "the off-the-record half", cs: "neoficiální půlka", fr: "la moitié officieuse" },
   values: { en: "values, in this order", cs: "hodnoty, v tomhle pořadí", fr: "valeurs, dans cet ordre" },
 } satisfies Record<string, Localized>

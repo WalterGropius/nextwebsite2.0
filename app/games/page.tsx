@@ -1,238 +1,154 @@
 "use client"
 
-// /games — the trainer's front door: every drill on one page, grouped by
-// what it trains (eye, hand, ear, head), each with a small ink glyph and
-// the best score this browser has saved for it.
+// /games — the trainer's front door. Up top, the stamp card (one seal per
+// drill finished in this browser, the streak, today's three). Below it,
+// every drill grouped by what it trains (eye, hand, ear, head), each with
+// a small ink glyph, the best score saved here and a line of recent runs.
 
-import { useEffect, useState, type ReactNode } from "react"
+import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { GameShell } from "@/components/game-shell"
 import { useI18n } from "@/lib/i18n/provider"
 import { pick, type Localized } from "@/lib/i18n/localize"
-import { LAB_LINKS } from "../more/data"
+import { dayKey, readLog, streakOf, type Run } from "@/lib/trainer"
+import { BEST, DRILLS, GROUPS, LOGGED, NEW, dailySet, type Drill } from "./registry"
+import { Glyph } from "./glyphs"
 
 const C = {
   title: { en: "eye trainer", cs: "trénink oka", fr: "entraîne ton œil" },
   blurb: {
-    en: "Small drills for the eye, and now the ear and the hand: proportion, colour, memory, scale, pitch, pulse. Each isolates one judgement, scores it at once, and gets harder as you get better. Started in Unreal, rewritten in pygame, now living here.",
-    cs: "Malé drily pro oko, a teď i pro ucho a ruku: proporce, barva, paměť, měřítko, výška tónu, rytmus. Každý izoluje jeden úsudek, hned ho oboduje a přitvrzuje, jak se zlepšuješ. Začalo to v Unrealu, pak v pygame, teď to žije tady.",
-    fr: "De petits exercices pour l'œil, et maintenant l'oreille et la main : proportion, couleur, mémoire, échelle, hauteur, tempo. Chacun isole un jugement, le note aussitôt et se durcit à mesure que tu progresses. Né dans Unreal, réécrit en pygame, il vit maintenant ici.",
+    en: "Small drills for the eye, the hand, the ear and the head: proportion, colour, line, pitch, pulse, and thinking a few moves ahead. Each isolates one judgement, scores it at once, and gets harder as you get better. Started in Unreal, rewritten in pygame, now living here.",
+    cs: "Malé drily pro oko, ruku, ucho a hlavu: proporce, barva, linka, výška tónu, rytmus a pár tahů dopředu. Každý izoluje jeden úsudek, hned ho oboduje a přitvrzuje, jak se zlepšuješ. Začalo to v Unrealu, pak v pygame, teď to žije tady.",
+    fr: "De petits exercices pour l'œil, la main, l'oreille et la tête : proportion, couleur, trait, hauteur, tempo, et quelques coups d'avance. Chacun isole un jugement, le note aussitôt et se durcit à mesure que tu progresses. Né dans Unreal, réécrit en pygame, il vit maintenant ici.",
   },
   best: { en: "best", cs: "rekord", fr: "record" },
   unplayed: { en: "not played yet", cs: "zatím nehráno", fr: "pas encore joué" },
   play: { en: "play", cs: "hrát", fr: "jouer" },
   fresh: { en: "new", cs: "nové", fr: "nouveau" },
-  // Counts the drills that keep a score, not every card on the page.
-  played: { en: "scores saved: {n} of {m}", cs: "uložená skóre: {n} z {m}", fr: "scores enregistrés : {n} sur {m}" },
+  card: { en: "the card", cs: "kartička", fr: "la carte" },
+  stamped: { en: "{n} of {m} stamped", cs: "{n} z {m} orazítkováno", fr: "{n} sur {m} tamponnés" },
+  runs: { en: "runs logged: {n}", cs: "zapsaných her: {n}", fr: "parties notées : {n}" },
+  cardHint: {
+    en: "Finish any drill and it stamps itself here. Everything stays in this browser.",
+    cs: "Dohraj kterýkoli dril a orazítkuje se tady. Všechno zůstává v tomhle prohlížeči.",
+    fr: "Termine un exercice et il se tamponne ici. Tout reste dans ce navigateur.",
+  },
+  cardFull: {
+    en: "Every drill stamped. The card is full; the scores are not.",
+    cs: "Všechny drily orazítkované. Kartička je plná; skóre ještě ne.",
+    fr: "Tous les exercices tamponnés. La carte est pleine ; les scores, pas encore.",
+  },
+  today: { en: "today's three", cs: "dnešní trojice", fr: "les trois du jour" },
+  todayNote: {
+    en: "one for the eye, one for the hand or the ear, one for the head. a new set at midnight.",
+    cs: "jeden pro oko, jeden pro ruku nebo ucho, jeden pro hlavu. o půlnoci nová sada.",
+    fr: "un pour l'œil, un pour la main ou l'oreille, un pour la tête. nouvelle série à minuit.",
+  },
+  doneToday: { en: "done today", cs: "dnes hotovo", fr: "fait aujourd'hui" },
+  allThree: {
+    en: "all three done. see you tomorrow.",
+    cs: "všechny tři hotové. zítra znovu.",
+    fr: "les trois sont faits. à demain.",
+  },
+  random: { en: "deal me one", cs: "vylosuj mi jeden", fr: "tire-m'en un" },
+  recent: { en: "recent runs", cs: "poslední hry", fr: "dernières parties" },
+  notYet: { en: "not stamped yet", cs: "zatím bez razítka", fr: "pas encore tamponné" },
+  isStamped: { en: "stamped", cs: "orazítkováno", fr: "tamponné" },
 } satisfies Record<string, Localized>
 
-// Where each lab keeps its best score, and what to call each one.
-const BEST: Record<string, Array<{ key: string; label?: Localized }>> = {
-  "/games/proportion": [
-    { key: "proportion.best.calm", label: { en: "calm", cs: "v klidu", fr: "tranquille" } },
-    { key: "proportion.best.speed", label: { en: "speed", cs: "na čas", fr: "chrono" } },
-  ],
-  "/games/shade": [
-    { key: "shade.best.tone", label: { en: "tone", cs: "tón", fr: "ton" } },
-    { key: "shade.best.hue", label: { en: "hue", cs: "odstín", fr: "teinte" } },
-    { key: "shade.best.saturation", label: { en: "saturation", cs: "sytost", fr: "saturation" } },
-  ],
-  "/games/complement": [{ key: "complement.best" }],
-  "/games/hueshift": [{ key: "hueshift.best" }],
-  "/games/mix": [
-    { key: "mix.best.light", label: { en: "light", cs: "světlo", fr: "lumière" } },
-    { key: "mix.best.paint", label: { en: "paint", cs: "barva", fr: "peinture" } },
-  ],
-  "/games/angles": [{ key: "angles.best" }],
-  "/games/balance": [{ key: "balance.best" }],
-  "/games/enso": [{ key: "enso.best" }],
-  "/games/pitch": [{ key: "pitch.best" }],
-  "/games/pulse": [{ key: "pulse.best" }],
+// "3 days running", with the Czech and French plurals done properly.
+function streakText(n: number, lang: string): string {
+  if (lang === "cs") return `${n} ${n === 1 ? "den" : n < 5 ? "dny" : "dní"} v řadě`
+  if (lang === "fr") return `${n} ${n === 1 ? "jour" : "jours"} de suite`
+  return `${n} ${n === 1 ? "day" : "days"} running`
 }
 
-// What each drill trains. A lab that isn't listed here still shows up,
-// in a last unnamed group, so adding one to LAB_LINKS is enough.
-const GROUPS: Array<{ id: string; title: Localized; note: Localized; hrefs: string[] }> = [
-  {
-    id: "eye",
-    title: { en: "eye", cs: "oko", fr: "œil" },
-    note: {
-      en: "proportion, colour, weight, scale",
-      cs: "proporce, barva, váha, měřítko",
-      fr: "proportion, couleur, poids, échelle",
-    },
-    hrefs: [
-      "/games/proportion",
-      "/games/shade",
-      "/games/complement",
-      "/games/hueshift",
-      "/games/mix",
-      "/games/balance",
-      "/games/scale-vr",
-    ],
-  },
-  {
-    id: "hand",
-    title: { en: "hand", cs: "ruka", fr: "main" },
-    note: { en: "what the eye saw, drawn", cs: "co oko vidělo, nakreslené", fr: "ce que l'œil a vu, dessiné" },
-    hrefs: ["/games/angles", "/games/enso"],
-  },
-  {
-    id: "ear",
-    title: { en: "ear", cs: "ucho", fr: "oreille" },
-    note: { en: "pitch and time", cs: "výška a čas", fr: "hauteur et temps" },
-    hrefs: ["/games/pitch", "/games/pulse"],
-  },
-  {
-    id: "head",
-    title: { en: "head", cs: "hlava", fr: "tête" },
-    note: { en: "reading and recall", cs: "čtení a paměť", fr: "lecture et mémoire" },
-    hrefs: ["/games/glance", "/games/kviz"],
-  },
-]
+const fill = (s: string, vars: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""))
 
-const NEW = new Set(["/games/balance", "/games/enso", "/games/pitch", "/games/pulse"])
-
-// One small ink drawing per drill. 48-unit box, stroke only, wobbled by
-// the same SVG filter the rest of the site's line work uses.
-const GLYPHS: Record<string, ReactNode> = {
-  "/games/proportion": (
-    <>
-      <rect x="7" y="13" width="34" height="22" />
-      <path d="M18.5 13v22" />
-    </>
-  ),
-  "/games/shade": (
-    <>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <rect
-          key={i}
-          x={3.5 + i * 8.5}
-          y="18"
-          width="7"
-          height="12"
-          fill="currentColor"
-          fillOpacity={[0.12, 0.3, 0.5, 0.3, 0.75][i]}
-        />
-      ))}
-    </>
-  ),
-  "/games/complement": (
-    <>
-      <circle cx="24" cy="24" r="15" />
-      <path d="M13.4 13.4 34.6 34.6" strokeDasharray="2.5 3" />
-      <circle cx="13.4" cy="13.4" r="3" fill="currentColor" />
-      <circle cx="34.6" cy="34.6" r="3" />
-    </>
-  ),
-  "/games/hueshift": (
-    <>
-      <rect x="7" y="19" width="17" height="17" fill="currentColor" fillOpacity="0.2" />
-      <rect x="24" y="19" width="17" height="17" fill="currentColor" fillOpacity="0.45" />
-      <path d="M18 12c4-4 10-4 14 0" />
-      <path d="M32 12l-.4-4.2M32 12l-4.2.4" />
-    </>
-  ),
-  "/games/mix": (
-    <>
-      <path d="M7 14h34M7 24h34M7 34h34" />
-      <circle cx="17" cy="14" r="3.2" fill="var(--surface-dark)" />
-      <circle cx="31" cy="24" r="3.2" fill="var(--surface-dark)" />
-      <circle cx="22" cy="34" r="3.2" fill="var(--surface-dark)" />
-    </>
-  ),
-  "/games/balance": (
-    <>
-      <path d="M6 28h36" />
-      <path d="M24 28l-6 11h12z" />
-      <circle cx="13" cy="20" r="7" fill="currentColor" fillOpacity="0.5" />
-      <rect x="33" y="20" width="7" height="7" fill="currentColor" fillOpacity="0.5" />
-    </>
-  ),
-  "/games/scale-vr": (
-    <>
-      <path d="M4 40h40" />
-      <rect x="24" y="14" width="13" height="26" />
-      <path d="M13 14v26M10 17.5l3-3.5 3 3.5M10 36.5l3 3.5 3-3.5" />
-    </>
-  ),
-  "/games/angles": (
-    <>
-      <path d="M9 34 15 11l19-3 6 19-13 13z" />
-      {[
-        [9, 34],
-        [15, 11],
-        [34, 8],
-        [40, 27],
-        [27, 40],
-      ].map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.8" fill="currentColor" />
-      ))}
-    </>
-  ),
-  "/games/enso": <path d="M35 11.5a16 16 0 1 0 5.5 9" strokeWidth="3.4" strokeLinecap="round" />,
-  "/games/pitch": (
-    <>
-      <path d="M5 32h38M5 24h38M5 16h38" strokeOpacity="0.35" />
-      <ellipse cx="15" cy="30" rx="4.2" ry="3.2" fill="currentColor" transform="rotate(-18 15 30)" />
-      <path d="M19 29V12" />
-      <ellipse cx="31" cy="22" rx="4.2" ry="3.2" fill="currentColor" transform="rotate(-18 31 22)" />
-      <path d="M35 21V5" />
-    </>
-  ),
-  "/games/pulse": (
-    <>
-      <path d="M8 14v20M16 14v20M24 14v20" strokeWidth="2.4" />
-      <path d="M32 14v20M40 14v20" strokeDasharray="2 3.5" strokeOpacity="0.6" />
-    </>
-  ),
-  "/games/glance": (
-    <>
-      <path d="M5 24c5-8 12-12 19-12s14 4 19 12c-5 8-12 12-19 12S10 32 5 24z" />
-      <circle cx="24" cy="24" r="5.5" fill="currentColor" fillOpacity="0.5" />
-    </>
-  ),
-  "/games/kviz": (
-    <>
-      <path d="M17 17c0-4.5 3-7.5 7.5-7.5S32 12.5 31 17c-1 4.5-6.5 4.5-6.5 11" />
-      <circle cx="24.5" cy="36" r="1.7" fill="currentColor" />
-    </>
-  ),
+// A steady small tilt per drill, so the stamps look hand-pressed.
+function tiltOf(slug: string): number {
+  let h = 0
+  for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) % 997
+  return (h % 17) - 8
 }
 
-function Glyph({ href }: { href: string }) {
-  const art = GLYPHS[href]
-  if (!art) return null
+const SECTIONS = [
+  ...GROUPS.map((g) => ({ id: g.id as string, title: g.title, note: g.note, drills: DRILLS.filter((d) => d.group === g.id) })),
+  { id: "rest", title: "" as Localized, note: "" as Localized, drills: DRILLS.filter((d) => d.group === "rest") },
+].filter((s) => s.drills.length > 0)
+
+// The last few scores of one drill as a line. Runs from different modes
+// of the same drill aren't on one scale, so only the latest mode is drawn.
+function Spark({ scores, label }: { scores: number[]; label: string }) {
+  if (scores.length < 2) return null
+  const W = 64
+  const H = 18
+  const lo = Math.min(...scores)
+  const hi = Math.max(...scores)
+  const span = hi - lo || 1
+  const pts = scores.map((v, i) => {
+    const x = 2 + (i * (W - 4)) / (scores.length - 1)
+    const y = H - 3 - ((v - lo) / span) * (H - 6)
+    return [x, y] as const
+  })
+  const [lx, ly] = pts[pts.length - 1]
   return (
-    <svg
-      aria-hidden
-      viewBox="0 0 48 48"
-      className="size-11 shrink-0 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-110 motion-reduce:transform-none"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinejoin="round"
-      strokeLinecap="round"
-      style={{ color: "var(--ink)", filter: "url(#ink-wobble)" }}
-    >
-      {art}
+    <svg role="img" aria-label={`${label}: ${scores.join(", ")}`} viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="shrink-0">
+      <polyline
+        points={pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ")}
+        fill="none"
+        stroke="var(--ink)"
+        strokeOpacity="0.55"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+      <circle cx={lx} cy={ly} r="2.2" fill="var(--vermilion)" />
     </svg>
   )
 }
 
-const LABS = LAB_LINKS.filter((l) => l.href.startsWith("/games/"))
-const BY_HREF = new Map(LABS.map((l) => [l.href, l]))
-const GROUPED = new Set(GROUPS.flatMap((g) => g.hrefs))
-const SECTIONS = [
-  ...GROUPS.map((g) => ({ ...g, labs: g.hrefs.flatMap((h) => BY_HREF.get(h) ?? []) })),
-  { id: "rest", title: "", note: "", hrefs: [], labs: LABS.filter((l) => !GROUPED.has(l.href)) },
-].filter((s) => s.labs.length > 0)
-
-const TRACKED = Object.keys(BEST).filter((href) => BY_HREF.has(href))
+function Stamp({ drill, on, lang }: { drill: Drill; on: boolean; lang: string }) {
+  return (
+    <Link
+      href={drill.href}
+      title={drill.title}
+      aria-label={`${drill.title}: ${pick(on ? C.isStamped : C.notYet, lang)}`}
+      className="flex items-center justify-center transition-transform hover:scale-110 motion-reduce:transform-none"
+      // Sized in rems: the site's root font grows with the viewport.
+      style={{ width: "2.2rem", height: "2.2rem", minWidth: 44, minHeight: 44 }}
+    >
+      <span
+        className="flex items-center justify-center"
+        style={{
+          width: "max(38px, 1.9rem)",
+          height: "max(38px, 1.9rem)",
+          borderRadius: "50%",
+          border: on ? "2px solid var(--vermilion)" : "1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent)",
+          transform: on ? `rotate(${tiltOf(drill.slug)}deg)` : undefined,
+          filter: on ? "url(#ink-wobble)" : undefined,
+        }}
+      >
+        <Glyph
+          href={drill.href}
+          strokeWidth={on ? 2.2 : 1.7}
+          style={{ width: "62%", height: "62%", color: on ? "var(--vermilion)" : "var(--ink)", opacity: on ? 1 : 0.28, filter: "none" }}
+        />
+      </span>
+    </Link>
+  )
+}
 
 export default function GamesPage() {
   const { lang } = useI18n()
+  const router = useRouter()
   const [scores, setScores] = useState<Record<string, number>>({})
+  // null until the browser has been asked: the server can't know the
+  // visitor's log or which day it is where they are.
+  const [log, setLog] = useState<Run[] | null>(null)
+  const [now, setNow] = useState(0)
 
   useEffect(() => {
     const found: Record<string, number> = {}
@@ -244,31 +160,161 @@ export default function GamesPage() {
         }
       }
     } catch {
-      /* storage blocked: every lab just reads as unplayed */
+      /* storage blocked: every drill just reads as unplayed */
     }
     setScores(found)
+    setLog(readLog())
+    setNow(Date.now())
   }, [])
 
-  const playedCount = TRACKED.filter((href) => BEST[href].some((b) => scores[b.key] !== undefined)).length
+  const stats = useMemo(() => {
+    const runs = log ?? []
+    const today = now ? dayKey(now) : ""
+    const bySlug = new Map<string, Run[]>()
+    for (const r of runs) {
+      const list = bySlug.get(r.s)
+      if (list) list.push(r)
+      else bySlug.set(r.s, [r])
+    }
+    const stamped = new Set(
+      LOGGED.filter((d) => bySlug.has(d.slug) || (BEST[d.href] ?? []).some((b) => scores[b.key] !== undefined)).map(
+        (d) => d.href,
+      ),
+    )
+    const doneToday = new Set(runs.filter((r) => dayKey(r.t) === today).map((r) => r.s))
+    const recent = (slug: string): number[] => {
+      const list = bySlug.get(slug)
+      if (!list) return []
+      const mode = list[list.length - 1].m
+      return list
+        .filter((r) => r.m === mode)
+        .slice(-12)
+        .map((r) => r.v)
+    }
+    return { stamped, doneToday, recent, streak: now ? streakOf(runs, now) : 0, total: runs.length }
+  }, [log, scores, now])
+
+  // Days since the epoch at the visitor's own midnight.
+  const three = useMemo(() => {
+    if (!now) return []
+    const d = new Date(now)
+    return dailySet(Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000))
+  }, [now])
+  const threeDone = three.length > 0 && three.every((d) => stats.doneToday.has(d.slug))
+
+  const dealOne = () => {
+    // Prefer a drill that has no stamp yet; once the card is full, any.
+    const fresh = LOGGED.filter((d) => !stats.stamped.has(d.href))
+    const pool = fresh.length ? fresh : DRILLS
+    router.push(pool[Math.floor(Math.random() * pool.length)].href)
+  }
+
+  const display = { fontFamily: "var(--font-display)" } as const
+  const small = { fontSize: 14, letterSpacing: "0.14em", color: "var(--text-muted)" } as const
 
   return (
     <GameShell title={pick(C.title, lang)} blurb={pick(C.blurb, lang)}>
-      {playedCount > 0 && (
-        <p
-          className="-mt-2 mb-8 uppercase"
-          style={{ fontFamily: "var(--font-display)", fontSize: 14, letterSpacing: "0.14em", color: "var(--text-muted)" }}
-        >
-          {pick(C.played, lang)
-            .replace("{n}", String(playedCount))
-            .replace("{m}", String(TRACKED.length))}
-        </p>
-      )}
+      <div className="mb-14 grid gap-5 lg:grid-cols-[1.25fr_1fr]" style={display}>
+        {/* The stamp card */}
+        <section aria-labelledby="card-title" className="relative p-5" style={{ border: "1.5px solid var(--ink)" }}>
+          <header className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 id="card-title" className="text-2xl leading-none" style={{ color: "var(--ink)" }}>
+              {pick(C.card, lang)}
+            </h2>
+            <p className="uppercase" style={small}>
+              {fill(pick(C.stamped, lang), { n: stats.stamped.size, m: LOGGED.length })}
+            </p>
+          </header>
+          <div className="-mx-1 flex flex-wrap">
+            {LOGGED.map((d) => (
+              <Stamp key={d.href} drill={d} on={stats.stamped.has(d.href)} lang={lang} />
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1">
+            {stats.streak > 0 && (
+              <p className="text-lg leading-tight" style={{ color: "var(--vermilion)" }}>
+                {streakText(stats.streak, lang)}
+              </p>
+            )}
+            {stats.total > 0 && (
+              <p className="uppercase" style={small}>
+                {fill(pick(C.runs, lang), { n: stats.total })}
+              </p>
+            )}
+            {log !== null && stats.stamped.size === 0 && (
+              <p className="text-sm" style={{ color: "var(--text-muted)", lineHeight: 1.5 }}>
+                {pick(C.cardHint, lang)}
+              </p>
+            )}
+            {stats.stamped.size === LOGGED.length && LOGGED.length > 0 && (
+              <p className="text-sm" style={{ color: "var(--text-muted)", lineHeight: 1.5 }}>
+                {pick(C.cardFull, lang)}
+              </p>
+            )}
+          </div>
+        </section>
+
+        {/* Today's three */}
+        <section aria-labelledby="today-title" className="flex flex-col p-5" style={{ border: "1.5px solid var(--ink)" }}>
+          <header className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+            <h2 id="today-title" className="text-2xl leading-none" style={{ color: "var(--ink)" }}>
+              {pick(C.today, lang)}
+            </h2>
+            <button
+              type="button"
+              onClick={dealOne}
+              className="ink-underline-hover whitespace-nowrap uppercase"
+              style={{ ...small, color: "var(--ink)", minHeight: 44, marginBlock: -12 }}
+            >
+              {pick(C.random, lang)} <span aria-hidden>→</span>
+            </button>
+          </header>
+          <p className="mb-3 text-sm" style={{ color: "var(--text-muted)", lineHeight: 1.5 }}>
+            {threeDone ? pick(C.allThree, lang) : pick(C.todayNote, lang)}
+          </p>
+          {/* Fixed height, so the page doesn't jump when the set arrives. */}
+          <ul className="flex flex-1 flex-col justify-end" style={{ minHeight: "max(156px, 5.4rem)" }}>
+            {three.map((d) => {
+              const done = stats.doneToday.has(d.slug)
+              return (
+                <li key={d.href}>
+                  <Link
+                    href={d.href}
+                    className="group flex items-center gap-3 transition-colors hover:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)]"
+                    style={{ minHeight: "max(52px, 1.8rem)", paddingInline: 6, marginInline: -6 }}
+                  >
+                    <Glyph
+                      href={d.href}
+                      style={{ width: "max(34px, 1.3rem)", height: "max(34px, 1.3rem)", flexShrink: 0, color: done ? "var(--vermilion)" : "var(--ink)" }}
+                    />
+                    <span className="flex-1 text-xl leading-none" style={{ color: "var(--ink)" }}>
+                      {d.title}
+                    </span>
+                    <span className="uppercase" style={{ ...small, color: done ? "var(--vermilion)" : "var(--ink)" }}>
+                      {done ? (
+                        pick(C.doneToday, lang)
+                      ) : (
+                        <>
+                          {pick(C.play, lang)}{" "}
+                          <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
+                            →
+                          </span>
+                        </>
+                      )}
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      </div>
 
       <div className="flex flex-col gap-12">
         {SECTIONS.map((section) => (
           <section key={section.id} aria-labelledby={section.title ? `group-${section.id}` : undefined}>
             {section.title && (
-              <header className="mb-4 flex items-baseline gap-4" style={{ fontFamily: "var(--font-display)" }}>
+              <header className="mb-4 flex items-baseline gap-4" style={display}>
                 <h2 id={`group-${section.id}`} className="text-3xl leading-none sm:text-4xl" style={{ color: "var(--ink)" }}>
                   {pick(section.title, lang)}
                 </h2>
@@ -278,7 +324,7 @@ export default function GamesPage() {
               </header>
             )}
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {section.labs.map((lab) => {
+              {section.drills.map((lab) => {
                 const bests = (BEST[lab.href] ?? []).filter((b) => scores[b.key] !== undefined)
                 const tracked = lab.href in BEST
                 return (
@@ -286,7 +332,7 @@ export default function GamesPage() {
                     <Link
                       href={lab.href}
                       className="group flex h-full flex-col gap-3 p-5 transition-colors hover:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)]"
-                      style={{ border: "1.5px solid var(--ink)", fontFamily: "var(--font-display)" }}
+                      style={{ border: "1.5px solid var(--ink)", ...display }}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <h3 className="text-2xl leading-none" style={{ color: "var(--ink)" }}>
@@ -298,23 +344,23 @@ export default function GamesPage() {
                                 fontSize: 11,
                                 letterSpacing: "0.16em",
                                 padding: "2px 6px",
-                                border: "1px solid var(--ink)",
-                                color: "var(--ink)",
+                                border: "1px solid var(--vermilion)",
+                                color: "var(--vermilion)",
                               }}
                             >
                               {pick(C.fresh, lang)}
                             </span>
                           )}
                         </h3>
-                        <Glyph href={lab.href} />
+                        <Glyph
+                          href={lab.href}
+                          className="size-11 shrink-0 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-110 motion-reduce:transform-none"
+                        />
                       </div>
                       <p className="flex-1 text-sm" style={{ color: "var(--text-muted)", lineHeight: 1.5 }}>
                         {pick(lab.sub, lang)}
                       </p>
-                      <div
-                        className="flex flex-wrap items-baseline gap-x-3 gap-y-1 uppercase"
-                        style={{ fontSize: 14, letterSpacing: "0.14em", color: "var(--text-muted)" }}
-                      >
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 uppercase" style={small}>
                         {bests.length > 0 ? (
                           <>
                             <span>{pick(C.best, lang)}</span>
@@ -328,6 +374,7 @@ export default function GamesPage() {
                         ) : (
                           tracked && <span>{pick(C.unplayed, lang)}</span>
                         )}
+                        <Spark scores={stats.recent(lab.slug)} label={pick(C.recent, lang)} />
                         <span className="ml-auto" style={{ color: "var(--ink)" }}>
                           {pick(C.play, lang)}{" "}
                           <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">

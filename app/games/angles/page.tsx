@@ -13,6 +13,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { GameShell } from "@/components/game-shell"
+import { logRun } from "@/lib/trainer"
 import { useT, useI18n } from "@/lib/i18n/provider"
 import { pick } from "@/lib/i18n/localize"
 import { C } from "./copy"
@@ -307,6 +308,7 @@ export default function AnglesPage() {
       const isNew = prev === null || sum > prev
       if (isNew) writeBest(sum)
       setBest({ prev, isNew })
+      logRun("angles", sum)
       setStage("results")
       return
     }

@@ -78,6 +78,14 @@ export default function BlogIndex() {
             >
               {t("blog.intro")}
             </p>
+            {/* A plain <a>: the feed is XML, not a page to route to. */}
+            <a
+              href="/blog/rss.xml"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm uppercase tracking-[0.3em]"
+              style={{ color: "var(--text-muted)", fontFamily: "var(--font-display)" }}
+            >
+              <span className="ink-underline-hover">rss</span>
+            </a>
           </header>
 
           <div className="mb-10 opacity-50" style={{ color: "var(--ink)" }}>

@@ -23,6 +23,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react"
 import { GameShell } from "@/components/game-shell"
+import { logRun } from "@/lib/trainer"
 import { useI18n, useT } from "@/lib/i18n/provider"
 import { pick as pickLang, type Localized } from "@/lib/i18n/localize"
 import { Brush, ribbons, toPath, STEP, TAP, type Dab } from "./brush"
@@ -298,6 +299,24 @@ export default function EnsoPage() {
     [],
   )
 
+  // A stroke that lifts while still moving reads to the browser as a scroll
+  // fling, and it then swallows the tap that follows (the one on "next").
+  // Taking the sheet's touch events keeps the stroke from ever being a
+  // scroll; the brush itself runs on pointer events.
+  useEffect(() => {
+    const c = canvasRef.current
+    if (stage !== "playing" || !c) return
+    const take = (e: TouchEvent) => {
+      if (e.cancelable) e.preventDefault()
+    }
+    c.addEventListener("touchstart", take, { passive: false })
+    c.addEventListener("touchmove", take, { passive: false })
+    return () => {
+      c.removeEventListener("touchstart", take)
+      c.removeEventListener("touchmove", take)
+    }
+  }, [stage])
+
   // --- the stroke ----------------------------------------------------
   const finish = useCallback(() => {
     const s = live.current
@@ -411,6 +430,7 @@ export default function EnsoPage() {
       setBest(score)
       setIsNewBest(prev > 0)
     } else setBest(prev)
+    logRun("enso", score)
     setStage("results")
   }, [phase, attempts])
 

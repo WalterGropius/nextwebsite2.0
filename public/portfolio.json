@@ -26,6 +26,66 @@
   }
  },
  {
+  "image": "/work/nd-life.webp",
+  "title": {
+   "en": "N-D Life",
+   "cs": "N-D Life",
+   "fr": "N-D Life"
+  },
+  "description": {
+   "en": "The Game of Life, taken from one to eleven dimensions and into hyperbolic space. The simulation is Rust compiled to WebAssembly, drawn with WebGL2 on a single page. Above three dimensions you look at a shadow, a slice or an unfolding of the grid; in hyperbolic space you can fly around inside it.",
+   "cs": "Hra života v jedné až jedenácti dimenzích a k tomu v hyperbolickém prostoru. Simulace je Rust přeložený do WebAssembly, kreslí se přes WebGL2 na jediné stránce. Nad třemi dimenzemi se díváš na stín, řez nebo rozložení mřížky; hyperbolickým prostorem se dá proletět zevnitř.",
+   "fr": "Le jeu de la vie, d'une à onze dimensions, et jusque dans l'espace hyperbolique. La simulation est en Rust compilé en WebAssembly, dessinée en WebGL2 sur une seule page. Au-delà de trois dimensions, on regarde une ombre, une coupe ou un dépliage de la grille ; dans l'espace hyperbolique, on peut voler à l'intérieur."
+  },
+  "date": "2026",
+  "link": "https://life3d-woad.vercel.app",
+  "tags": {
+   "en": "r&d, 3D, Real-time",
+   "cs": "r&d, 3D, real-time",
+   "fr": "r&d, 3D, temps réel"
+  },
+  "media": [
+   {
+    "type": "image",
+    "src": "/work/nd-life-4d.webp",
+    "alt": {
+     "en": "N-D Life — a four-dimensional grid seen as its shadow",
+     "cs": "N-D Life — čtyřrozměrná mřížka viděná jako svůj stín",
+     "fr": "N-D Life — une grille à quatre dimensions vue comme son ombre"
+    },
+    "caption": {
+     "en": "a 4D grid as a shadow: each cube sums a column along the hidden axis, and its colour says where along that fourth axis the cells sit.",
+     "cs": "4D mřížka jako stín: každá krychle sčítá sloupec podél skryté osy a barva říká, kde na té čtvrté ose buňky leží.",
+     "fr": "une grille 4D en ombre : chaque cube additionne une colonne le long de l'axe caché, et sa couleur dit où se trouvent les cellules sur ce quatrième axe."
+    }
+   }
+  ],
+  "links": [
+   {
+    "label": {
+     "en": "try it",
+     "cs": "vyzkoušet",
+     "fr": "l'essayer"
+    },
+    "href": "https://life3d-woad.vercel.app"
+   },
+   {
+    "label": {
+     "en": "source",
+     "cs": "zdrojový kód",
+     "fr": "code source"
+    },
+    "href": "https://github.com/WalterGropius/life3d"
+   }
+  ],
+  "body": {
+   "en": "## the idea\nthe game of life is one rule: count your neighbours, then live or die. nothing in that rule says the grid has to be flat. **N-D Life** runs it on a torus of 1 to 11 dimensions, and in hyperbolic space, where five cubes meet at every edge instead of four.\n\n## looking at eleven dimensions\n- **1D and 2D** stack their generations, so time becomes the extra axis\n- **3D** is the grid itself, up to 160 cells a side\n- **4D to 11D** can't be drawn as they are, so you choose: a **shadow** that sums the hidden axes, a **slice** with a slider for each hidden axis, or an **unfold** that nests every cell into blocks\n- **hyperbolic space** comes as a poincaré ball, a klein ball, or from the inside, flying with WASD\n\n## what broke on the way up\nwith the usual neighbourhood, a cell in 7D touches 2,186 others. at that size the rule stops being local and behaves like an average, and no rule the search tried survived. so from 7D up the default is the small neighbourhood: only the cells that share a face. the rule presets above 3D weren't chosen by hand either. one program searched for them and another checked them against the page's own seeding.\n\n## under it\nthe simulation is rust compiled to webassembly, with no dependencies in the core; the page is a single html file drawing with webgl2. colour can show which way a pattern is moving, and particles or a small flock of boids can ride that flow.\n\nthe first picture is hyperbolic space as a poincaré ball. the second is a 4D grid seen as its shadow.",
+   "cs": "## nápad\nhra života je jedno pravidlo: spočítej sousedy a podle toho žij, nebo zemři. nikde v něm nestojí, že mřížka musí být plochá. **N-D Life** ho pouští na toru o 1 až 11 dimenzích a v hyperbolickém prostoru, kde se u každé hrany potkává pět krychlí místo čtyř.\n\n## jak se dívat na jedenáct dimenzí\n- **1D a 2D** vrství generace na sebe, takže čas je další osa\n- **3D** je mřížka sama, až 160 buněk na hranu\n- **4D až 11D** nakreslit přímo nejde, takže si vybereš: **stín**, který skryté osy sečte, **řez** s posuvníkem pro každou skrytou osu, nebo **rozložení**, které všechny buňky poskládá do bloků\n- **hyperbolický prostor** je k vidění jako Poincarého koule, Kleinova koule, nebo zevnitř, s létáním na WASD\n\n## co se cestou nahoru rozbilo\ns obvyklým okolím se buňka v 7D dotýká 2 186 dalších. v té velikosti pravidlo přestává být lokální a chová se jako průměr; žádné pravidlo, které hledání zkusilo, nepřežilo. od 7D výš je proto výchozí malé okolí: jen buňky, které sdílejí stěnu. ani předvolby pravidel nad 3D nejsou vybrané ručně. jeden program je hledal a druhý je ověřil proti tomu, jak stránka mřížku osévá.\n\n## co je pod tím\nsimulace je rust přeložený do webassembly, jádro nemá žádné závislosti; stránka je jediný html soubor a kreslí přes webgl2. barva umí ukázat, kterým směrem se vzor pohybuje, a po tom proudu se můžou vézt částice nebo malé hejno boidů.\n\nprvní obrázek je hyperbolický prostor jako Poincarého koule. druhý je 4D mřížka viděná jako svůj stín.",
+   "fr": "## l'idée\nle jeu de la vie tient en une règle : compte tes voisins, puis vis ou meurs. rien dans cette règle ne dit que la grille doit être plate. **N-D Life** la fait tourner sur un tore de 1 à 11 dimensions, et dans l'espace hyperbolique, où cinq cubes se rejoignent à chaque arête au lieu de quatre.\n\n## regarder onze dimensions\n- **1D et 2D** empilent leurs générations : le temps devient l'axe en plus\n- **3D**, c'est la grille elle-même, jusqu'à 160 cellules de côté\n- **de 4D à 11D**, impossible de dessiner tel quel, alors tu choisis : une **ombre** qui additionne les axes cachés, une **coupe** avec un curseur par axe caché, ou un **dépliage** qui range toutes les cellules en blocs\n- **l'espace hyperbolique** se regarde en boule de Poincaré, en boule de Klein, ou de l'intérieur, en volant avec WASD\n\n## ce qui a cassé en montant\navec le voisinage habituel, une cellule en 7D en touche 2 186 autres. à cette taille la règle n'est plus locale, elle se comporte comme une moyenne, et aucune des règles essayées par la recherche n'a survécu. à partir de 7D, le voisinage par défaut est donc le petit : seulement les cellules qui partagent une face. les préréglages au-dessus de 3D n'ont pas été choisis à la main non plus. un programme les a cherchés, un autre les a vérifiés avec l'ensemencement de la page.\n\n## dessous\nla simulation est en rust compilé en webassembly, sans aucune dépendance dans le cœur ; la page est un seul fichier html qui dessine en webgl2. la couleur peut montrer dans quel sens un motif se déplace, et des particules ou une petite nuée de boids peuvent suivre ce courant.\n\nla première image est l'espace hyperbolique en boule de Poincaré. la seconde, une grille 4D vue comme son ombre."
+  },
+  "id": 69
+ },
+ {
   "image": "/work/verso.webp",
   "title": {
    "en": "VERSO",
@@ -70,6 +130,50 @@
   "id": 54
  },
  {
+  "image": "/work/splatboids.webp",
+  "title": {
+   "en": "splatboids",
+   "cs": "splatboids",
+   "fr": "splatboids"
+  },
+  "description": {
+   "en": "A 3D flock where every boid is a single gaussian splat, stretched along the way it flies. The flock can shove blobs of refractive jello around, or turn into a liquid. The simulation runs in WebGPU compute shaders, with a CPU fallback for browsers without it.",
+   "cs": "3D hejno, kde je každý boid jeden gaussovský splat, protažený ve směru letu. Hejno umí postrkovat hroudy želé, které láme světlo, nebo se samo proměnit v kapalinu. Simulace běží ve WebGPU compute shaderech; prohlížeče bez WebGPU dostanou verzi na procesoru.",
+   "fr": "Une nuée en 3D où chaque boid est un seul splat gaussien, étiré dans le sens de son vol. La nuée peut bousculer des blocs de gelée qui réfractent la lumière, ou devenir un liquide. La simulation tourne dans des compute shaders WebGPU, avec une version CPU pour les navigateurs qui n'en ont pas."
+  },
+  "date": "2026",
+  "link": "https://splatboids.vercel.app",
+  "tags": {
+   "en": "r&d, Real-time, Rendering",
+   "cs": "r&d, real-time, rendering",
+   "fr": "r&d, temps réel, rendu"
+  },
+  "links": [
+   {
+    "label": {
+     "en": "try it",
+     "cs": "vyzkoušet",
+     "fr": "l'essayer"
+    },
+    "href": "https://splatboids.vercel.app"
+   },
+   {
+    "label": {
+     "en": "source",
+     "cs": "zdrojový kód",
+     "fr": "code source"
+    },
+    "href": "https://github.com/WalterGropius/splatboids"
+   }
+  ],
+  "body": {
+   "en": "## the idea\ngaussian splats are usually a way to show a scanned place: millions of soft blobs that add up to something like a photograph you can walk through. here each one is alive. **every boid is one splat**, a single 3D gaussian stretched along its velocity.\n\n## the flock\nthe simulation is five compute passes on the GPU. boids are sorted into a grid, so each one only checks the 27 cells around it instead of the whole flock. browsers without WebGPU get a CPU version, capped at 15,000 boids.\n\n## the jello\nthe blobs are soft bodies the flock can push around. they keep their shape by **shape matching** (Müller et al., 2005), and their surface is rebuilt with marching cubes. the renderer bends light through them separately for each colour channel, so edges split into a faint rainbow, and thicker jello absorbs more light.\n\n## presets\njello playground, splats only, liquid flock, jello on the floor, glass marbles, goo, murmuration, swarm. one button randomizes everything, and any setup can be copied as a link.\n\nbuilt with next.js, three.js and spark. the picture was taken on the CPU fallback, at 15,000 splats.",
+   "cs": "## nápad\ngaussovské splaty obvykle slouží k zobrazení naskenovaného místa: miliony měkkých šmouh, které dohromady dají něco jako fotku, kterou se dá projít. tady je každý z nich živý. **každý boid je jeden splat**, jediný 3D gaussián protažený podél své rychlosti.\n\n## hejno\nsimulace je pět výpočetních průchodů na grafické kartě. boidi se třídí do mřížky, takže každý kontroluje jen 27 buněk kolem sebe místo celého hejna. prohlížeče bez WebGPU dostanou verzi na procesoru, omezenou na 15 000 boidů.\n\n## želé\nhroudy jsou měkká tělesa, do kterých hejno může strkat. tvar drží pomocí **shape matchingu** (Müller a kol., 2005) a povrch se jim staví algoritmem marching cubes. renderer láme světlo pro každý barevný kanál zvlášť, takže se hrany rozpadají do slabé duhy, a tlustší želé pohltí víc světla.\n\n## předvolby\nželé hřiště, jen splaty, tekuté hejno, želé na podlaze, skleněné kuličky, sliz, murmurace, roj. jedno tlačítko zamíchá všechno a každé nastavení jde zkopírovat jako odkaz.\n\npostaveno na next.js, three.js a sparku. obrázek vznikl na procesorové verzi, s 15 000 splaty.",
+   "fr": "## l'idée\nles splats gaussiens servent d'habitude à montrer un lieu scanné : des millions de taches douces qui, ensemble, donnent une sorte de photo dans laquelle on peut marcher. ici, chacun est vivant. **chaque boid est un splat**, une seule gaussienne 3D étirée le long de sa vitesse.\n\n## la nuée\nla simulation, c'est cinq passes de calcul sur le GPU. les boids sont rangés dans une grille, donc chacun ne regarde que les 27 cellules autour de lui au lieu de toute la nuée. les navigateurs sans WebGPU ont droit à une version CPU, limitée à 15 000 boids.\n\n## la gelée\nles blocs sont des corps mous que la nuée peut pousser. ils gardent leur forme par **shape matching** (Müller et al., 2005), et leur surface est reconstruite avec les marching cubes. le rendu dévie la lumière séparément pour chaque canal de couleur, si bien que les bords se défont en un léger arc-en-ciel, et une gelée plus épaisse absorbe plus de lumière.\n\n## préréglages\nterrain de jeu en gelée, splats seuls, nuée liquide, gelée au sol, billes de verre, glu, murmuration, essaim. un bouton tire tout au hasard, et chaque réglage peut se copier sous forme de lien.\n\nfait avec next.js, three.js et spark. l'image a été prise sur la version CPU, à 15 000 splats."
+  },
+  "id": 70
+ },
+ {
   "image": "/work/words.webp",
   "title": {
    "en": "Words, words, words",
@@ -104,6 +208,42 @@
    "fr": "## l'idée\nle brief : une nébuleuse. chaque mot se condense dans une sorte de fumée, reste lisible une seconde ou deux, puis s'effiloche et s'envole. la scène est noire et le texte est le seul acteur.\n\n## ce que ça fait\n- colle un texte ou choisis un sonnet, choisis un style, répète, puis **lève le rideau**\n- les mots arrivent au **clic** ou directement de la **voix**, sans les mots de remplissage\n- modes mot, vers, page et paragraphe ; dix styles, de la brume aux braises\n- chaque police porte tout l'**alphabet tchèque**\n- fonctionne hors ligne sur place\n\nfait pour le projet ShakesP, et les réactions ont été excellentes."
   },
   "id": 62
+ },
+ {
+  "image": "/work/revizor.webp",
+  "title": {
+   "en": "Revizor",
+   "cs": "Revizor",
+   "fr": "Revizor"
+  },
+  "description": {
+   "en": "A thriller trilogy in development, set in Prague in 2028, and the site that pitches it. A man who builds virtual models of hospitals finds a room that exists only on paper, and follows the money. Fiction built on documented patterns; every name is changed.",
+   "cs": "Thrillerová trilogie ve vývoji, zasazená do Prahy roku 2028, a web, který ji představuje. Muž, který staví virtuální modely nemocnic, najde místnost, která existuje jen na papíře, a jde po stopě peněz. Fikce postavená na doložených vzorcích; každé jméno je změněné.",
+   "fr": "Une trilogie de thrillers en développement, située à Prague en 2028, et le site qui la présente. Un homme qui construit des maquettes virtuelles d'hôpitaux trouve une pièce qui n'existe que sur le papier, et suit l'argent. Une fiction bâtie sur des schémas documentés ; tous les noms sont changés."
+  },
+  "date": "2026",
+  "link": "https://rvzr.zenbau.haus",
+  "tags": {
+   "en": "Video, Web Design",
+   "cs": "video, web design",
+   "fr": "vidéo, web design"
+  },
+  "links": [
+   {
+    "label": {
+     "en": "open it",
+     "cs": "otevřít",
+     "fr": "ouvrir"
+    },
+    "href": "https://rvzr.zenbau.haus"
+   }
+  ],
+  "body": {
+   "en": "## the title\nevery Praguer knows the *revizor*: the plain-clothes ticket inspector. he rides with you, looks like you, and you can't spot him until he shows the badge. this one checks the people who have ridden for free for thirty years.\n\n## the story\nPetr is 31 and designs virtual models of hospitals and schools. in a real hospital he finds a room that exists only on paper. his digital fingerprints are on the server, and at home a thirteen-year-old daughter is waiting. no mask, no fists, just paperwork.\n\nit is set in autumn 2028. nothing flies and nothing glows in the dark: only what already exists, taken one step further.\n\n## patterns, not names\nit is fiction. the patterns come from public records; every name is changed.\n\n## where it stands\n- story, world and characters for all three films: *Auditor*, *The Network*, *The Reckoning*\n- a format for cinema, and as two-part TV films\n- eight rulings on the look and a 36-beat working storyboard\n- a trailer script for the first film, and a teaser of 2:18\n\nit is looking for a producer with co-production experience, development partners, consultants and collaborators. the site is the pitch.",
+   "cs": "## název\nrevizora v civilu zná v Praze každý: jede s tebou, vypadá jako ty a nepoznáš ho, dokud nevytáhne odznak. tenhle kontroluje ty, kdo třicet let jezdí načerno.\n\n## příběh\nPetrovi je 31 a navrhuje virtuální modely nemocnic a škol. ve skutečné nemocnici najde místnost, která existuje jen na papíře. na serveru zůstaly jeho digitální otisky a doma na něj čeká třináctiletá dcera. žádná maska, žádné pěsti, jen papíry.\n\nodehrává se na podzim 2028. nic nelétá, nic nesvítí ve tmě: jen to, co už dnes existuje, o jeden krok dál.\n\n## vzorce, ne jména\nje to fikce. vzorce pocházejí z veřejných zdrojů; každé jméno je změněné.\n\n## kde to je\n- příběh, svět a postavy všech tří filmů: *Auditor*, *Síť*, *Vyúčtování*\n- verze pro kino i dvoudílná verze pro televizi\n- osm pravidel vizuálu a pracovní storyboard o 36 obrazech\n- scénář traileru k prvnímu filmu a teaser dlouhý 2:18\n\nhledá se producent se zkušenostmi s koprodukcí, partneři pro vývoj, konzultanti a spolupracovníci. ten web je pitch.",
+   "fr": "## le titre\ntout Pragois connaît le *revizor* : le contrôleur en civil. il voyage avec toi, il te ressemble, et tu ne le repères pas avant qu'il sorte son insigne. celui-ci contrôle ceux qui voyagent sans billet depuis trente ans.\n\n## l'histoire\nPetr a 31 ans et conçoit des maquettes virtuelles d'hôpitaux et d'écoles. dans un vrai hôpital, il trouve une pièce qui n'existe que sur le papier. ses empreintes numériques sont sur le serveur, et à la maison une fille de treize ans l'attend. pas de masque, pas de poings, seulement des papiers.\n\nça se passe à l'automne 2028. rien ne vole, rien ne brille dans le noir : seulement ce qui existe déjà, un pas plus loin.\n\n## des schémas, pas des noms\nc'est une fiction. les schémas viennent d'archives publiques ; tous les noms sont changés.\n\n## où ça en est\n- l'histoire, le monde et les personnages des trois films : *Auditor*, *The Network*, *The Reckoning*\n- un format pour le cinéma, et en téléfilms en deux parties\n- huit décisions sur l'image et un storyboard de travail en 36 temps\n- un scénario de bande-annonce pour le premier film, et un teaser de 2:18\n\nle projet cherche un producteur habitué aux coproductions, des partenaires de développement, des consultants et des collaborateurs. le site, c'est le pitch."
+  },
+  "id": 72
  },
  {
   "image": "/work/stealth-01.webp",
@@ -175,6 +315,50 @@
    "fr": "## l'idée\ndans la plupart des jeux de stratégie, on déplace des unités au clic. dans **ARGMAX**, tu ne commandes rien : tu écris l'objectif — un petit langage de règles — et chaque unité choisit, à chaque tick, l'action qui le maximise. le jeu consiste à écrire de bonnes fonctions, donc la campagne est en fait un cours : **28 niveaux** qui introduisent le langage mot par mot.\n\n## une simulation, trois maisons\nla simulation est une seule bibliothèque **C# en entiers**. le même code tourne comme module serveur **SpacetimeDB** (l'autorité en multijoueur), dans le client **Unity**, et dans un environnement d'entraînement **ML-Agents**. aucun flottant nulle part, donc elle est déterministe au bit près : le même match produit le même hash d'état sur chaque machine — vérifié sur quatre. un replay, ce ne sont que les entrées.\n\n## deux choses qui ont pris plus longtemps que prévu\n- un test de hash de référence qui changeait selon l'ordre des tests. les programmes ennemis en cache étaient indexés par un `seed ⊕ (id≪1)` compacté, et deux graines différentes entraient en collision — sur un serveur avec beaucoup de matchs, ça aurait cassé les replays en silence.\n- le module serveur tourne sur un runtime environ **70× plus lent** que le natif, et un tick prenait ~130 ms pour un budget de 100 ms. le profilage a montré la simulation elle-même, pas les I/O ; des tables de correspondance et le travail par unité sorti de la boucle interne ont ramené le tick à ~**20 ms**.\n\nles deux sont [sur le blog](/blog/one-hash-four-hosts). un commandant IA construit sur un petit modèle rapide y joue aussi : **300 décisions, 0 échec** en test. sous licence MIT."
   },
   "id": 50
+ },
+ {
+  "image": "/work/muscriptor-desktop.webp",
+  "title": {
+   "en": "MuScriptor Desktop",
+   "cs": "MuScriptor Desktop",
+   "fr": "MuScriptor Desktop"
+  },
+  "description": {
+   "en": "An unofficial native Mac app for MuScriptor, the audio-to-MIDI transcription model by Kyutai and Mirelo. Drop in songs or whole folders, watch the queue, preview the result as a piano roll. A community front-end, not affiliated with or endorsed by either. Open source.",
+   "cs": "Neoficiální nativní aplikace pro Mac k MuScriptoru, modelu od Kyutai a Mirelo, který přepisuje zvuk do MIDI. Přetáhneš písničky nebo celé složky, sleduješ frontu a výsledek si pustíš jako piano roll. Komunitní front-end, který s žádnou z obou firem není spojený ani jimi podpořený. Open source.",
+   "fr": "Une app Mac native, non officielle, pour MuScriptor, le modèle de transcription audio vers MIDI de Kyutai et Mirelo. On y dépose des morceaux ou des dossiers entiers, on suit la file, on écoute le résultat en piano roll. Une interface communautaire, ni affiliée à l'un ou à l'autre, ni approuvée par eux. Open source."
+  },
+  "date": "2026",
+  "link": "https://github.com/WalterGropius/muscriptor-desktop",
+  "tags": {
+   "en": "AI, Tooling",
+   "cs": "AI, nástroje",
+   "fr": "IA, outillage"
+  },
+  "links": [
+   {
+    "label": {
+     "en": "download",
+     "cs": "stáhnout",
+     "fr": "télécharger"
+    },
+    "href": "https://github.com/WalterGropius/muscriptor-desktop/releases/latest"
+   },
+   {
+    "label": {
+     "en": "source",
+     "cs": "zdrojový kód",
+     "fr": "code source"
+    },
+    "href": "https://github.com/WalterGropius/muscriptor-desktop"
+   }
+  ],
+  "body": {
+   "en": "## the idea\n**MuScriptor** turns a recording into MIDI: it listens to a song and writes down the notes. it comes as a command-line tool. i wanted to drop a folder of songs on a window and walk away, so i wrote the window.\n\n## what it does\n- drag in files or folders: mp3, wav, flac, m4a and more\n- a **batch queue** with progress for each song, plus a progress bar and a badge in the Dock\n- skips songs that already have a MIDI\n- every option of the model in one settings panel\n- a **preview**: the result as a coloured piano roll, played through the Mac's own General MIDI\n\n## what it is not\nit is not the model. the app runs the `muscriptor` command you install yourself, and it is not affiliated with or endorsed by Kyutai or Mirelo. the app's code is MIT; the model's weights have their own licence, CC BY-NC 4.0.\n\n## small on purpose\nplain SwiftUI, no dependencies and no Xcode project, just one build script. it needs macOS 14 or newer. on an M-series Mac with the medium model, a four-minute song takes about two minutes.\n\nversion 1.0 is out. an installer for the model itself is next. the picture is a drawing, not a screenshot.",
+   "cs": "## nápad\n**MuScriptor** dělá z nahrávky MIDI: poslechne si písničku a zapíše noty. dodává se jako nástroj pro příkazovou řádku. já chtěl hodit složku písniček na okno a odejít, tak jsem to okno napsal.\n\n## co umí\n- přetáhneš soubory nebo složky: mp3, wav, flac, m4a a další\n- **fronta** s průběhem u každé písničky, k tomu ukazatel průběhu a odznak v Docku\n- přeskočí písničky, které už MIDI mají\n- všechny volby modelu v jednom panelu nastavení\n- **náhled**: výsledek jako barevný piano roll, přehraný přes General MIDI, které má Mac v sobě\n\n## co to není\nnení to ten model. aplikace spouští příkaz `muscriptor`, který si nainstaluješ sám, a s Kyutai ani Mirelo není spojená ani jimi podpořená. kód aplikace je pod MIT; váhy modelu mají vlastní licenci, CC BY-NC 4.0.\n\n## schválně malé\nčisté SwiftUI, žádné závislosti a žádný projekt v Xcode, jen jeden build skript. chce to macOS 14 nebo novější. na Macu s čipem řady M a prostředním modelem trvá čtyřminutová písnička asi dvě minuty.\n\nverze 1.0 je venku. na řadě je instalátor samotného modelu. obrázek je kresba, ne snímek obrazovky.",
+   "fr": "## l'idée\n**MuScriptor** transforme un enregistrement en MIDI : il écoute un morceau et note ce qu'il entend. il arrive sous forme d'outil en ligne de commande. je voulais déposer un dossier de morceaux sur une fenêtre et partir, alors j'ai écrit la fenêtre.\n\n## ce que ça fait\n- tu glisses des fichiers ou des dossiers : mp3, wav, flac, m4a et d'autres\n- une **file d'attente** avec la progression de chaque morceau, plus une barre et une pastille dans le Dock\n- saute les morceaux qui ont déjà leur MIDI\n- toutes les options du modèle dans un seul panneau de réglages\n- un **aperçu** : le résultat en piano roll coloré, joué par le General MIDI intégré au Mac\n\n## ce que ce n'est pas\nce n'est pas le modèle. l'app lance la commande `muscriptor` que tu installes toi-même, et elle n'est ni affiliée à Kyutai ou Mirelo, ni approuvée par eux. le code de l'app est sous MIT ; les poids du modèle ont leur propre licence, CC BY-NC 4.0.\n\n## petite exprès\ndu SwiftUI tout simple, aucune dépendance et pas de projet Xcode, juste un script de build. il faut macOS 14 ou plus récent. sur un Mac à puce M avec le modèle moyen, un morceau de quatre minutes prend environ deux minutes.\n\nla version 1.0 est sortie. la suite : un installeur pour le modèle lui-même. l'image est un dessin, pas une capture d'écran."
+  },
+  "id": 71
  },
  {
   "image": "/work/recurjev.webp",
@@ -262,6 +446,33 @@
    "fr": "## le constat\nles expériences de trading LLM en réel ont surtout perdu de l'argent, et le seul résultat positif rigoureux que j'ai trouvé venait de meilleures règles, pas de meilleures prévisions. **MIDAS** — Mapbound Independent Decision Agent Swarm — est donc d'abord un harnais discipliné : il sert à savoir honnêtement s'il existe un avantage avant de risquer du capital.\n\n## trois échelles de temps\n- **millisecondes :** de petits modèles de décision déclenchent des réflexes typés et calibrés sur chaque paire titre × marché — pertinent ? dans quel sens ? urgent ?\n- **secondes :** un essaim de six prévisionnistes travaille **à l'aveugle du prix du marché** ; leurs réponses sont agrégées par une formule, jamais par un autre modèle, et un superviseur tranche les désaccords avec de la recherche, un critique adverse et un contrôle d'ancrage.\n- **minutes à heures :** les marchés résolus enseignent — mémoire en graphe, un cliquet « garder ou annuler » sur les prévisionnistes, des leçons créditées uniquement par la vérité terrain.\n\n## les règles d'argent sont du code\nla taille des positions suit un quart de Kelly face à un carnet d'ordres frais, plafonnée par marché, par cluster et au total, avec des disjoncteurs et un arrêt d'urgence. ces limites vivent dans du code qu'aucun prompt, agent ou étape d'évolution ne peut toucher. le trading réel exige trois choses à la fois : un drapeau d'environnement, une approbation admin par session, et une porte de maturité — au moins **300 prévisions résolues**, un score de Brier meilleur que celui du marché, et un gain fictif dont l'intervalle à 95 % reste au-dessus de zéro.\n\n## ce qui a pris plus longtemps que prévu\n- un essai de bout en bout a perdu le débit de trésorerie d'une exécution : deux écrivains lisaient, modifiaient et réécrivaient le même solde depuis le client. les exécutions sont maintenant comptabilisées dans un reducer de la base.\n- un modèle réflexe qui sautait une question était lu comme une réponse à 50 % — assez pour franchir un seuil de déclenchement.\n\nétat : v0.1, trading fictif de bout en bout, aucun résultat en argent réel. tout l'état vit dans SpacetimeDB — **28 tables, 52 reducers** — donc on peut tuer le moteur et il reprend depuis les tables. le dépôt contient une animation explicative de deux minutes dont le modèle de scénarios fait tourner le propre code de dimensionnement de MIDAS, présenté comme un scénario, pas comme un historique."
   },
   "id": 56
+ },
+ {
+  "image": "/work/umbraskills.webp",
+  "title": {
+   "en": "umbraskills",
+   "cs": "umbraskills",
+   "fr": "umbraskills"
+  },
+  "description": {
+   "en": "The site for a programme of small closed online groups: one to three people, an expert who leads, and AI as one more member of support. Eight groups in four areas, each with its own page and its own dusk landscape drawn in vectors instead of a stock photo. Going live soon.",
+   "cs": "Web pro program malých uzavřených online skupin: jeden až tři lidé, odborník, který skupinu vede, a AI jako další člen podpory. Osm skupin ve čtyřech oblastech, každá má vlastní stránku a vlastní soumračnou krajinu nakreslenou ve vektorech místo fotky z fotobanky. Brzy naživo.",
+   "fr": "Le site d'un programme de petits groupes fermés en ligne : une à trois personnes, un expert qui mène, et l'IA comme un membre de soutien en plus. Huit groupes dans quatre domaines, chacun avec sa page et son paysage au crépuscule dessiné en vecteurs plutôt qu'une photo de banque d'images. Bientôt en ligne."
+  },
+  "date": "2026",
+  "link": "",
+  "tags": {
+   "en": "Web Design, Wellbeing",
+   "cs": "web design, wellbeing",
+   "fr": "web design, bien-être"
+  },
+  "links": [],
+  "body": {
+   "en": "## what it is\npersonal-development groups that meet online: one to three participants, an expert who moderates, and an AI that works as one more member of support, with questions, summaries and exercises. there are four areas (relationships and boundaries, emotions and sensitivity, work and leadership, stress and balance) and two groups in each.\n\n## what i built\na fully static site: a landing page that starts from what you came with, a detail page for each of the eight groups, and a privacy page that also covers how the AI handles data. all the copy lives in one file, so a change of wording is one edit.\n\n## no stock photos\neach group has its own **dusk landscape**, drawn in code as vectors: hills, a low sun, one or two small figures. it keeps the pages quiet.\n\nit is the second site i've built for the same clients. link when it launches.",
+   "cs": "## co to je\nskupiny osobního rozvoje, které se scházejí online: jeden až tři účastníci, odborník jako moderátor a AI jako další člen podpory, s otázkami, shrnutími a cvičeními. čtyři oblasti (vztahy a hranice, emoce a citlivost, práce a leadership, stres a rovnováha) a v každé dvě skupiny.\n\n## co jsem postavil\nčistě statický web: úvodní stránku, která začíná tím, s čím přicházíš, detail každé z osmi skupin a stránku o ochraně soukromí, která pokrývá i to, jak s daty zachází AI. všechny texty žijí v jednom souboru, takže změna formulace je jedna úprava.\n\n## žádné fotky z fotobanky\nkaždá skupina má vlastní **soumračnou krajinu**, nakreslenou kódem ve vektorech: kopce, nízké slunce, jedna nebo dvě malé postavy. stránky jsou díky tomu klidné.\n\nje to druhý web, který jsem pro stejné klienty postavil. odkaz, až to bude venku.",
+   "fr": "## ce que c'est\ndes groupes de développement personnel qui se retrouvent en ligne : un à trois participants, un expert qui modère, et une IA qui joue le rôle d'un membre de soutien en plus, avec des questions, des résumés et des exercices. quatre domaines (relations et limites, émotions et sensibilité, travail et leadership, stress et équilibre), deux groupes dans chacun.\n\n## ce que j'ai construit\nun site entièrement statique : une page d'accueil qui part de ce qui t'amène, une page de détail pour chacun des huit groupes, et une page de confidentialité qui couvre aussi la façon dont l'IA traite les données. tous les textes vivent dans un seul fichier, donc changer une formulation, c'est une seule modification.\n\n## pas de photos de banque d'images\nchaque groupe a son propre **paysage au crépuscule**, dessiné en code, en vecteurs : des collines, un soleil bas, une ou deux petites silhouettes. ça garde les pages calmes.\n\nc'est le deuxième site que je construis pour les mêmes clients. lien au lancement."
+  },
+  "id": 73
  },
  {
   "id": 29,
@@ -589,6 +800,42 @@
   "id": 58
  },
  {
+  "image": "/work/contactsort.webp",
+  "title": {
+   "en": "ContactSort",
+   "cs": "ContactSort",
+   "fr": "ContactSort"
+  },
+  "description": {
+   "en": "Tinder for your address book. Load a contacts export, drag each card into a slice of a wheel, one slice per list, and export files your phone can read back. It runs entirely in the browser, as a single HTML file that blocks all network requests.",
+   "cs": "Tinder pro tvůj adresář. Nahraješ export kontaktů, každou kartu přetáhneš do výseče kola, jedna výseč na seznam, a vyexportuješ soubory, které telefon načte zpátky. Běží celé v prohlížeči jako jediný HTML soubor, který blokuje všechny síťové požadavky.",
+   "fr": "Tinder pour ton carnet d'adresses. Tu charges un export de contacts, tu fais glisser chaque carte dans une part de roue, une part par liste, et tu exportes des fichiers que ton téléphone sait relire. Tout tourne dans le navigateur, dans un seul fichier HTML qui bloque toute requête réseau."
+  },
+  "date": "2026",
+  "link": "https://github.com/WalterGropius/contactsort",
+  "tags": {
+   "en": "Tooling, Web Design",
+   "cs": "nástroje, web design",
+   "fr": "outillage, web design"
+  },
+  "links": [
+   {
+    "label": {
+     "en": "source",
+     "cs": "zdrojový kód",
+     "fr": "code source"
+    },
+    "href": "https://github.com/WalterGropius/contactsort"
+   }
+  ],
+  "body": {
+   "en": "## the idea\ntidying a big address book is a chore nobody finishes. **ContactSort** deals the contacts like cards. you start dragging one and a wheel opens around it, with one equal slice for each list. drop the card in a slice and it's sorted. the keyboard works too: number keys send, space skips, z undoes.\n\n## it remembers by file\nthere is no account and no server, so progress lives in the export. the progress file is an ordinary vCard with one extra line for each sorted contact. load it tomorrow and the sorted ones stay out of the pile. export again without touching anything and you get the same bytes back. every card is kept exactly as it came in.\n\nwhen you're done it writes one plain contacts file per list, ready to import into Apple or Google contacts.\n\n## nothing leaves\nit builds into **one HTML file** of about 300 KB. double-click it and it runs, with no install and no internet. the production build carries a content-security policy that blocks every network request, so the address book can't go anywhere, even by accident.\n\nbuilt in a day in september 2026. the picture is a drawing, not a screenshot.",
+   "cs": "## nápad\núklid velkého adresáře je práce, kterou nikdo nedodělá. **ContactSort** rozdává kontakty jako karty. začneš jednu táhnout a kolem ní se otevře kolo, s jednou stejně velkou výsečí pro každý seznam. pustíš kartu do výseče a je roztříděná. jde to i z klávesnice: číslice posílají, mezerník přeskakuje, z vrací.\n\n## pamatuje si souborem\nnení tu účet ani server, takže rozdělaná práce žije v exportu. soubor s postupem je obyčejná vCard s jedním řádkem navíc u každého roztříděného kontaktu. zítra ho načteš a roztříděné kontakty zůstanou mimo balíček. vyexportuješ znovu, aniž na cokoli sáhneš, a dostaneš tytéž bajty. každá karta zůstává přesně taková, jaká přišla.\n\naž budeš hotový, zapíše jeden obyčejný soubor kontaktů na každý seznam, připravený k importu do kontaktů Apple nebo Google.\n\n## nic neodchází\nsestaví se do **jednoho HTML souboru** o velikosti asi 300 kB. poklepeš na něj a běží, bez instalace a bez internetu. produkční build má v sobě content-security policy, která zablokuje každý síťový požadavek, takže adresář nemůže nikam odejít ani omylem.\n\npostaveno za den v září 2026. obrázek je kresba, ne snímek obrazovky.",
+   "fr": "## l'idée\nranger un gros carnet d'adresses est une corvée que personne ne finit. **ContactSort** distribue les contacts comme des cartes. tu commences à en tirer une et une roue s'ouvre autour, avec une part égale pour chaque liste. tu lâches la carte dans une part et elle est triée. le clavier marche aussi : les chiffres envoient, espace passe, z annule.\n\n## la mémoire, c'est le fichier\npas de compte, pas de serveur : la progression vit dans l'export. le fichier de progression est une vCard ordinaire avec une ligne en plus par contact trié. tu le recharges demain et les contacts triés restent hors de la pile. tu réexportes sans rien toucher et tu retrouves les mêmes octets. chaque carte est gardée exactement comme elle est arrivée.\n\nà la fin, il écrit un fichier de contacts simple par liste, prêt à être importé dans les contacts Apple ou Google.\n\n## rien ne sort\nle tout se compile en **un seul fichier HTML** d'environ 300 Ko. un double-clic et ça tourne, sans installation et sans internet. la version de production porte une content-security policy qui bloque toute requête réseau, donc le carnet d'adresses ne peut partir nulle part, même par accident.\n\nconstruit en une journée en septembre 2026. l'image est un dessin, pas une capture d'écran."
+  },
+  "id": 77
+ },
+ {
   "image": "/work/streambud.webp",
   "title": {
    "en": "streamBud",
@@ -894,6 +1141,42 @@
   }
  },
  {
+  "image": "/work/decarbonizer.webp",
+  "title": {
+   "en": "Decarbonizer",
+   "cs": "Decarbonizer",
+   "fr": "Decarbonizer"
+  },
+  "description": {
+   "en": "The marketing site for Decarbonizer, a product that walks small and medium companies through an EU sustainability disclosure with a guided wizard. English with a full Czech mirror, a blog, an ESG guide, an SME calculator and a contact form.",
+   "cs": "Marketingový web pro Decarbonizer, produkt, který malé a střední firmy provede evropským reportem o udržitelnosti pomocí průvodce krok za krokem. Anglicky s úplným českým zrcadlem, s blogem, ESG průvodcem, kalkulačkou pro malé a střední podniky a kontaktním formulářem.",
+   "fr": "Le site vitrine de Decarbonizer, un produit qui accompagne les petites et moyennes entreprises dans un rapport européen de durabilité, pas à pas. En anglais avec un miroir tchèque complet, un blog, un guide ESG, un calculateur pour PME et un formulaire de contact."
+  },
+  "date": "2025 — 2026",
+  "link": "https://www.decarbonizer.ai",
+  "tags": {
+   "en": "Web Design",
+   "cs": "web design",
+   "fr": "web design"
+  },
+  "links": [
+   {
+    "label": {
+     "en": "open it",
+     "cs": "otevřít",
+     "fr": "ouvrir"
+    },
+    "href": "https://www.decarbonizer.ai"
+   }
+  ],
+  "body": {
+   "en": "## what it is\n**Decarbonizer** helps a company measure its carbon footprint and produce a sustainability disclosure without hiring a consultant. this is its public face: the site that explains the product and hands visitors over to the app.\n\n## what's on it\n- the pitch, rewritten in april 2026 around one standard: **EFRAG VSME**, the EU's voluntary sustainability report for small and medium companies\n- a \"how it works\" walk through the wizard\n- a blog and an ESG guide, with a language switch on every post\n- an **SME calculator** for working out which size category a company falls into\n- a landing page for the Maltese market\n- a contact form that sends real email\n\n## two languages, by hand\nthe site is English with a complete Czech mirror. there is no translation library behind it: the Czech pages are their own tree of routes. more typing, and nothing clever standing between the text and the page.\n\nbuilt at Lucid Solution Designers. the app behind the \"get started\" button is a separate product; this entry is only the site.",
+   "cs": "## co to je\n**Decarbonizer** pomáhá firmě změřit uhlíkovou stopu a sestavit report o udržitelnosti bez najímání konzultanta. tohle je jeho veřejná tvář: web, který produkt vysvětlí a návštěvníka předá aplikaci.\n\n## co na něm je\n- hlavní sdělení, v dubnu 2026 přepsané kolem jednoho standardu: **EFRAG VSME**, dobrovolného evropského reportu o udržitelnosti pro malé a střední podniky\n- „jak to funguje“, tedy průchod průvodcem krok za krokem\n- blog a ESG průvodce, s přepínačem jazyka u každého článku\n- **kalkulačka**, která určí, do jaké velikostní kategorie firma spadá\n- vstupní stránka pro maltský trh\n- kontaktní formulář, který posílá skutečné e-maily\n\n## dva jazyky, ručně\nweb je anglicky a má úplné české zrcadlo. žádná překladová knihovna za tím není: české stránky jsou vlastní strom cest. víc psaní, zato mezi textem a stránkou nestojí nic chytrého.\n\npostaveno v Lucid Solution Designers. aplikace za tlačítkem „get started“ je samostatný produkt; tady jde jen o web.",
+   "fr": "## ce que c'est\n**Decarbonizer** aide une entreprise à mesurer son empreinte carbone et à produire un rapport de durabilité sans engager de consultant. voici sa face publique : le site qui explique le produit et passe le visiteur à l'app.\n\n## ce qu'on y trouve\n- le discours, réécrit en avril 2026 autour d'une seule norme : **EFRAG VSME**, le rapport de durabilité volontaire de l'UE pour les petites et moyennes entreprises\n- un « comment ça marche » qui suit l'assistant étape par étape\n- un blog et un guide ESG, avec un changement de langue sur chaque article\n- un **calculateur** pour savoir dans quelle catégorie de taille tombe une entreprise\n- une page d'atterrissage pour le marché maltais\n- un formulaire de contact qui envoie de vrais mails\n\n## deux langues, à la main\nle site est en anglais avec un miroir tchèque complet. pas de bibliothèque de traduction derrière : les pages tchèques ont leur propre arborescence de routes. plus de frappe, et rien de malin entre le texte et la page.\n\nconstruit chez Lucid Solution Designers. l'app derrière le bouton « get started » est un produit à part ; ici, il ne s'agit que du site."
+  },
+  "id": 75
+ },
+ {
   "id": 26,
   "image": "/work/trust-perfumes.webp",
   "title": {
@@ -1002,6 +1285,42 @@
    "fr": "## le manque\nles modèles de parole ouverts et expressifs sont autorégressifs et bien trop lents sur CPU ; les rapides sont plats. Kokoro-82M est rapide — la question était de savoir si un modèle plat pouvait être amené à *jouer*.\n\n## où vit l'interprétation\nkokoro conditionne chaque voix par un vecteur de style. échanger ses moitiés entre voix a révélé le partage : une moitié porte **qui** parle, l'autre **comment** — rythme et hauteur. l'émotion n'est appliquée qu'à la seconde moitié, donc une réplique en colère reste la même personne.\n\n## le reste, c'est de l'artisanat\nles respirations sont générées comme du bruit mis en forme, parce que le modèle prononce une respiration écrite comme une voyelle. les rires sont des chaînes de phonèmes écrites à la main, donc ils sortent avec la voix du locuteur. les changements de hauteur sont un seul rééchantillonnage au lieu d'un étirement temporel par morceau.\n\n## chiffres\n~**440 ms** jusqu'au premier son et environ **0,22× le temps réel** sur quatre cœurs CPU, en streaming par websocket. le modèle quantifié int8, censé être le rapide, tournait *plus lentement que la lecture* — [mesuré, pas supposé](/blog/int8-was-slower-than-real-time). 18 émotions, 26 indications, 54 voix, 8 langues, 134 tests."
   },
   "id": 53
+ },
+ {
+  "image": "/work/zcc.webp",
+  "title": {
+   "en": "zcc",
+   "cs": "zcc",
+   "fr": "zcc"
+  },
+  "description": {
+   "en": "A small coding agent in the manner of Claude Code, written entirely in Zero, Vercel Labs' experimental pre-1.0 language. You give it a task and a list of files; it asks whatever model you point it at and writes the changes back. An experiment in building a real program with a toolchain that isn't finished. It works, and it's parked.",
+   "cs": "Malý programovací agent po vzoru Claude Code, celý napsaný v Zero, experimentálním jazyce od Vercel Labs, který ještě není ve verzi 1.0. Dáš mu úkol a seznam souborů; zeptá se modelu, na který ho namíříš, a změny zapíše zpátky. Pokus postavit skutečný program s nástroji, které nejsou hotové. Funguje a je odložený.",
+   "fr": "Un petit agent de code à la manière de Claude Code, entièrement écrit en Zero, le langage expérimental, pré-1.0, de Vercel Labs. Tu lui donnes une tâche et une liste de fichiers ; il interroge le modèle vers lequel tu le pointes et réécrit les changements. Une expérience : construire un vrai programme avec des outils pas encore finis. Ça marche, et c'est en pause."
+  },
+  "date": "2026",
+  "link": "https://github.com/WalterGropius/start1",
+  "tags": {
+   "en": "AI, Tooling, r&d",
+   "cs": "AI, nástroje, r&d",
+   "fr": "IA, outillage, r&d"
+  },
+  "links": [
+   {
+    "label": {
+     "en": "source",
+     "cs": "zdrojový kód",
+     "fr": "code source"
+    },
+    "href": "https://github.com/WalterGropius/start1"
+   }
+  ],
+  "body": {
+   "en": "## the idea\n**Zero** is an experimental language from Vercel Labs, described as agent-first and still before 1.0. the fair test of a language like that is to write an agent in it. so: `zcc`, a one-shot coding agent. you pass a task and the files it may touch, it sends them to a model, streams the answer and writes the files back.\n\n## what it does\n- talks to anything behind an Anthropic or an OpenAI-compatible endpoint, so hosted models and local ones both work\n- the model answers in a strict format: `@@WRITE path … @@END` for each file, `@@DONE` at the end\n- it can only write to the paths named on the command line\n- the exact request and response are saved for debugging\n\n## what the compiler wouldn't do\nthis is the interesting half. the backend rejected functions that take a string, so the whole agent is **one 758-line `main`**. zeroing an array was emitted as one instruction per element, so a 1 MB buffer became a 41.9 MB object file, and buffers had to stay small. there was no stdin, no way to read what a child process printed, no JSON reader, no bitwise operators and no `else if`.\n\neach wall is written up as a proposal for the language: eleven items, each with the root cause in the compiler's source and a test that would prove the fix.\n\nit works end to end, and it's parked. MIT. the picture is a drawing, not a screenshot.",
+   "cs": "## nápad\n**Zero** je experimentální jazyk od Vercel Labs, o kterém se říká, že je stavěný hlavně pro agenty, a je pořád před verzí 1.0. poctivý test takového jazyka je napsat v něm agenta. takže `zcc`, programovací agent na jedno použití: předáš úkol a soubory, na které smí sáhnout, on je pošle modelu, streamuje odpověď a soubory zapíše zpátky.\n\n## co umí\n- mluví s čímkoli za rozhraním Anthropic nebo kompatibilním s OpenAI, takže fungují hostované modely i ty lokální\n- model odpovídá v přísném formátu: `@@WRITE cesta … @@END` pro každý soubor a `@@DONE` na konci\n- zapisovat smí jen do cest uvedených na příkazové řádce\n- přesný požadavek i odpověď se ukládají kvůli ladění\n\n## co kompilátor nechtěl\ntohle je ta zajímavá půlka. backend odmítal funkce, které berou řetězec, takže celý agent je **jeden `main` o 758 řádcích**. nulování pole se překládalo jako jedna instrukce na prvek, takže z 1MB bufferu byl objektový soubor o 41,9 MB a buffery musely zůstat malé. chyběl stdin, nešlo přečíst, co vypsal podřízený proces, nebyla čtečka JSONu, bitové operátory ani `else if`.\n\nkaždá ta zeď je sepsaná jako návrh pro jazyk: jedenáct bodů, každý s příčinou ve zdrojáku kompilátoru a s testem, který by opravu potvrdil.\n\nfunguje to od začátku do konce a je to odložené. MIT. obrázek je kresba, ne snímek obrazovky.",
+   "fr": "## l'idée\n**Zero** est un langage expérimental de Vercel Labs, présenté comme pensé d'abord pour les agents, et encore avant la 1.0. le test honnête d'un tel langage, c'est d'y écrire un agent. donc `zcc`, un agent de code en un coup : tu passes une tâche et les fichiers qu'il a le droit de toucher, il les envoie à un modèle, diffuse la réponse et réécrit les fichiers.\n\n## ce que ça fait\n- parle à tout ce qui se trouve derrière une API Anthropic ou compatible OpenAI, donc les modèles hébergés comme les locaux\n- le modèle répond dans un format strict : `@@WRITE chemin … @@END` pour chaque fichier, `@@DONE` à la fin\n- il ne peut écrire que dans les chemins donnés sur la ligne de commande\n- la requête et la réponse exactes sont gardées pour le débogage\n\n## ce que le compilateur refusait\nc'est la moitié intéressante. le backend rejetait les fonctions qui prennent une chaîne, alors tout l'agent est **un seul `main` de 758 lignes**. la mise à zéro d'un tableau sortait en une instruction par élément : un tampon de 1 Mo donnait un fichier objet de 41,9 Mo, et les tampons ont dû rester petits. pas de stdin, aucun moyen de lire ce qu'un processus enfant affiche, pas de lecteur JSON, pas d'opérateurs bit à bit, pas de `else if`.\n\nchaque mur est rédigé comme une proposition pour le langage : onze points, chacun avec la cause dans le source du compilateur et un test qui prouverait le correctif.\n\nça marche de bout en bout, et c'est en pause. MIT. l'image est un dessin, pas une capture d'écran."
+  },
+  "id": 78
  },
  {
   "id": 40,

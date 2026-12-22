@@ -101,6 +101,15 @@ export const AESTHETIC: Item[] = [
       fr: "Une méthode plus qu'une religion. S'asseoir, regarder la pensée, voir que ce n'est pas soi. Douze minutes par jour.",
     },
   },
+  {
+    name: "Boris Vian",
+    href: "https://en.wikipedia.org/wiki/Froth_on_the_Daydream",
+    note: {
+      en: "L'Écume des jours. Surrealism with a jazz trumpet, and a love story where a water lily grows in a lung. Beauty in futility.",
+      cs: "Pěna dní. Surrealismus s jazzovou trubkou a milostný příběh, ve kterém v plicích roste leknín. Krása v marnosti.",
+      fr: "L'Écume des jours. Du surréalisme à la trompette de jazz, et une histoire d'amour où un nénuphar pousse dans un poumon. La beauté dans l'inutile.",
+    },
+  },
 ]
 
 export const MUSIC: Item[] = [
@@ -152,6 +161,24 @@ export const MUSIC: Item[] = [
       fr: "The Water[s] m'a épargné un an de thérapie en 2014. Ça parle toujours d'hydratation.",
     },
   },
+  {
+    name: "Miles Davis",
+    href: "https://en.wikipedia.org/wiki/Miles_Davis",
+    note: {
+      en: "110 tracks in my liked songs, more than anyone else. Structure first, then the solo.",
+      cs: "110 skladeb v mých oblíbených, víc než od kohokoli jiného. Nejdřív struktura, pak sólo.",
+      fr: "110 morceaux dans mes titres likés, plus que n'importe qui. La structure d'abord, le solo ensuite.",
+    },
+  },
+  {
+    name: "Elliott Smith",
+    href: "https://en.wikipedia.org/wiki/Elliott_Smith",
+    note: {
+      en: "81 songs saved. An audit of my library called it an obsession. Fair.",
+      cs: "81 uložených písní. Rozbor mé knihovny tomu řekl posedlost. Sedí.",
+      fr: "81 morceaux enregistrés. Une analyse de ma bibliothèque a parlé d'obsession. C'est juste.",
+    },
+  },
 ]
 
 export const FILM: Item[] = [
@@ -166,6 +193,15 @@ export const FILM: Item[] = [
     img: "/art/reflections/012.webp",
     ratio: "21 / 9",
     cta: { en: "the man", cs: "ten člověk", fr: "l'homme" },
+  },
+  {
+    name: "Wes Anderson",
+    href: "https://en.wikipedia.org/wiki/Wes_Anderson",
+    note: {
+      en: "Says he doesn't build a story, he excavates it: it's already there, you brush the dirt off. Then he frames it dead centre.",
+      cs: "Říká, že příběh nestaví, ale vykopává: už tam je, stačí z něj omést hlínu. A pak ho zarámuje přesně na střed.",
+      fr: "Il dit qu'il ne construit pas une histoire, il la déterre : elle est déjà là, il suffit d'enlever la terre. Puis il la cadre pile au centre.",
+    },
   },
 ]
 
@@ -190,6 +226,26 @@ export const SKATE: Item[] = [
       fr: "Casque, tout en switch. La preuve qu'on vieillit dedans, pas qu'on en sort.",
     },
     cta: CTA.follow,
+  },
+  {
+    name: "Franky Villani",
+    href: "https://www.thrashermagazine.com/tag/franky-villani/",
+    note: {
+      en: "Deep Fried. Bombs San Francisco hills lying flat on the board, then skates a ditch like someone built it for him.",
+      cs: "Deep Fried. Sjíždí kopce v San Franciscu vleže na prkně a pak jezdí příkop, jako by ho někdo postavil pro něj.",
+      fr: "Deep Fried. Il dévale les collines de San Francisco allongé sur la planche, puis skate un fossé comme si on l'avait construit pour lui.",
+    },
+    cta: { en: "watch", cs: "koukni", fr: "à voir" },
+  },
+  {
+    name: "The Diary",
+    label: { en: "The Diary", cs: "Deník", fr: "Le Journal" },
+    href: "/art/diary",
+    note: {
+      en: "My skate diary on Instagram. Slow, painful progress, with a heavy emphasis on the failures.",
+      cs: "Můj skejtový deník na Instagramu. Pomalý a bolestivý progres, s velkým důrazem na neúspěchy.",
+      fr: "Mon journal de skate sur Instagram. Un progrès lent et douloureux, avec une insistance marquée sur les échecs.",
+    },
   },
 ]
 
@@ -244,6 +300,26 @@ export const CODE: Item[] = [
       fr: "Trouver la faille que personne n'avait prévue. Les programmeurs en qui j'ai confiance sont serruriers dans l'âme.",
     },
   },
+  {
+    name: "Small Is Beautiful",
+    href: "https://en.wikipedia.org/wiki/Small_Is_Beautiful",
+    note: {
+      en: "Schumacher, 1973: economics as if people mattered. A hammer should fit the hand. Over-engineering is debt.",
+      cs: "Schumacher, 1973: ekonomie, jako by na lidech záleželo. Kladivo má padnout do ruky. Překombinované řešení je dluh.",
+      fr: "Schumacher, 1973 : l'économie comme si les gens comptaient. Un marteau doit tenir dans la main. La sur-ingénierie est une dette.",
+    },
+  },
+  {
+    name: "Small games, fast",
+    label: { en: "Small games, fast", cs: "Malé hry, rychle", fr: "Petits jeux, vite" },
+    href: "/games",
+    note: {
+      en: "The first few will flop, so make them quick. Finishing one teaches more than polishing one.",
+      cs: "Prvních pár stejně propadne, tak ať jsou rychle hotové. Dokončit jednu naučí víc než jednu leštit.",
+      fr: "Les premiers feront un flop de toute façon, autant les faire vite. En finir un apprend plus qu'en polir un.",
+    },
+    cta: CTA.play,
+  },
 ]
 
 export const MIND: Item[] = [
@@ -296,6 +372,15 @@ export const MIND: Item[] = [
       fr: "La seule compétence durable. Le reste finit automatisé ou obsolète.",
     },
   },
+  {
+    name: "Jorge Luis Borges",
+    href: "https://en.wikipedia.org/wiki/The_Library_of_Babel",
+    note: {
+      en: "The Library of Babel, 1941: every possible book exists and nobody can find the one they need. He filed the bug report early.",
+      cs: "Babylonská knihovna, 1941: existuje každá možná kniha a nikdo nenajde tu, kterou potřebuje. Hlášení o chybě podal s předstihem.",
+      fr: "La Bibliothèque de Babel, 1941 : tous les livres possibles existent et personne ne trouve celui qu'il lui faut. Il a signalé le bug en avance.",
+    },
+  },
 ]
 
 export const PRACTICE: Item[] = [
@@ -340,6 +425,25 @@ export const PRACTICE: Item[] = [
       fr: "Ta carrière est ton plus grand levier, calculs à l'appui. À relire chaque année.",
     },
   },
+  {
+    name: "Handstand walk",
+    label: { en: "Handstand walk", cs: "Chůze po rukou", fr: "Marcher sur les mains" },
+    href: "https://en.wikipedia.org/wiki/Handstand",
+    note: {
+      en: "The goal: walk on my hands, then turn the walk into a dance. Twelve weeks of plan before the choreography. It starts with wrists.",
+      cs: "Cíl: chodit po rukou a pak z té chůze udělat tanec. Dvanáct týdnů plánu, než přijde choreografie. Začíná se zápěstími.",
+      fr: "L'objectif : marcher sur les mains, puis faire de cette marche une danse. Douze semaines de plan avant la chorégraphie. Ça commence par les poignets.",
+    },
+  },
+  {
+    name: "Zugzwang",
+    href: "https://en.wikipedia.org/wiki/Zugzwang",
+    note: {
+      en: "Every legal move makes your position worse, and you still have to move. The most honest word in chess.",
+      cs: "Každý možný tah ti zhorší pozici, a táhnout stejně musíš. Nejupřímnější slovo v šachu.",
+      fr: "Chaque coup légal aggrave ta position, et il faut jouer quand même. Le mot le plus honnête des échecs.",
+    },
+  },
 ]
 
 export const PEOPLE: Item[] = [
@@ -362,6 +466,36 @@ export const PEOPLE: Item[] = [
       fr: "Journaliste indépendant qui tire les fils que d'autres sont payés pour ignorer.",
     },
     cta: { en: "the show", cs: "ten pořad", fr: "l'émission" },
+  },
+  {
+    name: "Karel Čapek",
+    href: "https://en.wikipedia.org/wiki/War_with_the_Newts",
+    note: {
+      en: "The one Czech mind I keep returning to. War with the Newts is my favourite book. He could be funny about extinction without ever turning cynical.",
+      cs: "Jediná česká hlava, ke které se pořád vracím. Válka s mloky je moje nejoblíbenější kniha. Uměl být vtipný i o zániku lidstva, a cynik z něj nikdy nebyl.",
+      fr: "Le seul esprit tchèque auquel je reviens toujours. La Guerre des salamandres est mon livre préféré. Il savait être drôle à propos de l'extinction sans jamais devenir cynique.",
+    },
+    cta: { en: "the book", cs: "ta kniha", fr: "le livre" },
+  },
+  {
+    name: "Michael Stevens",
+    href: "https://www.youtube.com/@Vsauce",
+    note: {
+      en: "Vsauce. Starts with a small dumb question, ends at the heat death of the universe. Total joy, zero dread.",
+      cs: "Vsauce. Začne malou hloupou otázkou a skončí u tepelné smrti vesmíru. Čirá radost, žádná hrůza.",
+      fr: "Vsauce. Ça part d'une petite question idiote et ça finit à la mort thermique de l'univers. Joie totale, zéro angoisse.",
+    },
+    cta: { en: "the channel", cs: "ten kanál", fr: "la chaîne" },
+  },
+  {
+    name: "John Cleese",
+    href: "https://en.wikipedia.org/wiki/John_Cleese",
+    note: {
+      en: "His lecture on creativity: an open mode to play in, a closed mode to ship in. Ninety minutes, door shut, and no deciding early just to feel better.",
+      cs: "Jeho přednáška o kreativitě: otevřený mód na hraní, zavřený na dodělání. Devadesát minut, zavřené dveře a žádné předčasné rozhodnutí jen pro úlevu.",
+      fr: "Sa conférence sur la créativité : un mode ouvert pour jouer, un mode fermé pour livrer. Quatre-vingt-dix minutes, porte fermée, et on ne décide pas trop tôt juste pour se soulager.",
+    },
+    cta: { en: "the man", cs: "ten člověk", fr: "l'homme" },
   },
   {
     name: "Zdislava Pokorná",
@@ -426,9 +560,27 @@ export const NOW: NowEntry[] = [
     k: "building",
     kl: { en: "building", cs: "stavím", fr: "je construis" },
     v: {
-      en: "Laifea. The exocortex is live; now it learns to brief me before I ask.",
-      cs: "Laifeu. Exokortex běží; teď se učí hlásit mi věci dřív, než se zeptám.",
-      fr: "Laifea. L'exocortex tourne ; il apprend à me briefer avant que je demande.",
+      en: "skia. It used to be called Laifea. Notes with an AI that says what it sees and asks before it acts.",
+      cs: "skiu. Dřív se jmenovala Laifea. Poznámky s AI, která řekne, co vidí, a zeptá se, než něco udělá.",
+      fr: "skia. Ça s'appelait Laifea. Des notes avec une IA qui dit ce qu'elle voit et demande avant d'agir.",
+    },
+  },
+  {
+    k: "shipped",
+    kl: { en: "shipped", cs: "vydal jsem", fr: "j'ai sorti" },
+    v: {
+      en: "N-D Life, splatboids, MuScriptor Desktop. And a new batch of drills on /games.",
+      cs: "N-D Life, splatboids, MuScriptor Desktop. A novou várku drilů na /games.",
+      fr: "N-D Life, splatboids, MuScriptor Desktop. Et une nouvelle série d'exercices sur /games.",
+    },
+  },
+  {
+    k: "developing",
+    kl: { en: "developing", cs: "vyvíjím", fr: "je développe" },
+    v: {
+      en: "Revizor, a film project. In development; the teaser is up.",
+      cs: "Revizora, filmový projekt. Ve vývoji; teaser je venku.",
+      fr: "Revizor, un projet de film. En développement ; le teaser est en ligne.",
     },
   },
   {
@@ -678,175 +830,40 @@ export const ANCHORS: Array<{ k: string; kl: Localized; v: Localized }> = [
   },
 ]
 
-// Live experiments. Running code, not products.
-export const LAB_LINKS: Array<{ href: string; title: string; sub: Localized; cta: Localized }> = [
-  {
-    href: "/experiments/ink",
-    title: "ink * vgpu",
-    sub: {
-      en: "Fluid ink you stir with a finger. Typed WGSL on Vercel's vgpu.",
-      cs: "Tekutá tuš, kterou mícháš prstem. Typovaný WGSL na vgpu od Vercelu.",
-      fr: "De l'encre fluide à remuer du doigt. WGSL typé sur le vgpu de Vercel.",
-    },
-    cta: { en: "stir it", cs: "zamíchej", fr: "remuer" },
-  },
-  {
-    href: "/experiments/flow",
-    title: "flow * webgpu",
-    sub: {
-      en: "200,000 particles in WebGPU compute, WebGL 2 fallback.",
-      cs: "200 000 částic ve WebGPU compute, záloha ve WebGL 2.",
-      fr: "200 000 particules en compute WebGPU, repli WebGL 2.",
-    },
-    cta: { en: "run it", cs: "spusť", fr: "lancer" },
-  },
-  {
-    href: "/boids",
-    title: "boids",
-    sub: {
-      en: "Three rules, one flock. GPGPU, every knob exposed.",
-      cs: "Tři pravidla, jedno hejno. GPGPU, všechny knoflíky venku.",
-      fr: "Trois règles, une nuée. GPGPU, tous les réglages exposés.",
-    },
-    cta: CTA.play,
-  },
-  {
-    href: "/games/angles",
-    title: "trace it",
-    sub: {
-      en: "A polygon flashes. Redraw it from memory.",
-      cs: "Mnohoúhelník blikne. Obkresli ho zpaměti.",
-      fr: "Un polygone clignote. Retrace-le de mémoire.",
-    },
-    cta: CTA.play,
-  },
-  {
-    href: "/games/glance",
-    title: "glance",
-    sub: {
-      en: "A word flashes, half as long each time you read it. Lines, a vanishing page, a timed read an AI checks.",
-      cs: "Blikne slovo, pokaždé na půl doby. Pak řádky, mizející stránka a čtení na čas, které zkontroluje AI.",
-      fr: "Un mot apparaît, deux fois moins longtemps à chaque fois. Puis des lignes, une page qui s'efface, une lecture vérifiée par une IA.",
-    },
-    cta: CTA.play,
-  },
-  {
-    href: "/games/proportion",
-    title: "proportion",
-    sub: {
-      en: "Read a rectangle as a fraction, 1 to 10 each side. Calm or against the clock.",
-      cs: "Přečti obdélník jako zlomek, 1 až 10 na každé straně. V klidu, nebo na čas.",
-      fr: "Lis un rectangle comme une fraction, de 1 à 10 par côté. Tranquille ou au chrono.",
-    },
-    cta: CTA.play,
-  },
-  {
-    href: "/games/shade",
-    title: "shade",
-    sub: {
-      en: "One of five swatches is identical. The gap shrinks every time you get it right.",
-      cs: "Jeden z pěti vzorků je stejný. Rozdíl se s každou správnou odpovědí zmenšuje.",
-      fr: "Un échantillon sur cinq est identique. L'écart rétrécit à chaque bonne réponse.",
-    },
-    cta: CTA.play,
-  },
-  {
-    href: "/games/complement",
-    title: "complement",
-    sub: {
-      en: "Find the colour exactly opposite on the wheel. The wrong ones creep closer.",
-      cs: "Najdi barvu přesně naproti na kruhu. Ty špatné se přibližují.",
-      fr: "Trouve la couleur exactement opposée sur le cercle. Les mauvaises se rapprochent.",
-    },
-    cta: CTA.play,
-  },
-  {
-    href: "/games/hueshift",
-    title: "hue shift",
-    sub: {
-      en: "Two swatches, one nudged around the colour wheel. Say which way. The nudge gets smaller.",
-      cs: "Dva vzorky, jeden pootočený na barevném kruhu. Řekni kterým směrem. Posun se zmenšuje.",
-      fr: "Deux échantillons, l'un décalé sur le cercle chromatique. Dis dans quel sens. Le décalage rétrécit.",
-    },
-    cta: CTA.play,
-  },
-  {
-    href: "/games/mix",
-    title: "mix",
-    sub: {
-      en: "Match a colour with three sliders in fifteen seconds. Light or paint.",
-      cs: "Za patnáct vteřin trefíš barvu třemi posuvníky. Světlo, nebo barva.",
-      fr: "Retrouve une couleur avec trois curseurs en quinze secondes. Lumière ou peinture.",
-    },
-    cta: CTA.play,
-  },
-  {
-    href: "/games/scale-vr",
-    title: "scale",
-    sub: {
-      en: "How tall is the far box, in metres? In the browser, or in a headset where you can walk up to it.",
-      cs: "Jak vysoká je ta vzdálená krabice, v metrech? V prohlížeči, nebo v headsetu, kde k ní můžeš dojít.",
-      fr: "Quelle est la hauteur de la boîte au loin, en mètres ? Dans le navigateur, ou dans un casque où tu peux t'en approcher.",
-    },
-    cta: CTA.play,
-  },
-  {
-    href: "/games/balance",
-    title: "balance",
-    sub: {
-      en: "Shapes have weight. Drag the loose one until the whole sheet balances on its centre.",
-      cs: "Tvary mají váhu. Posuň ten volný tak, aby se celý list vyvážil na středu.",
-      fr: "Les formes ont un poids. Déplace la pièce libre jusqu'à ce que la feuille s'équilibre en son centre.",
-    },
-    cta: CTA.play,
-  },
-  {
-    href: "/games/enso",
-    title: "ensō",
-    sub: {
-      en: "One circle, one stroke, no corrections. Then the ink starts to fade behind the brush.",
-      cs: "Jeden kruh, jeden tah, žádné opravy. Pak začne tuš za štětcem mizet.",
-      fr: "Un cercle, un seul trait, sans retouche. Puis l'encre s'efface derrière le pinceau.",
-    },
-    cta: CTA.play,
-  },
-  {
-    href: "/games/pitch",
-    title: "pitch",
-    sub: {
-      en: "Two tones. Was the second higher or lower? The gap shrinks from a semitone down.",
-      cs: "Dva tóny. Byl ten druhý výš, nebo níž? Rozdíl se zmenšuje od půltónu dolů.",
-      fr: "Deux notes. La seconde était-elle plus haute ou plus basse ? L'écart rétrécit à partir du demi-ton.",
-    },
-    cta: CTA.play,
-  },
-  {
-    href: "/games/pulse",
-    title: "pulse",
-    sub: {
-      en: "Tap along with the click. Then the click goes quiet and you keep the beat alone.",
-      cs: "Ťukej s metronomem. Pak metronom ztichne a rytmus držíš sám.",
-      fr: "Tape avec le clic. Puis le clic se tait et tu gardes le tempo seul.",
-    },
-    cta: CTA.play,
-  },
-  {
-    href: "/games/kviz",
-    title: "quiz",
-    sub: {
-      en: "Text, photos or links in, a quiz out. Built for my daughter's test on mammals.",
-      cs: "Dovnitř text, fotky nebo odkazy, ven kvíz. Postavený kvůli dceřině písemce ze savců.",
-      fr: "Du texte, des photos ou des liens en entrée, un quiz en sortie. Fait pour le contrôle de ma fille sur les mammifères.",
-    },
-    cta: CTA.play,
-  },
-]
+// Live experiments and drills live in ./labs, where the trainer reads them too.
+export { LAB_LINKS } from "./labs"
 
 export const OUT_LINKS: Array<{ href: string; title: string; sub?: Localized; cta: Localized }> = [
   {
-    href: "https://laifea.app",
-    title: "laifea.app",
+    href: "https://skia.life",
+    title: "skia.life",
     sub: { en: "where the real ones ship", cs: "kde dodávám ty opravdové", fr: "là où sortent les vrais" },
+    cta: CTA.open,
+  },
+  {
+    href: "https://rvzr.zenbau.haus",
+    title: "revizor",
+    sub: { en: "a film project in development", cs: "filmový projekt ve vývoji", fr: "un projet de film en développement" },
+    cta: CTA.open,
+  },
+  {
+    href: "https://life3d-woad.vercel.app",
+    title: "n-d life",
+    sub: {
+      en: "game of life on a torus, 1 to 11 dimensions",
+      cs: "hra života na toru, 1 až 11 dimenzí",
+      fr: "le jeu de la vie sur un tore, de 1 à 11 dimensions",
+    },
+    cta: CTA.play,
+  },
+  {
+    href: "https://splatboids.vercel.app",
+    title: "splatboids",
+    sub: {
+      en: "a flock where every boid is one gaussian splat",
+      cs: "hejno, kde je každý boid jeden gaussovský splat",
+      fr: "une nuée où chaque boid est un seul splat gaussien",
+    },
     cta: CTA.open,
   },
   { href: "https://github.com/WalterGropius", title: "github", cta: CTA.see },
@@ -1142,7 +1159,7 @@ export const CHAPTERS: Chapter[] = [
     id: "lab",
     shelf: "made",
     title: { en: "the lab", cs: "laborka", fr: "le labo" },
-    hook: { en: "Six experiments that actually run.", cs: "Šest experimentů, které fakt běží.", fr: "Six expériences qui tournent vraiment." },
+    hook: { en: "Experiments and drills that actually run.", cs: "Experimenty a drily, které fakt běží.", fr: "Des expériences et des exercices qui tournent vraiment." },
     img: "/art/surfaces/219.webp",
     ratio: "5 / 4",
     tilt: 1.7,

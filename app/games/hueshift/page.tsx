@@ -11,6 +11,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import { GameShell } from "@/components/game-shell"
+import { logRun } from "@/lib/trainer"
 import { useI18n, useT } from "@/lib/i18n/provider"
 import { pick as pickLang } from "@/lib/i18n/localize"
 import { C, fill } from "./copy"
@@ -133,6 +134,7 @@ export default function HueShiftPage() {
       setBest(finalScore)
       setIsNewBest(prev > 0)
     } else setBest(prev)
+    logRun("hueshift", finalScore)
     setStage("results")
   }, [])
 

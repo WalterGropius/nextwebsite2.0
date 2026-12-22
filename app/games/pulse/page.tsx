@@ -16,6 +16,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { GameShell } from "@/components/game-shell"
+import { logRun } from "@/lib/trainer"
 import { useI18n, useT } from "@/lib/i18n/provider"
 import { pick as pickLang } from "@/lib/i18n/localize"
 import { C, fill } from "./copy"
@@ -385,6 +386,7 @@ export default function PulsePage() {
       setBest(total)
       setIsNewBest(prev > 0)
     } else setBest(prev)
+    logRun("pulse", total)
     setStage("results")
   }, [stage, phase, armed, index, tempos, results, startRound])
 

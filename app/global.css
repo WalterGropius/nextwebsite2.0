@@ -684,6 +684,39 @@
     padding: 1px 5px;
     border-radius: 2px;
   }
+  /* Code blocks scroll sideways inside their own box instead of running
+     off the page; tables get air between the columns and do the same. */
+  .prose-md pre {
+    margin: 0.9em 0;
+    padding: 0.7em 0.9em;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-strong);
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+    font-size: 0.8em;
+    line-height: 1.5;
+  }
+  .prose-md pre code {
+    background: none;
+    padding: 0;
+    font-size: 1em;
+  }
+  .prose-md table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 0.9em 0;
+    border-collapse: collapse;
+    font-size: 0.9em;
+  }
+  .prose-md th,
+  .prose-md td {
+    padding: 0.3em 1.2em 0.3em 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .prose-md th { color: var(--ink); }
 }
 
 @layer utilities {
