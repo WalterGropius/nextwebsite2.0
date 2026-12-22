@@ -14,8 +14,8 @@ be edited there and synced back into the repo. One note per **art series**,
 | bucket | count | source file | vault folder |
 |--------|-------|-------------|--------------|
 | art | 15 | `public/art.json` | `website/Art` |
-| project | 46 | `public/portfolio.json` | `website/Projects` |
-| blog | 33 | `public/blogs.json` | `website/Blog` |
+| project | 66 | `public/portfolio.json` | `website/Projects` |
+| blog | 46 | `public/blogs.json` | `website/Blog` |
 
 Two projects already have their own KB notes, so they are **linked, not
 duplicated** (only referenced from the index): **Laifea** → `[[Laifee]]` /
@@ -67,6 +67,10 @@ per note). The notes are pushed into Laifea via its MCP `notes.create` tool,
 using each entry's `title` + `parentDir`. This is how the vault was first
 populated; re-run it to regenerate the note bodies from the current JSON.
 
+The output of the last content refresh (December 2026) is committed in
+`docs/laifea-export-2026-12/`, with repo-relative paths in its `manifest.json`, so the
+vault can be synced from it. It is a snapshot: delete it once the vault has it.
+
 ### Sync (notes → JSON)
 
 ```bash
@@ -89,7 +93,7 @@ changes** — the mapping is lossless for the fields it owns:
 
 ```bash
 node scripts/laifea-export.mjs /tmp/notes && node scripts/laifea-sync.mjs /tmp/notes --check
-# notes parsed: 94  skipped: 1  field-changes: 0
+# notes parsed: 125  skipped: 1  field-changes: 0
 ```
 
 ## Typical loop
