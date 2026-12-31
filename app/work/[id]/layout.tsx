@@ -10,14 +10,20 @@ type Project = {
   image?: string
 }
 
-function getProject(id: string): Project | null {
+function getProjects(): Project[] {
   try {
     const raw = readFileSync(join(process.cwd(), 'public', 'portfolio.json'), 'utf8')
-    const data = JSON.parse(raw) as Project[]
-    return data.find((p) => String(p.id) === id) ?? null
+    return JSON.parse(raw) as Project[]
   } catch {
-    return null
+    return []
   }
+}
+
+// Every project page is rendered at build time. On Vercel the files in
+// /public are not there when a page renders on demand, so a project left
+// out of this list would get the fallback title below.
+export function generateStaticParams() {
+  return getProjects().map((p) => ({ id: String(p.id) }))
 }
 
 export async function generateMetadata({
@@ -26,7 +32,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>
 }): Promise<Metadata> {
   const { id } = await params
-  const project = getProject(id)
+  const project = getProjects().find((p) => String(p.id) === id)
   if (!project) {
     return { title: 'Work' }
   }

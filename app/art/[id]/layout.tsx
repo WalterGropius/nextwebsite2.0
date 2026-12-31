@@ -5,14 +5,20 @@ import { pick, type Localized } from '@/lib/i18n/localize'
 
 type Series = { id: string; title?: Localized; statement?: Localized; cover?: string }
 
-function getSeries(id: string): Series | null {
+function getAllSeries(): Series[] {
   try {
     const raw = readFileSync(join(process.cwd(), 'public', 'art.json'), 'utf8')
-    const data = JSON.parse(raw) as Series[]
-    return data.find((s) => s.id === id) ?? null
+    return JSON.parse(raw) as Series[]
   } catch {
-    return null
+    return []
   }
+}
+
+// Every series is rendered at build time. On Vercel the files in /public
+// are not there when a page renders on demand, so a series left out of
+// this list would get the fallback title below.
+export function generateStaticParams() {
+  return getAllSeries().map((s) => ({ id: s.id }))
 }
 
 export async function generateMetadata({
@@ -21,7 +27,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>
 }): Promise<Metadata> {
   const { id } = await params
-  const s = getSeries(id)
+  const s = getAllSeries().find((s) => s.id === id)
   if (!s) return { title: 'Art' }
   const title = pick(s.title, 'en')
   const description = pick(s.statement, 'en').slice(0, 200)
@@ -35,6 +41,12 @@ export async function generateMetadata({
       description,
       url: `/art/${id}`,
       images: [{ url: image }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} · Art | zenbauhaus`,
+      description,
+      images: [image],
     },
   }
 }

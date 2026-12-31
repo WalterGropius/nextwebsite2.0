@@ -9,14 +9,20 @@ type Post = {
   excerpt?: Localized
 }
 
-function getPost(slug: string): Post | null {
+function getPosts(): Post[] {
   try {
     const raw = readFileSync(join(process.cwd(), 'public', 'blogs.json'), 'utf8')
-    const data = JSON.parse(raw) as Post[]
-    return data.find((p) => p.id === slug) ?? null
+    return JSON.parse(raw) as Post[]
   } catch {
-    return null
+    return []
   }
+}
+
+// Every post is rendered at build time. On Vercel the files in /public are
+// not there when a page renders on demand, so a post left out of this list
+// would get the fallback title below.
+export function generateStaticParams() {
+  return getPosts().map((p) => ({ slug: p.id }))
 }
 
 export async function generateMetadata({
@@ -25,7 +31,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const post = getPost(slug)
+  const post = getPosts().find((p) => p.id === slug)
   if (!post) {
     return { title: 'Writing' }
   }
@@ -40,6 +46,12 @@ export async function generateMetadata({
       description,
       url: `/blog/${slug}`,
       type: 'article',
+    },
+    // The share picture is drawn by opengraph-image.tsx in this folder.
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} | zenbauhaus`,
+      description,
     },
   }
 }
