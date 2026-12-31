@@ -26,6 +26,184 @@
   }
  },
  {
+  "id": 82,
+  "image": "/work/bub.webp",
+  "title": {
+   "en": "bub",
+   "cs": "bub",
+   "fr": "bub"
+  },
+  "description": {
+   "en": "The surface of hot drinks, simulated in the browser: rainbow bubbles on fresh coffee, the cracked film on a cooling cup, mist over black tea, fat on a glass. The colours are computed from the thickness of the film, and the pour follows a four-minute video I shot on my phone.",
+   "cs": "Hladina horkých nápojů simulovaná v prohlížeči: duhové bubliny na čerstvé kávě, popraskaný film na chladnoucím šálku, mlha nad černým čajem, tuk na sklenici. Barvy se počítají z tloušťky filmu a zalévání se řídí čtyřminutovým videem, které jsem natočil na telefon.",
+   "fr": "La surface des boissons chaudes, simulée dans le navigateur : bulles arc-en-ciel sur du café frais, film craquelé sur une tasse qui refroidit, brume au-dessus d'un thé noir, graisse sur un verre. Les couleurs sont calculées d'après l'épaisseur du film, et le versement suit une vidéo de quatre minutes que j'ai filmée au téléphone."
+  },
+  "date": "2026",
+  "link": "https://bub.zenbau.haus",
+  "tags": {
+   "en": "r&d, Real-time, Rendering",
+   "cs": "r&d, real-time, rendering",
+   "fr": "r&d, temps réel, rendu"
+  },
+  "media": [
+   {
+    "type": "image",
+    "src": "/work/bub-drawdown.webp",
+    "alt": {
+     "en": "bub — the last pool of water on drained coffee grounds",
+     "cs": "bub — poslední louže na vyteklé kávě",
+     "fr": "bub — la dernière flaque sur la mouture égouttée"
+    },
+    "caption": {
+     "en": "the last puddle, with pale dust floating on it. the water climbs a little where it meets the grounds, and that slope catches the light.",
+     "cs": "poslední louže a na ní světlý prach. tam, kde se voda dotýká kávy, se trochu zvedne a ten svah chytí světlo.",
+     "fr": "la dernière flaque, avec une poussière claire qui flotte dessus. l'eau remonte un peu là où elle touche la mouture, et cette pente accroche la lumière."
+    }
+   },
+   {
+    "type": "image",
+    "src": "/work/bub-cup.webp",
+    "alt": {
+     "en": "bub — the cracked iridescent film on a cooling cup",
+     "cs": "bub — popraskaný duhový film na chladnoucím šálku",
+     "fr": "bub — le film irisé et craquelé sur une tasse qui refroidit"
+    },
+    "caption": {
+     "en": "the film on a cooling cup. every plate has its own thickness, so every plate has its own colour.",
+     "cs": "film na chladnoucím šálku. každá kra je jinak tlustá, takže má každá jinou barvu.",
+     "fr": "le film sur une tasse qui refroidit. chaque plaque a son épaisseur, donc sa couleur."
+    }
+   },
+   {
+    "type": "image",
+    "src": "/work/bub-tea.webp",
+    "alt": {
+     "en": "bub — a veil of droplets wound into a spiral over black tea",
+     "cs": "bub — závoj kapiček stočený do spirály nad černým čajem",
+     "fr": "bub — un voile de gouttelettes enroulé en spirale sur du thé noir"
+    },
+    "caption": {
+     "en": "mist over black tea, after a stir.",
+     "cs": "mlha nad černým čajem po zamíchání.",
+     "fr": "la brume sur le thé noir, après un tour de cuillère."
+    }
+   }
+  ],
+  "links": [
+   {
+    "label": {
+     "en": "try it",
+     "cs": "vyzkoušet",
+     "fr": "l'essayer"
+    },
+    "href": "https://bub.zenbau.haus"
+   },
+   {
+    "label": {
+     "en": "how it works",
+     "cs": "jak to funguje",
+     "fr": "comment ça marche"
+    },
+    "href": "https://bub.zenbau.haus/how/"
+   }
+  ],
+  "body": {
+   "en": "## the idea\npour hot water on fresh coffee and for a few seconds it's covered in rainbows. **bub** simulates that moment, and three other things that happen on top of a hot drink. none of the four scenes is a photo or a video.\n\n## four drinks\n- **bloom**: bubbles climb out of one hole in the grounds, pack into a mound and join into a few big domes. pour again and the cone fills with foam, drains, and leaves matte silt\n- **cup**: the cracked film on a cup that has been left standing\n- **tea**: a mist of tiny droplets just above black tea. tap it and a whole arm disappears in a chain reaction, then grows back\n- **glass**: flecks of congealed fat that drift, stick together and tear in the current\n\nyou can pop the bubbles, stir everything, and turn a polarising filter in front of the lens.\n\n## where the colour comes from\na soap film has no pigment. light bounces off both of its sides, and the thickness decides which colours survive. each large bubble runs its own small fluid simulation of that thickness, so the colours move because the film does.\n\n## every algorithm, explained\nthe site has [a second page](https://bub.zenbau.haus/how/) with fourteen live figures, the papers behind them, and the moments of the video they were matched to. how that matching went is [in the notebook](/blog/sixty-bubbles-from-one-hole).\n\nwritten in typescript and WGSL on plain WebGPU, with no 3D engine. a browser without WebGPU gets a still picture. all the pictures here are frames of the simulation.",
+   "cs": "## nápad\nnalij horkou vodu na čerstvou kávu a na pár vteřin je celá v duhách. **bub** simuluje tuhle chvíli a k ní další tři věci, které se dějí na hladině horkého pití. žádná ze čtyř scén není fotka ani video.\n\n## čtyři nápoje\n- **bloom**: bubliny vylézají z jedné díry v kávě, nahloučí se do kopečku a spojí se do pár velkých kopulí. po dalším nalití se trychtýř naplní pěnou, voda proteče a zůstane matný kal\n- **cup**: popraskaný film na šálku, který zůstal stát\n- **tea**: mlha drobných kapiček těsně nad černým čajem. ťukni do ní a celé rameno zmizí v řetězové reakci, pak zase doroste\n- **glass**: vločky sraženého tuku, které unáší proud, lepí se k sobě a trhají se\n\nbubliny se dají praskat, všechno se dá zamíchat a před objektivem se dá otáčet polarizačním filtrem.\n\n## odkud se bere barva\nmýdlový film nemá žádné barvivo. světlo se odráží od obou jeho stran a tloušťka rozhoduje, které barvy zbudou. každá velká bublina má vlastní malou simulaci proudění téhle tloušťky, takže barvy se hýbou proto, že se hýbe film.\n\n## každý algoritmus vysvětlený\nweb má [druhou stránku](https://bub.zenbau.haus/how/) se čtrnácti živými obrázky, články, ze kterých vycházejí, a okamžiky z videa, podle kterých se ladily. jak to ladění probíhalo, je [v zápisníku](/blog/sixty-bubbles-from-one-hole).\n\nnapsané v typescriptu a WGSL přímo na WebGPU, bez 3D enginu. prohlížeč bez WebGPU dostane nehybný obrázek. všechny obrázky tady jsou snímky ze simulace.",
+   "fr": "## l'idée\nverse de l'eau chaude sur du café frais, et pendant quelques secondes il se couvre d'arcs-en-ciel. **bub** simule ce moment, et trois autres choses qui se passent à la surface d'une boisson chaude. aucune des quatre scènes n'est une photo ou une vidéo.\n\n## quatre boissons\n- **bloom** : les bulles sortent d'un seul trou dans la mouture, se serrent en dôme et fusionnent en quelques grandes coupoles. verse encore, et le cône se remplit de mousse, se vide, et laisse un dépôt mat\n- **cup** : le film craquelé sur une tasse oubliée\n- **tea** : une brume de gouttelettes juste au-dessus du thé noir. touche-la, et un bras entier disparaît en réaction en chaîne, puis repousse\n- **glass** : des flocons de graisse figée qui dérivent, se collent et se déchirent dans le courant\n\non peut crever les bulles, tout remuer, et tourner un filtre polarisant devant l'objectif.\n\n## d'où vient la couleur\nun film de savon n'a pas de pigment. la lumière rebondit sur ses deux faces, et l'épaisseur décide des couleurs qui restent. chaque grande bulle a sa propre petite simulation de fluide pour cette épaisseur : les couleurs bougent parce que le film bouge.\n\n## chaque algorithme, expliqué\nle site a [une deuxième page](https://bub.zenbau.haus/how/) avec quatorze figures animées, les articles dont elles viennent et les moments de la vidéo qui ont servi de référence. la suite de l'histoire est [dans le carnet](/blog/sixty-bubbles-from-one-hole).\n\nécrit en typescript et WGSL directement sur WebGPU, sans moteur 3D. un navigateur sans WebGPU reçoit une image fixe. toutes les images ici sont tirées de la simulation."
+  }
+ },
+ {
+  "id": 83,
+  "image": "/work/jupiter.webp",
+  "title": {
+   "en": "Living Jupiter",
+   "cs": "Living Jupiter",
+   "fr": "Living Jupiter"
+  },
+  "description": {
+   "en": "A Jupiter that keeps moving. It starts from Hubble's pictures of 26 and 27 June 2019, and from there a fluid solver in WebGPU carries every cloud. You can orbit it, fly down through the clouds, or drop a comet on it.",
+   "cs": "Jupiter, který se nezastavil. Začíná snímky z Hubblea z 26. a 27. června 2019 a od nich dál hýbe každým mrakem simulace proudění ve WebGPU. Můžeš kolem něj obíhat, proletět dolů skrz mraky nebo na něj shodit kometu.",
+   "fr": "Un Jupiter qui continue de bouger. Il part des images de Hubble des 26 et 27 juin 2019 ; ensuite, un solveur de fluides en WebGPU porte chaque nuage. On peut tourner autour, descendre à travers les nuages ou lui lancer une comète."
+  },
+  "date": "2026",
+  "link": "https://jp.zenbau.haus",
+  "tags": {
+   "en": "r&d, 3D, Real-time, Rendering",
+   "cs": "r&d, 3D, real-time, rendering",
+   "fr": "r&d, 3D, temps réel, rendu"
+  },
+  "media": [
+   {
+    "type": "video",
+    "src": "/work/jupiter-timelapse.mp4",
+    "poster": "/work/jupiter-timelapse.webp",
+    "caption": {
+     "en": "four and a half days at the Great Red Spot. the first frame is Hubble's data, the rest is the solver.",
+     "cs": "čtyři a půl dne u Velké rudé skvrny. první snímek jsou data z Hubblea, zbytek je simulace.",
+     "fr": "quatre jours et demi à la Grande Tache rouge. la première image vient des données de Hubble, le reste du solveur."
+    }
+   },
+   {
+    "type": "image",
+    "src": "/work/jupiter-disc.webp",
+    "alt": {
+     "en": "Living Jupiter — the whole disc",
+     "cs": "Living Jupiter — celý kotouč",
+     "fr": "Living Jupiter — le disque entier"
+    },
+    "caption": {
+     "en": "the whole planet, as you arrive.",
+     "cs": "celá planeta, jak ji uvidíš po příletu.",
+     "fr": "la planète entière, à l'arrivée."
+    }
+   },
+   {
+    "type": "image",
+    "src": "/work/jupiter-night.webp",
+    "alt": {
+     "en": "Living Jupiter — the aurora on the night side",
+     "cs": "Living Jupiter — polární záře na noční straně",
+     "fr": "Living Jupiter — l'aurore sur la face nocturne"
+    },
+    "caption": {
+     "en": "the aurora on the night side, drawn along a map of the magnetic field that Juno measured.",
+     "cs": "polární záře na noční straně, vedená podle mapy magnetického pole, kterou naměřila sonda Juno.",
+     "fr": "l'aurore sur la face nocturne, tracée d'après la carte du champ magnétique mesurée par Juno."
+    }
+   },
+   {
+    "type": "image",
+    "src": "/work/jupiter-heat.webp",
+    "alt": {
+     "en": "Living Jupiter — in thermal infrared",
+     "cs": "Living Jupiter — v tepelném infračerveném světle",
+     "fr": "Living Jupiter — en infrarouge thermique"
+    },
+    "caption": {
+     "en": "the same planet at 5 micrometres, where it shines with its own heat through the gaps in the clouds.",
+     "cs": "stejná planeta na 5 mikrometrech, kde mezerami v mracích svítí vlastním teplem.",
+     "fr": "la même planète à 5 micromètres, où elle brille de sa propre chaleur par les trous entre les nuages."
+    }
+   }
+  ],
+  "links": [
+   {
+    "label": {
+     "en": "try it",
+     "cs": "vyzkoušet",
+     "fr": "l'essayer"
+    },
+    "href": "https://jp.zenbau.haus"
+   }
+  ],
+  "body": {
+   "en": "## the idea\nmost Jupiters on the web are a photograph wrapped around a ball. **Living Jupiter** uses the photograph once, as the first frame. from there the wind takes over: the jets run, the storms turn, and the clouds get folded into each other for as long as the page is open.\n\n## what you can do there\n- **orbit it** and follow a tour from the Great Red Spot to the poles\n- **scroll in**, and it doesn't stop at the surface. you go through the ammonia clouds and past the brown ones, down to the water thunderheads\n- **change the light**: visible, methane, ultraviolet, or the 5-micrometre glow of the planet's own heat\n- **interfere**: drop a comet, seed a thunderstorm, speed up the clock\n\n## under it\nthe weather is one layer of a simplified atmosphere model, solved in WebGPU compute shaders on three overlapping maps so the poles don't pinch. up close, every pixel is traced back through days of simulated wind to find out where its cloud came from. I wrote about that part [separately](/blog/three-days-of-wind-in-every-pixel).\n\nthe moons are where they really are: Io is within about ten kilometres of NASA's ephemeris.\n\n## what it isn't\na forecast. after a few days it's *a* Jupiter, not *the* Jupiter. Hubble can't see the poles, so the clouds there are generated, and the relief is exaggerated.\n\nno 3D engine, just WebGPU and WGSL. it wants a proper graphics card. the starting data is Hubble's OPAL programme (A. Simon, NASA GSFC); all the pictures here are frames of the program.",
+   "cs": "## nápad\nvětšina Jupiterů na webu je fotka natažená na kouli. **Living Jupiter** použije fotku jednou, jako první snímek. pak to převezme vítr: proudy běží, bouře se točí a mraky se skládají jeden do druhého, dokud je stránka otevřená.\n\n## co se tam dá dělat\n- **obíhat** a projít si prohlídku od Velké rudé skvrny až k pólům\n- **přibližovat**, a u hladiny mraků to nekončí. proletíš čpavkovými mraky, mineš ty hnědé a dostaneš se až k bouřkovým mrakům z vody\n- **měnit světlo**: viditelné, metanové, ultrafialové, nebo 5 mikrometrů, kde planeta svítí vlastním teplem\n- **zasahovat**: shodit kometu, založit bouřku, zrychlit čas\n\n## co je pod tím\npočasí je jedna vrstva zjednodušeného modelu atmosféry, počítaná v compute shaderech WebGPU na třech překrývajících se mapách, aby se na pólech nic nesbíhalo do bodu. zblízka se každý pixel sleduje pozpátku přes celé dny simulovaného větru, aby se zjistilo, odkud přišel jeho mrak. o tom jsem napsal [zvlášť](/blog/three-days-of-wind-in-every-pixel).\n\nměsíce jsou tam, kde opravdu jsou: Io sedí s efemeridami NASA zhruba na deset kilometrů.\n\n## co to není\npředpověď. po pár dnech je to *nějaký* Jupiter, ne *ten* Jupiter. na póly Hubble nevidí, takže mraky jsou tam vygenerované, a reliéf je přehnaný.\n\nžádný 3D engine, jen WebGPU a WGSL. chce to pořádnou grafickou kartu. výchozí data jsou z programu OPAL Hubbleova teleskopu (A. Simon, NASA GSFC); všechny obrázky tady jsou snímky z programu.",
+   "fr": "## l'idée\nla plupart des Jupiter du web sont une photo enroulée autour d'une boule. **Living Jupiter** se sert de la photo une seule fois, comme première image. ensuite le vent prend le relais : les courants filent, les tempêtes tournent, et les nuages se replient les uns dans les autres tant que la page est ouverte.\n\n## ce qu'on peut y faire\n- **tourner autour** et suivre une visite, de la Grande Tache rouge jusqu'aux pôles\n- **zoomer**, et ça ne s'arrête pas à la surface. on traverse les nuages d'ammoniac, on passe les bruns, jusqu'aux nuages d'orage faits d'eau\n- **changer de lumière** : visible, méthane, ultraviolet, ou la lueur à 5 micromètres de la chaleur de la planète\n- **s'en mêler** : lancer une comète, semer un orage, accélérer l'horloge\n\n## dessous\nla météo est une couche d'un modèle d'atmosphère simplifié, calculée dans des compute shaders WebGPU sur trois cartes qui se chevauchent, pour que rien ne se pince aux pôles. de près, chaque pixel est suivi à rebours à travers des jours de vent simulé, pour savoir d'où vient son nuage. j'en parle [à part](/blog/three-days-of-wind-in-every-pixel).\n\nles lunes sont là où elles sont vraiment : Io est à une dizaine de kilomètres près de sa position dans les éphémérides de la NASA.\n\n## ce que ce n'est pas\nune prévision. au bout de quelques jours, c'est *un* Jupiter, pas *le* Jupiter. Hubble ne voit pas les pôles, les nuages y sont donc générés, et le relief est exagéré.\n\npas de moteur 3D, juste WebGPU et WGSL. il lui faut une vraie carte graphique. les données de départ viennent du programme OPAL de Hubble (A. Simon, NASA GSFC) ; toutes les images ici sont tirées du programme."
+  }
+ },
+ {
   "image": "/work/nd-life.webp",
   "title": {
    "en": "N-D Life",
