@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Art',
+  // A plain string here would drop the root template for the series below.
+  title: { default: 'Art', template: '%s | zenbauhaus' },
   description:
     'Soubor fotek na cloudu — a Czech art book in fourteen series: surfaces, landscape, the weird, reflections, decay, light objects, skate requiems and more.',
   alternates: { canonical: '/art' },

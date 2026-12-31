@@ -47,6 +47,12 @@ export async function generateMetadata({
       url: `/blog/${slug}`,
       type: 'article',
     },
+    // The share picture is drawn by opengraph-image.tsx in this folder.
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} | zenbauhaus`,
+      description,
+    },
   }
 }
 

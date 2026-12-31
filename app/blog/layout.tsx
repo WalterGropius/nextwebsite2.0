@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Writing',
+  // A plain string here would drop the root template for the posts below.
+  title: { default: 'Writing', template: '%s | zenbauhaus' },
   description: 'Notes on building Sombra OS, creative technology, methodology, and the polymath problem.',
   alternates: {
     canonical: '/blog',
