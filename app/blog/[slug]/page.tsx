@@ -25,6 +25,30 @@ interface Post {
   body: Localized
 }
 
+// Sites a post may show in a frame. A link to one of them that ends in
+// "?embed" becomes the thing itself, with the link as its caption, so the
+// Markdown stays readable anywhere that only shows links.
+const FRAMES = ["https://ng.zenbau.haus/"]
+
+function BodyLink({ href = "", children }: { href?: string; children?: React.ReactNode }) {
+  if (!href.endsWith("?embed") || !FRAMES.some((f) => href.startsWith(f))) return <a href={href}>{children}</a>
+  return (
+    <span className="my-8 block">
+      <iframe
+        src={href}
+        title={typeof children === "string" ? children : "nandgrad"}
+        loading="lazy"
+        allow="clipboard-write; web-share"
+        className="block h-[530px] w-full sm:h-[500px]"
+        style={{ border: "2px solid var(--ink)", borderRadius: 2 }}
+      />
+      <span className="mt-2 block text-sm italic">
+        * <a href={href.replace("?embed", "")}>{children}</a>
+      </span>
+    </span>
+  )
+}
+
 function formatDate(s: string) {
   const d = new Date(s)
   if (Number.isNaN(d.getTime())) return s.toLowerCase()
@@ -120,7 +144,9 @@ export default function BlogPostPage() {
                   lineHeight: 1.65,
                 }}
               >
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{pick(post.body, lang)}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ a: BodyLink }}>
+                  {pick(post.body, lang)}
+                </ReactMarkdown>
               </section>
 
               {next && (

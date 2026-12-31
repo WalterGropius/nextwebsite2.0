@@ -26,6 +26,102 @@
   }
  },
  {
+  "id": 84,
+  "image": "/work/nandgrad.webp",
+  "title": {
+   "en": "nandgrad",
+   "cs": "nandgrad",
+   "fr": "nandgrad"
+  },
+  "description": {
+   "en": "Neural networks made of logic gates. A game that starts with one NAND gate and ends with a chip that reads handwriting, a workbench for building your own, and a report on how little a brain needs. Everything runs in the browser, and everything comes apart into gates.",
+   "cs": "Neuronové sítě z logických hradel. Hra, která začíná jedním hradlem NAND a končí čipem, co čte rukopis, dílna, kde si postavíš vlastní, a zpráva o tom, jak málo mozku stačí. Všechno běží v prohlížeči a všechno jde rozebrat až na hradla.",
+   "fr": "Des réseaux de neurones faits de portes logiques. Un jeu qui part d'une seule porte NAND et finit sur une puce qui lit l'écriture manuscrite, un atelier pour construire les siens, et un rapport sur le peu qu'il faut à un cerveau. Tout tourne dans le navigateur, et tout se démonte jusqu'aux portes."
+  },
+  "date": "2026",
+  "link": "https://ng.zenbau.haus",
+  "tags": {
+   "en": "r&d, AI, Game, Hardware",
+   "cs": "r&d, AI, hra, hardware",
+   "fr": "r&d, IA, jeu, matériel"
+  },
+  "media": [
+   {
+    "type": "image",
+    "src": "/work/nandgrad-brain.webp",
+    "alt": {
+     "en": "nandgrad: a robot on one wheel whose head is a grid of sixteen cells",
+     "cs": "nandgrad: robot na jednom kole, který má místo hlavy mřížku šestnácti políček",
+     "fr": "nandgrad : un robot sur une roue dont la tête est une grille de seize cases"
+    },
+    "caption": {
+     "en": "a brain in sixteen bits. you can push it",
+     "cs": "mozek v šestnácti bitech. dá se do něj strčit",
+     "fr": "un cerveau en seize bits. on peut le pousser"
+    }
+   },
+   {
+    "type": "image",
+    "src": "/work/nandgrad-chase.webp",
+    "alt": {
+     "en": "nandgrad's workbench with two evolved creatures, a hunter and its prey",
+     "cs": "dílna nandgradu se dvěma vyvinutými tvory, lovcem a kořistí",
+     "fr": "l'atelier de nandgrad avec deux créatures issues de l'évolution, un chasseur et sa proie"
+    },
+    "caption": {
+     "en": "the workbench: a hunter and its prey, evolved against each other, one truth table each",
+     "cs": "dílna: lovec a kořist, které se vyvinuly proti sobě, každý s jednou pravdivostní tabulkou",
+     "fr": "l'atelier : un chasseur et sa proie, évolués l'un contre l'autre, une table de vérité chacun"
+    }
+   },
+   {
+    "type": "image",
+    "src": "/work/nandgrad-flock.webp",
+    "alt": {
+     "en": "nandgrad: a flock of birds that evolved because of five hawks",
+     "cs": "nandgrad: hejno ptáků, které se vyvinulo kvůli pěti jestřábům",
+     "fr": "nandgrad : une nuée d'oiseaux née de la présence de cinq faucons"
+    },
+    "caption": {
+     "en": "nobody told them to flock. the ones that didn't were eaten",
+     "cs": "nikdo jim neřekl, ať létají v hejnu. ty, co nelétaly, někdo snědl",
+     "fr": "personne ne leur a dit de voler ensemble. les autres ont été mangés"
+    }
+   }
+  ],
+  "links": [
+   {
+    "label": {
+     "en": "play it",
+     "cs": "zahrát si",
+     "fr": "y jouer"
+    },
+    "href": "https://ng.zenbau.haus"
+   },
+   {
+    "label": {
+     "en": "push the robot",
+     "cs": "strčit do robota",
+     "fr": "pousser le robot"
+    },
+    "href": "https://ng.zenbau.haus/brain"
+   },
+   {
+    "label": {
+     "en": "the paper",
+     "cs": "zpráva",
+     "fr": "le rapport"
+    },
+    "href": "https://ng.zenbau.haus/paper"
+   }
+  ],
+  "body": {
+   "en": "## the idea\nlogisim could always turn a truth table into gates. neural networks keep getting squeezed into fewer bits. so why not go all the way: leave out the decimals, make **every neuron a truth table**, and train that? four wires in, sixteen stored answers, one cell of a small FPGA.\n\n## how it learns\nby counting. every answer sits on a small counter. an example that proves it wrong pushes the counter down, one that proves it right pushes it up. there are no weights and no multiplications, and a thousand such neurons read handwriting at **97.7%**.\n\n## what's in it\n- **a game** of 71 levels: from one NAND gate, over your own adder and your own learning rule, to small versions of famous networks\n- **a workbench** where neurons, a processor and a body with physics sit on one board, and all of it can go out as verilog or c\n- **creatures** that evolve body and brain together, hunt each other, flock, and grow back when you cut them\n- **a robot** with a parts list, wiring and a sketch for an arduino\n\n## how little is enough\na robot on one wheel can be balanced by a single truth table. there are 979,763,200 of that kind, and all of them have been tried: **70 never fall**, and that is a proof. the story is in [the notebook](/blog/sixteen-bits-that-never-fall).\n\n## where it stands\ntraining logic without decimals isn't new, and at the same chip area others are still ahead. [the paper](https://ng.zenbau.haus/paper) says where. nothing has run on a real chip yet, only on simulated ones. the names of everybody it learned from are on [the thank-you page](https://ng.zenbau.haus/about#thanks).\n\nthe code is private. write to me if you want to look inside.",
+   "cs": "## nápad\nlogisim odjakživa umí udělat z pravdivostní tabulky hradla. neuronové sítě se mačkají do čím dál menšího počtu bitů. tak proč nejít až na konec: vynechat desetinná čísla, udělat z **každého neuronu pravdivostní tabulku** a učit rovnou tu? čtyři dráty dovnitř, šestnáct uložených odpovědí, jedna buňka malého FPGA.\n\n## jak se učí\npočítáním. každá odpověď sedí na malém počítadle. příklad, který ji vyvrátí, ho posune dolů, příklad, který ji potvrdí, nahoru. nejsou tu váhy ani násobení, a tisíc takových neuronů čte rukopis na **97,7 %**.\n\n## co v tom je\n- **hra** o 71 úrovních: od jednoho hradla NAND přes vlastní sčítačku a vlastní učicí pravidlo až k malým verzím slavných sítí\n- **dílna**, kde na jedné desce sedí neurony, procesor i tělo s fyzikou, a všechno se dá vyvézt jako verilog nebo c\n- **tvorové**, kterým se tělo a mozek vyvíjí společně, loví se navzájem, létají v hejnu a dorostou, když je rozřízneš\n- **robot** se seznamem dílů, zapojením a programem pro arduino\n\n## jak málo stačí\nrobota na jednom kole udrží jediná pravdivostní tabulka. takových je 979 763 200 a všechny jsou vyzkoušené: **70 nikdy nespadne**, a je to důkaz. celý příběh je v [zápisníku](/blog/sixteen-bits-that-never-fall).\n\n## jak na tom je\nučit logiku bez desetinných čísel není nový nápad a na stejné ploše čipu jsou jiní pořád napřed. [zpráva](https://ng.zenbau.haus/paper) říká kde. na skutečném čipu zatím nic neběželo, jen na simulovaných. jména všech, od kterých se učil, jsou na [stránce s poděkováním](https://ng.zenbau.haus/about#thanks).\n\nkód je soukromý. napiš mi, jestli se chceš podívat dovnitř.",
+   "fr": "## l'idée\nlogisim a toujours su transformer une table de vérité en portes. les réseaux de neurones tiennent dans de moins en moins de bits. alors pourquoi ne pas aller au bout : se passer des décimales, faire de **chaque neurone une table de vérité**, et entraîner directement cela ? quatre fils en entrée, seize réponses en mémoire, une cellule d'un petit FPGA.\n\n## comment ça apprend\nen comptant. chaque réponse repose sur un petit compteur. un exemple qui lui donne tort le fait descendre, un exemple qui lui donne raison le fait monter. pas de poids, pas de multiplications, et mille de ces neurones lisent l'écriture manuscrite à **97,7 %**.\n\n## ce qu'on y trouve\n- **un jeu** de 71 niveaux : d'une seule porte NAND, en passant par son propre additionneur et sa propre règle d'apprentissage, jusqu'à de petites versions de réseaux célèbres\n- **un atelier** où neurones, processeur et corps avec sa physique tiennent sur une même carte, et d'où tout peut sortir en verilog ou en c\n- **des créatures** dont le corps et le cerveau évoluent ensemble, qui se chassent, volent en nuée et repoussent quand on les coupe\n- **un robot** avec sa liste de pièces, son câblage et un programme pour arduino\n\n## le peu qu'il faut\nune seule table de vérité suffit à tenir un robot en équilibre sur une roue. il en existe 979 763 200 de ce genre, et toutes ont été essayées : **70 ne tombent jamais**, et c'est une preuve. l'histoire est dans [le carnet](/blog/sixteen-bits-that-never-fall).\n\n## où il en est\nentraîner de la logique sans décimales n'est pas nouveau, et à surface de puce égale d'autres restent devant. [le rapport](https://ng.zenbau.haus/paper) dit où. rien n'a encore tourné sur une vraie puce, seulement sur des puces simulées. les noms de tous ceux dont il a appris sont sur [la page de remerciements](https://ng.zenbau.haus/about#thanks).\n\nle code est privé. écris-moi si tu veux regarder à l'intérieur."
+  }
+ },
+ {
   "id": 82,
   "image": "/work/bub.webp",
   "title": {
